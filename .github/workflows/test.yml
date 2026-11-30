@@ -1,0 +1,35 @@
+name: Monitor regression checks
+
+on:
+  push:
+    paths: ['ipo_monitor/**', 'tests/**', 'main.py', 'scripts/**', '.github/workflows/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/build_preview.py
+      - name: Render desktop and mobile experience previews
+        if: matrix.python == '3.11'
+        run: |
+          mkdir -p preview-captures
+          google-chrome --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1440,1450 --screenshot=preview-captures/desktop.png "file://$PWD/docs/preview.html"
+          google-chrome --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=430,1600 --screenshot=preview-captures/mobile.png "file://$PWD/docs/preview.html"
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.11'
+        with:
+          name: experience-preview
+          path: preview-captures/
+          retention-days: 14

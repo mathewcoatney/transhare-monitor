@@ -1,35 +1,82 @@
-name: Transhare IPO Monitor
+name: Transhare IPO Intelligence
 
 on:
   schedule:
-    - cron: '0 13 * * *'
+    # Preserve daily operation; move off the busy top of the hour.
+    - cron: '17 13 * * *'
   workflow_dispatch:
+    inputs:
+      deliver:
+        description: 'Deliver new qualified IPOs to Discord (unchecked = preview only)'
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'ipo_monitor/**'
+      - 'main.py'
+      - '.github/workflows/monitor.yml'
+
+concurrency:
+  group: transhare-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   monitor:
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: write
-
+    if: github.repository == 'mathewcoatney/transhare-monitor' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - run: pip install requests
+      - name: Validate the monitor before accessing live data
+        run: python -m unittest discover -s tests -v
 
-      - env:
+      - name: Set checkpoint identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Preview or deliver verified IPOs
+        env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          SEC_USER_AGENT: "TranshareMonitor mathewcoatney@gmail.com"
-        run: python daily_monitor.py
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'TranshareMonitor mathewcoatney@gmail.com' }}
+          DELIVERY_ENABLED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.deliver) }}
+          MONITOR_BRANCH: main
+        run: |
+          if [ "$DELIVERY_ENABLED" = "true" ]; then
+            python main.py scan --deliver --git-checkpoint
+          else
+            python main.py scan --check-webhook
+          fi
 
-      - run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git pull --rebase
-          git add seen_filings.json monitor_state.json
-          git diff --staged --quiet || git commit -m "Update monitor state"
-          git push || true
+      - name: Publish the scan report in the run summary
+        if: always()
+        run: |
+          if [ -f output/report.md ]; then
+            cat output/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The monitor did not finish. Inspect the failed step before enabling delivery." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Preserve evidence and recovery state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipo-monitor-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            output/
+            monitor_state.json
+          if-no-files-found: warn
+          retention-days: 30

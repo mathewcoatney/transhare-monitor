@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Transhare / VStock — Discord experience preview</title><style>
+:root{color-scheme:dark;--bg:#0c1119;--surface:#131b27;--text:#e5ebf3;--muted:#8d9bae;--line:#273141;--mint:#79d5c5;--font:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font);letter-spacing:-.01em}button,a,summary{-webkit-tap-highlight-color:transparent}a{color:#7fc9f5;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:5px}button{font:inherit}button,summary{cursor:pointer}[hidden]{display:none!important}
+.page{max-width:1390px;margin:0 auto;padding:34px 46px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid var(--line)}.brand{font-size:11px;letter-spacing:.2em;font-weight:750;display:flex;align-items:center;gap:14px}.brand-icon{display:grid;place-items:center;width:29px;height:29px;border:1px solid #41586a;border-radius:8px;font-size:17px;letter-spacing:-.12em;color:var(--mint);background:#16232a}.version{border:1px solid #2c394b;border-radius:30px;padding:5px 10px;color:#aab7c7;font:11px ui-monospace,monospace;letter-spacing:0}.topnote{color:var(--muted);font-size:12px}.hero{padding:48px 0 35px;display:flex;align-items:end;justify-content:space-between;gap:30px}.eyebrow{color:var(--mint);text-transform:uppercase;font-size:10px;letter-spacing:.19em;font-weight:700;margin:0 0 14px}.hero h1{font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.055em;margin:0 0 15px}.hero p{color:#9caabb;font-size:15px;max-width:610px;margin:0;line-height:1.7}.demo-badge{display:flex;align-items:center;gap:9px;background:#1a211f;color:#b5c8b5;border:1px solid #35413a;border-radius:8px;white-space:nowrap;font-size:11px;padding:9px 12px;margin-bottom:4px}.demo-dot{width:6px;height:6px;background:#a7bea1;border-radius:2px}
+.workspace{display:grid;grid-template-columns:185px minmax(0,1fr) 245px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#151c27;box-shadow:0 20px 70px #0002}.sidebar{background:#111824;border-right:1px solid #222c3a;padding:24px 13px}.server{font-weight:650;font-size:13px;margin:0 6px 31px}.server small{display:block;color:#7e8da1;font-weight:400;font-size:10px;letter-spacing:.12em;margin-top:7px}.channels-title{font-size:9px;letter-spacing:.14em;color:#6d7d93;font-weight:700;margin:0 7px 11px}.channel{color:#7f8da1;padding:9px 10px;border-radius:6px;margin-bottom:4px;font-size:12px;display:flex;gap:9px}.channel b{font-size:16px;line-height:1.2;font-weight:500;color:#6d7e93}.channel.selected{background:#25323d;color:#d9eee9}.channel.selected b{color:#79bdaf}.side-note{border-top:1px solid #242e3d;margin:29px 6px 0;padding-top:19px;color:#76879c;font-size:11px;line-height:1.7}.side-note strong{color:#a0b1c3;font-weight:500;display:block;margin-bottom:7px}.channel-view{min-width:0;background:#1c2330}.channel-header{height:57px;padding:0 23px;display:flex;align-items:center;border-bottom:1px solid #2a3242;gap:11px;font-size:13px;font-weight:550}.hash{font-size:22px;color:#718298;font-weight:350}.channel-header small{font-size:10px;color:#7f8da1;font-weight:400;letter-spacing:.02em;margin-left:auto}.stage-picker{display:flex;gap:5px;padding:18px 20px 0;flex-wrap:wrap}.stage-tab{background:transparent;color:#8a99ad;border:1px solid transparent;border-radius:6px;padding:6px 9px;font-size:9px;font-weight:650;letter-spacing:.04em;transition:.15s}.stage-tab:hover{background:#283344;color:#c8d4e2}.stage-tab[aria-selected=true]{border-color:#3a5661;background:#253d43;color:#a0e3de}.specimen{padding:24px 20px 25px}.message{display:flex;align-items:start;gap:12px}.avatar{flex-shrink:0;width:35px;height:35px;border-radius:12px;background:linear-gradient(150deg,#213f48,#23303d);border:1px solid #3c6670;color:#9de4da;font-size:21px;line-height:33px;text-align:center;font-weight:600}.avatar span{color:#d1ede7}.message-body{min-width:0;flex:1}.sender{font-size:12px;font-weight:650;margin:0 0 10px;display:flex;align-items:center;flex-wrap:wrap;gap:7px}.app-label{font-size:8px;letter-spacing:.03em;font-weight:650;line-height:15px;padding:0 5px;background:#5272d0;color:white;border-radius:3px}.timestamp{font-size:9px;color:#8592a6;font-weight:400;margin-left:3px}.embed{border-left:3px solid var(--accent);background:#121b26;border-radius:4px 8px 8px 4px;padding:21px 23px 17px;box-shadow:0 4px 15px #0001}.specimen-label{color:#71849b;font-size:8px;letter-spacing:.16em;font-weight:650;margin-bottom:12px}.embed h2{color:#d8e8f7;font-size:16px;line-height:1.45;letter-spacing:-.025em;margin:0 0 12px;font-weight:650}.description{margin:0 0 19px;color:#98a9be;font-size:11px;line-height:1.6}.description strong{color:var(--accent);letter-spacing:.1em;font-size:9px;display:inline-block;margin-bottom:4px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 23px}.field{min-width:0;font-size:11px;color:#bdc8d6;line-height:1.6;overflow-wrap:anywhere}.field.wide{grid-column:1/-1}.field h3{font-size:10px;letter-spacing:.015em;color:#e2e8ef;margin:0 0 5px;font-weight:650}.field strong{color:#a1b2c7;font-weight:500;font-size:10px}.field em{font-size:10px;line-height:1.7;color:#74879f}.field a{font-size:10px;color:#78bacc;white-space:normal}.field a span{font-size:8px;color:#728da8}.field:has(h3) {}.embed-footer{font-size:7px;letter-spacing:.035em;line-height:1.7;color:#5f738e;border-top:1px solid #233041;padding-top:13px;margin-top:19px}.payload{margin:18px 0 0 47px;border:1px solid #303a4c;border-radius:7px;color:#8fa1b7}.payload summary{padding:10px 12px;font-size:10px;list-style:none;display:flex;justify-content:space-between}.payload summary::-webkit-details-marker{display:none}.payload summary:before{content:'›';padding-right:8px}.payload[open] summary:before{transform:rotate(90deg)}.payload summary span{margin-left:auto;font:8px ui-monospace,monospace;color:#71839a}.payload pre{overflow:auto;max-height:360px;margin:0;padding:12px;background:#111923;border-top:1px solid #2d3849;font:10px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#a6bfd0}.annotations{background:#141c28;padding:25px 21px;border-left:1px solid #283243}.annotations .eyebrow{font-size:8px;color:#71849b;margin-bottom:24px}.annotation{margin-bottom:28px}.annotation-num{color:#55776e;font:10px ui-monospace,monospace;letter-spacing:.04em;margin-bottom:7px}.annotation h3{font-size:12px;font-weight:550;color:#bdcbd9;margin:0 0 8px}.annotation p{font-size:11px;color:#7e91a8;line-height:1.75;margin:0}.annotation strong{font-weight:500;color:#a8bdca}.annotation-divider{height:1px;background:#263445;margin:30px 0 24px}.workflow-label{font-size:9px;color:#6a7f97;letter-spacing:.1em;margin-bottom:13px}.small-check{font-size:10px;color:#97aaaf;line-height:2.3}.small-check span{color:#6e9c8e;margin-right:6px}.bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:29px;margin:30px 0}.principle{border-top:1px solid #293447;padding-top:17px}.principle .index{color:#587365;font:10px ui-monospace,monospace;margin-bottom:9px}.principle h2{font-size:13px;font-weight:550;margin:0 0 7px;color:#c2cdd8}.principle p{font-size:12px;color:#8293a9;line-height:1.8;margin:0}.demo-note{font-size:10px;line-height:1.8;color:#687b94;border-top:1px solid #243041;padding-top:20px;max-width:100%}.demo-note strong{font-weight:600;color:#8c9fb4}.footer{font-size:9px;letter-spacing:.08em;color:#4e637d;margin-top:22px;display:flex;justify-content:space-between}
+@media(min-width:1500px){.page{padding-top:45px}.hero{padding:52px 0 42px}.hero h1{font-size:51px}}
+@media(max-width:1150px){.workspace{grid-template-columns:155px minmax(0,1fr)}.annotations{display:none}.page{padding-left:30px;padding-right:30px}.sidebar{padding-left:8px;padding-right:8px}.hero h1{font-size:40px}}
+@media(max-width:740px){.page{padding:20px 15px 30px}.topbar{padding-bottom:18px}.brand{font-size:9px;gap:9px;letter-spacing:.13em}.topnote{display:none}.hero{padding:32px 0 25px;display:block}.hero h1{font-size:35px}.hero p{font-size:13px;max-width:410px}.demo-badge{display:inline-flex;margin-top:20px}.workspace{display:block;border-radius:11px}.sidebar{display:none}.channel-header{padding:0 15px;font-size:12px}.channel-header small{font-size:9px}.stage-picker{padding:15px 11px 0;gap:1px}.stage-tab{font-size:8px;padding:6px 7px}.specimen{padding:19px 11px 18px}.message{gap:8px}.avatar{width:27px;height:27px;font-size:17px;line-height:25px;border-radius:9px}.sender{font-size:11px;gap:5px}.timestamp{font-size:8px;display:block}.embed{padding:16px 14px}.embed h2{font-size:14px}.fields{gap:15px 12px}.field{font-size:10px}.field h3{font-size:9px}.description{font-size:10px}.payload{margin-left:35px}.payload summary{font-size:9px}.bottom{grid-template-columns:1fr;gap:20px}.principle{padding-top:13px}.principle .index{float:left;margin-right:12px;margin-top:3px}.principle p{margin-left:26px}.principle h2{font-size:12px}.footer{display:block;line-height:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body><main class="page">
+<header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">T·</span>TRANSHARE / VSTOCK<span class="version">v2.0</span></div><div class="topnote">Discord experience · design specimen</div></header>
+<section class="hero"><div><p class="eyebrow">IPO filing intelligence</p><h1>Every alert. Clear evidence.</h1><p>The terms that matter, the source behind them, and an honest account of what is still unconfirmed.</p></div><div class="demo-badge"><span class="demo-dot" aria-hidden="true"></span>Fictional examples · no live data</div></section>
+<div class="workspace">
+<aside class="sidebar" aria-label="Illustrative Discord channel"><div class="server">Research desk<small>DISCORD PREVIEW</small></div><div class="channels-title">IPO INTELLIGENCE</div><div class="channel selected"><b>#</b>transhare-vstock</div><div class="channel"><b>#</b>research-notes</div><div class="side-note"><strong>New names. Useful context.</strong>One introduction per issuer. Filing evidence stays attached to the research record.</div></aside>
+<div class="channel-view"><div class="channel-header"><span class="hash" aria-hidden="true">#</span>transhare-vstock<small>Evidence-led IPO alerts</small></div><div class="stage-picker" role="tablist" aria-label="Preview a filing stage"><button class="stage-tab" role="tab" aria-selected="false" data-target="0" type="button">PIPELINE</button><button class="stage-tab" role="tab" aria-selected="true" data-target="1" type="button">TERMS FILED</button><button class="stage-tab" role="tab" aria-selected="false" data-target="2" type="button">EFFECTIVE</button><button class="stage-tab" role="tab" aria-selected="false" data-target="3" type="button">FINAL PROSPECTUS</button></div><section class="specimen" data-index="0" hidden aria-label="PIPELINE example">
+      <div class="message"><div class="avatar" aria-hidden="true">T<span>·</span></div><div class="message-body">
+        <div class="sender">Transhare <span class="app-label">APP</span><span class="timestamp">Fictional example · 08:17</span></div>
+        <div class="embed" style="--accent:#7b91b2">
+          <div class="specimen-label">ILLUSTRATIVE FILING DATA</div>
+          <h2>DEMO  ·  Northline Example Holdings Ltd</h2><p class="description"><strong>PIPELINE</strong><br>Registration filed; proposed terms are not yet disclosed.</p>
+          <div class="fields"><div class="field inline"><h3>Listing disclosed</h3><div>NASDAQ</div></div><div class="field inline"><h3>Transfer agent</h3><div>Transhare Corporation</div></div><div class="field wide"><h3>Filing</h3><div>F-1 · Nov 30, 2026 · filed today</div></div><div class="field wide"><h3>Structure &amp; terms</h3><div><strong>Legal domicile</strong>  Cayman Islands<br><strong>Operations</strong>  Singapore</div></div><div class="field wide"><h3>Filing evidence</h3><div>“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”<br><a href="#demo-note" title="Illustrative link; fictional data">Read source <span aria-hidden="true">↗</span></a></div></div><div class="field wide"><h3>What still needs confirmation</h3><div>IPO date unconfirmed.</div></div><div class="field wide"><h3>Research links</h3><div><a href="#demo-note" title="Illustrative link; fictional data">Primary filing <span aria-hidden="true">↗</span></a>  ·  <a href="#demo-note" title="Illustrative link; fictional data">Issuer filings <span aria-hidden="true">↗</span></a>  ·  <a href="#demo-note" title="Illustrative link; fictional data">TradingView <span aria-hidden="true">↗</span></a></div></div></div><div class="embed-footer">TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions</div>
+        </div></div></div>
+      <details class="payload"><summary>Inspect the exact webhook payload <span>JSON</span></summary><pre>{
+  &quot;username&quot;: &quot;Transhare • IPO Intelligence&quot;,
+  &quot;allowed_mentions&quot;: {
+    &quot;parse&quot;: []
+  },
+  &quot;embeds&quot;: [
+    {
+      &quot;title&quot;: &quot;DEMO  ·  Northline Example Holdings Ltd&quot;,
+      &quot;description&quot;: &quot;**PIPELINE**\nRegistration filed; proposed terms are not yet disclosed.&quot;,
+      &quot;color&quot;: 8098226,
+      &quot;fields&quot;: [
+        {
+          &quot;name&quot;: &quot;Listing disclosed&quot;,
+          &quot;value&quot;: &quot;NASDAQ&quot;,
+          &quot;inline&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;Transfer agent&quot;,
+          &quot;value&quot;: &quot;Transhare Corporation&quot;,
+          &quot;inline&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;Filing&quot;,
+          &quot;value&quot;: &quot;F-1 · Nov 30, 2026 · filed today&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Structure &amp; terms&quot;,
+          &quot;value&quot;: &quot;**Legal domicile**  Cayman Islands\n**Operations**  Singapore&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Filing evidence&quot;,
+          &quot;value&quot;: &quot;“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”\n[Read source](https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm)&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;What still needs confirmation&quot;,
+          &quot;value&quot;: &quot;IPO date unconfirmed.&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Research links&quot;,
+          &quot;value&quot;: &quot;[Primary filing](https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1&amp;owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMO)&quot;,
+          &quot;inline&quot;: false
+        }
+      ],
+      &quot;footer&quot;: {
+        &quot;text&quot;: &quot;TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions&quot;
+      },
+      &quot;url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm&quot;
+    }
+  ]
+}</pre></details>
+    </section><section class="specimen" data-index="1"  aria-label="TERMS FILED example">
+      <div class="message"><div class="avatar" aria-hidden="true">T<span>·</span></div><div class="message-body">
+        <div class="sender">Transhare <span class="app-label">APP</span><span class="timestamp">Fictional example · 08:17</span></div>
+        <div class="embed" style="--accent:#57c7d4">
+          <div class="specimen-label">ILLUSTRATIVE FILING DATA</div>
+          <h2>DEMO  ·  Northline Example Holdings Ltd</h2><p class="description"><strong>TERMS FILED</strong><br>Proposed offering range and share count disclosed; launch date unconfirmed.</p>
+          <div class="fields"><div class="field inline"><h3>Listing disclosed</h3><div>NASDAQ</div></div><div class="field inline"><h3>Transfer agent</h3><div>Transhare Corporation</div></div><div class="field wide"><h3>Filing</h3><div>F-1/A · Nov 30, 2026 · filed today<br>3 amendments in this registration</div></div><div class="field wide"><h3>Offering terms</h3><div><strong>Proposed range</strong>  $4.00–$5.00 per ordinary share<br><strong>Offered shares</strong>  2,000,000 ordinary shares<br><em>Offered shares are not a verified tradable float.</em></div></div><div class="field wide"><h3>Offering participants</h3><div><strong>Underwriter</strong>  Example Securities LLC<br><strong>Auditor</strong>  Example Audit LLP</div></div><div class="field wide"><h3>Structure &amp; terms</h3><div><strong>Legal domicile</strong>  Cayman Islands<br><strong>Operations</strong>  Singapore<br>• Firm-commitment offering</div></div><div class="field wide"><h3>Filing evidence</h3><div>“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”<br><a href="#demo-note" title="Illustrative link; fictional data">Read source <span aria-hidden="true">↗</span></a></div></div><div class="field wide"><h3>What still needs confirmation</h3><div>IPO date unconfirmed.</div></div><div class="field wide"><h3>Research links</h3><div><a href="#demo-note" title="Illustrative link; fictional data">Primary filing <span aria-hidden="true">↗</span></a>  ·  <a href="#demo-note" title="Illustrative link; fictional data">Issuer filings <span aria-hidden="true">↗</span></a>  ·  <a href="#demo-note" title="Illustrative link; fictional data">TradingView <span aria-hidden="true">↗</span></a></div></div></div><div class="embed-footer">TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions</div>
+        </div></div></div>
+      <details class="payload"><summary>Inspect the exact webhook payload <span>JSON</span></summary><pre>{
+  &quot;username&quot;: &quot;Transhare • IPO Intelligence&quot;,
+  &quot;allowed_mentions&quot;: {
+    &quot;parse&quot;: []
+  },
+  &quot;embeds&quot;: [
+    {
+      &quot;title&quot;: &quot;DEMO  ·  Northline Example Holdings Ltd&quot;,
+      &quot;description&quot;: &quot;**TERMS FILED**\nProposed offering range and share count disclosed; launch date unconfirmed.&quot;,
+      &quot;color&quot;: 5752788,
+      &quot;fields&quot;: [
+        {
+          &quot;name&quot;: &quot;Listing disclosed&quot;,
+          &quot;value&quot;: &quot;NASDAQ&quot;,
+          &quot;inline&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;Transfer agent&quot;,
+          &quot;value&quot;: &quot;Transhare Corporation&quot;,
+          &quot;inline&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;Filing&quot;,
+          &quot;value&quot;: &quot;F-1/A · Nov 30, 2026 · filed today\n3 amendments in this registration&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Offering terms&quot;,
+          &quot;value&quot;: &quot;**Proposed range**  $4.00–$5.00 per ordinary share\n**Offered shares**  2,000,000 ordinary shares\n*Offered shares are not a verified tradable float.*&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Offering participants&quot;,
+          &quot;value&quot;: &quot;**Underwriter**  Example Securities LLC\n**Auditor**  Example Audit LLP&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Structure &amp; terms&quot;,
+          &quot;value&quot;: &quot;**Legal domicile**  Cayman Islands\n**Operations**  Singapore\n• Firm-commitment offering&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Filing evidence&quot;,
+          &quot;value&quot;: &quot;“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”\n[Read source](https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm)&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;What still needs confirmation&quot;,
+          &quot;value&quot;: &quot;IPO date unconfirmed.&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Research links&quot;,
+          &quot;value&quot;: &quot;[Primary filing](https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1&amp;owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMO)&quot;,
+          &quot;inline&quot;: false
+        }
+      ],
+      &quot;footer&quot;: {
+        &quot;text&quot;: &quot;TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions&quot;
+      },
+      &quot;url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm&quot;
+    }
+  ]
+}</pre></details>
+    </section><section class="specimen" data-index="2" hidden aria-label="EFFECTIVE example">
+      <div class="message"><div class="avatar" aria-hidden="true">T<span>·</span></div><div class="message-body">
+        <div class="sender">Transhare <span class="app-label">APP</span><span class="timestamp">Fictional example · 08:17</span></div>
+        <div class="embed" style="--accent:#cba76a">
+          <div class="specimen-label">ILLUSTRATIVE FILING DATA</div>
+          <h2>DEMU  ·  Harbor Example Acquisition Corp</h2><p class="description"><strong>EFFECTIVE</strong><br>The matching registration has an SEC notice of effectiveness; trading date unconfirmed.</p>
+          <div class="fields"><div class="field inline"><h3>Listing disclosed</h3><div>NASDAQ<br>SPAC · security type in filing</div></div><div class="field inline"><h3>Transfer agent</h3><div>VStock Transfer</div></div><div class="field wide"><h3>Filing</h3><div>S-1/A · Nov 30, 2026 · filed today<br>2 amendments in this registration</div></div><div class="field wide"><h3>Offering terms</h3><div><strong>Offer price</strong>  $10.00 per unit<br><strong>Offered shares</strong>  10,000,000 units<br><em>Offered shares are not a verified tradable float.</em></div></div><div class="field wide"><h3>Offering participants</h3><div><strong>Underwriter</strong>  Example Securities LLC<br><strong>Auditor</strong>  Example Audit LLP</div></div><div class="field wide"><h3>Structure &amp; terms</h3><div><strong>Legal domicile</strong>  Delaware, United States<br>• Firm-commitment offering</div></div><div class="field wide"><h3>Filing evidence</h3><div>“This is an initial public offering of our units. No public market currently exists for our securities.”<br><a href="#demo-note" title="Illustrative link; fictional data">Read source <span aria-hidden="true">↗</span></a></div></div><div class="field wide"><h3>What still needs confirmation</h3><div>Registration effective. IPO date unconfirmed.</div></div><div class="field wide"><h3>Research links</h3><div><a href="#demo-note" title="Illustrative link; fictional data">Primary filing <span aria-hidden="true">↗</span></a>  ·  <a href="#demo-note" title="Illustrative link; fictional data">Issuer filings <span aria-hidden="true">↗</span></a>  ·  <a href="#demo-note" title="Illustrative link; fictional data">TradingView <span aria-hidden="true">↗</span></a></div></div></div><div class="embed-footer">TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions</div>
+        </div></div></div>
+      <details class="payload"><summary>Inspect the exact webhook payload <span>JSON</span></summary><pre>{
+  &quot;username&quot;: &quot;Transhare • IPO Intelligence&quot;,
+  &quot;allowed_mentions&quot;: {
+    &quot;parse&quot;: []
+  },
+  &quot;embeds&quot;: [
+    {
+      &quot;title&quot;: &quot;DEMU  ·  Harbor Example Acquisition Corp&quot;,
+      &quot;description&quot;: &quot;**EFFECTIVE**\nThe matching registration has an SEC notice of effectiveness; trading date unconfirmed.&quot;,
+      &quot;color&quot;: 13346666,
+      &quot;fields&quot;: [
+        {
+          &quot;name&quot;: &quot;Listing disclosed&quot;,
+          &quot;value&quot;: &quot;NASDAQ\nSPAC · security type in filing&quot;,
+          &quot;inline&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;Transfer agent&quot;,
+          &quot;value&quot;: &quot;VStock Transfer&quot;,
+          &quot;inline&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;Filing&quot;,
+          &quot;value&quot;: &quot;S-1/A · Nov 30, 2026 · filed today\n2 amendments in this registration&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Offering terms&quot;,
+          &quot;value&quot;: &quot;**Offer price**  $10.00 per unit\n**Offered shares**  10,000,000 units\n*Offered shares are not a verified tradable float.*&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Offering participants&quot;,
+          &quot;value&quot;: &quot;**Underwriter**  Example Securities LLC\n**Auditor**  Example Audit LLP&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Structure &amp; terms&quot;,
+          &quot;value&quot;: &quot;**Legal domicile**  Delaware, United States\n• Firm-commitment offering&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Filing evidence&quot;,
+          &quot;value&quot;: &quot;“This is an initial public offering of our units. No public market currently exists for our securities.”\n[Read source](https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm)&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;What still needs confirmation&quot;,
+          &quot;value&quot;: &quot;Registration effective. IPO date unconfirmed.&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Research links&quot;,
+          &quot;value&quot;: &quot;[Primary filing](https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1&amp;owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMU)&quot;,
+          &quot;inline&quot;: false
+        }
+      ],
+      &quot;footer&quot;: {
+        &quot;text&quot;: &quot;TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions&quot;
+      },
+      &quot;url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm&quot;
+    }
+  ]
+}</pre></details>
+    </section><section class="specimen" data-index="3" hidden aria-label="FINAL PROSPECTUS example">
+      <div class="message"><div class="avatar" aria-hidden="true">T<span>·</span></div><div class="message-body">
+        <div class="sender">Transhare <span class="app-label">APP</span><span class="timestamp">Fictional example · 08:17</span></div>
+        <div class="embed" style="--accent:#8dbfa7">
+          <div class="specimen-label">ILLUSTRATIVE FILING DATA</div>
+          <h2>DEMO  ·  Northline Example Holdings Ltd</h2><p class="description"><strong>FINAL PROSPECTUS</strong><br>Recent initial-offering final prospectus filed with a fixed offer price.</p>
+          <div class="fields"><div class="field inline"><h3>Listing disclosed</h3><div>NASDAQ</div></div><div class="field inline"><h3>Transfer agent</h3><div>Transhare Corporation</div></div><div class="field wide"><h3>Filing</h3><div>424B4 · Nov 30, 2026 · filed today<br>4 amendments in this registration</div></div><div class="field wide"><h3>Offering terms</h3><div><strong>Offer price</strong>  $4.50 per ordinary share<br><strong>Offered shares</strong>  2,000,000 ordinary shares<br><em>Offered shares are not a verified tradable float.</em></div></div><div class="field wide"><h3>Offering participants</h3><div><strong>Underwriter</strong>  Example Securities LLC<br><strong>Auditor</strong>  Example Audit LLP</div></div><div class="field wide"><h3>Structure &amp; terms</h3><div><strong>Legal domicile</strong>  Cayman Islands<br><strong>Operations</strong>  Singapore<br>• Firm-commitment offering</div></div><div class="field wide"><h3>Filing evidence</h3><div>“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”<br><a href="#demo-note" title="Illustrative link; fictional data">Read source <span aria-hidden="true">↗</span></a></div></div><div class="field wide"><h3>What still needs confirmation</h3><div>Final prospectus filed. Trading status is not independently verified.</div></div><div class="field wide"><h3>Research links</h3><div><a href="#demo-note" title="Illustrative link; fictional data">Primary filing <span aria-hidden="true">↗</span></a>  ·  <a href="#demo-note" title="Illustrative link; fictional data">Issuer filings <span aria-hidden="true">↗</span></a>  ·  <a href="#demo-note" title="Illustrative link; fictional data">TradingView <span aria-hidden="true">↗</span></a></div></div></div><div class="embed-footer">TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions</div>
+        </div></div></div>
+      <details class="payload"><summary>Inspect the exact webhook payload <span>JSON</span></summary><pre>{
+  &quot;username&quot;: &quot;Transhare • IPO Intelligence&quot;,
+  &quot;allowed_mentions&quot;: {
+    &quot;parse&quot;: []
+  },
+  &quot;embeds&quot;: [
+    {
+      &quot;title&quot;: &quot;DEMO  ·  Northline Example Holdings Ltd&quot;,
+      &quot;description&quot;: &quot;**FINAL PROSPECTUS**\nRecent initial-offering final prospectus filed with a fixed offer price.&quot;,
+      &quot;color&quot;: 9289639,
+      &quot;fields&quot;: [
+        {
+          &quot;name&quot;: &quot;Listing disclosed&quot;,
+          &quot;value&quot;: &quot;NASDAQ&quot;,
+          &quot;inline&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;Transfer agent&quot;,
+          &quot;value&quot;: &quot;Transhare Corporation&quot;,
+          &quot;inline&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;Filing&quot;,
+          &quot;value&quot;: &quot;424B4 · Nov 30, 2026 · filed today\n4 amendments in this registration&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Offering terms&quot;,
+          &quot;value&quot;: &quot;**Offer price**  $4.50 per ordinary share\n**Offered shares**  2,000,000 ordinary shares\n*Offered shares are not a verified tradable float.*&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Offering participants&quot;,
+          &quot;value&quot;: &quot;**Underwriter**  Example Securities LLC\n**Auditor**  Example Audit LLP&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Structure &amp; terms&quot;,
+          &quot;value&quot;: &quot;**Legal domicile**  Cayman Islands\n**Operations**  Singapore\n• Firm-commitment offering&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Filing evidence&quot;,
+          &quot;value&quot;: &quot;“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”\n[Read source](https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm)&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;What still needs confirmation&quot;,
+          &quot;value&quot;: &quot;Final prospectus filed. Trading status is not independently verified.&quot;,
+          &quot;inline&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;Research links&quot;,
+          &quot;value&quot;: &quot;[Primary filing](https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1&amp;owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMO)&quot;,
+          &quot;inline&quot;: false
+        }
+      ],
+      &quot;footer&quot;: {
+        &quot;text&quot;: &quot;TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions&quot;
+      },
+      &quot;url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm&quot;
+    }
+  ]
+}</pre></details>
+    </section></div>
+<aside class="annotations"><p class="eyebrow">The card, explained</p><div class="annotation"><div class="annotation-num">01 / CONTEXT</div><h3>A factual stage</h3><p>Registration, disclosed terms, effectiveness, or final prospectus. <strong>No prediction from amendment count.</strong></p></div><div class="annotation"><div class="annotation-num">02 / RESEARCH</div><h3>The details worth opening</h3><p>Price and offered shares when disclosed. Named providers, legal domicile and operations stay distinct.</p></div><div class="annotation"><div class="annotation-num">03 / EVIDENCE</div><h3>Go straight to the filing</h3><p>A short source excerpt supports the alert. Full evidence and exclusion reasons remain in the scan report.</p></div><div class="annotation-divider"></div><div class="workflow-label">DELIVERY PRINCIPLES</div><div class="small-check"><span>✓</span> No repeated ticker introductions</div><div class="small-check"><span>✓</span> No invented float or launch date</div><div class="small-check"><span>✓</span> No role or everyone mentions</div><div class="small-check"><span>✓</span> Source links on every card</div></aside>
+</div>
+<section class="bottom" aria-label="Design principles"><div class="principle"><div class="index">01</div><h2>Upcoming offering first</h2><p>Qualified new IPO filings get a concise card. Resales, secondary offerings and established public issuers stay out.</p></div><div class="principle"><div class="index">02</div><h2>Unknown means unconfirmed</h2><p>An effective registration is not a trading date. Offering size is not a verified float. The wording keeps that distinction visible.</p></div><div class="principle"><div class="index">03</div><h2>Traceable at every step</h2><p>Every card comes from the same structured facts used in the audit report and TradingView watchlist export.</p></div></section>
+<p class="demo-note" id="demo-note"><strong>Preview disclosure:</strong> All companies, ticker symbols, filing identifiers, dates, prices, share counts and participants shown here are fictional examples. The cards are rendered from the real <code>render_alert()</code> output. Source links in this preview deliberately stay on this page. This file does not connect to Discord or report a live scan.</p>
+<footer class="footer"><span>TRANSHARE / VSTOCK · IPO INTELLIGENCE</span><span>Self-contained preview · no external assets</span></footer>
+</main><script>
+const tabs=Array.from(document.querySelectorAll('.stage-tab'));
+function selectTab(tab){tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));document.querySelectorAll('.specimen').forEach(s=>s.hidden=s.dataset.index!==tab.dataset.target);}
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];selectTab(next);next.focus();}});});
+</script></body></html>
