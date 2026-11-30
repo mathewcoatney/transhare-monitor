@@ -19,6 +19,10 @@ Five amendments no longer mean “pricing soon.” A 424B4 no longer means “li
 
 **[Open the experience preview](docs/preview.html)** by downloading the HTML file and opening it in a browser. It contains four fictional example cards and their exact webhook payloads. GitHub's source view does not execute HTML.
 
+![Desktop experience preview using clearly labeled fictional filing data](docs/preview-desktop.png)
+
+[Mobile preview](docs/preview-mobile.png) · The preview shows the actual alert payloads in a browser-rendered layout. Discord controls its own fonts and spacing.
+
 ## What qualifies
 
 The monitor searches SEC full-text filings for Transhare and VStock, then reads the issuer's primary prospectus and submission history. It covers `S-1`, `S-1/A`, `F-1`, `F-1/A` and `424B4`.
