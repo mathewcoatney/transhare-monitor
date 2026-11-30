@@ -1,0 +1,504 @@
+{
+  "demo": true,
+  "notice": "Fictional examples, not live filings. All dates, prices, names, symbols and SEC identifiers are illustrative.",
+  "assessments": [
+    {
+      "filing": {
+        "cik": "0000000001",
+        "accession": "0000000001-26-000001",
+        "form": "F-1",
+        "filed": "2026-11-30",
+        "primary_document": "fictional-prospectus.htm",
+        "file_number": "333-DEMO",
+        "accepted_at": "",
+        "company": ""
+      },
+      "company": "Northline Example Holdings Ltd",
+      "disposition": "eligible",
+      "reasons": [],
+      "ticker": "DEMO",
+      "exchange": "NASDAQ",
+      "transfer_agent": "Transhare Corporation",
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; proposed terms are not yet disclosed.",
+      "amendment_count": 0,
+      "is_spac": false,
+      "facts": {
+        "ipo": {
+          "value": "Initial public offering",
+          "excerpt": "This is an initial public offering of our ordinary shares. No public market currently exists for our shares.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm"
+        },
+        "transfer_agent": {
+          "value": "Transhare Corporation",
+          "excerpt": "The transfer agent and registrar for our ordinary shares is Transhare Corporation.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm"
+        },
+        "domicile": {
+          "value": "Cayman Islands",
+          "excerpt": "We are incorporated in the Cayman Islands.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm"
+        },
+        "operations": {
+          "value": "Singapore",
+          "excerpt": "Our principal operating subsidiaries conduct their business in Singapore.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm"
+        }
+      },
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "filing": {
+        "cik": "0000000001",
+        "accession": "0000000001-26-000002",
+        "form": "F-1/A",
+        "filed": "2026-11-30",
+        "primary_document": "fictional-prospectus.htm",
+        "file_number": "333-DEMO",
+        "accepted_at": "",
+        "company": ""
+      },
+      "company": "Northline Example Holdings Ltd",
+      "disposition": "eligible",
+      "reasons": [],
+      "ticker": "DEMO",
+      "exchange": "NASDAQ",
+      "transfer_agent": "Transhare Corporation",
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering range and share count disclosed; launch date unconfirmed.",
+      "amendment_count": 3,
+      "is_spac": false,
+      "facts": {
+        "ipo": {
+          "value": "Initial public offering",
+          "excerpt": "This is an initial public offering of our ordinary shares. No public market currently exists for our shares.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        },
+        "transfer_agent": {
+          "value": "Transhare Corporation",
+          "excerpt": "The transfer agent and registrar for our ordinary shares is Transhare Corporation.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        },
+        "domicile": {
+          "value": "Cayman Islands",
+          "excerpt": "We are incorporated in the Cayman Islands.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        },
+        "operations": {
+          "value": "Singapore",
+          "excerpt": "Our principal operating subsidiaries conduct their business in Singapore.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        },
+        "offered_shares": {
+          "value": "2,000,000 ordinary shares",
+          "excerpt": "We are offering 2,000,000 ordinary shares.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        },
+        "underwriter": {
+          "value": "Example Securities LLC",
+          "excerpt": "Example Securities LLC is the representative of the underwriters.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        },
+        "auditor": {
+          "value": "Example Audit LLP",
+          "excerpt": "Our independent registered public accounting firm is Example Audit LLP.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        },
+        "price_range": {
+          "value": "$4.00–$5.00 per ordinary share",
+          "excerpt": "We expect the initial public offering price to be between $4.00 and $5.00 per ordinary share.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        }
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "warnings": []
+    },
+    {
+      "filing": {
+        "cik": "0000000001",
+        "accession": "0000000001-26-000003",
+        "form": "S-1/A",
+        "filed": "2026-11-30",
+        "primary_document": "fictional-prospectus.htm",
+        "file_number": "333-DEMO",
+        "accepted_at": "",
+        "company": ""
+      },
+      "company": "Harbor Example Acquisition Corp",
+      "disposition": "eligible",
+      "reasons": [],
+      "ticker": "DEMU",
+      "exchange": "NASDAQ",
+      "transfer_agent": "VStock Transfer",
+      "stage": "EFFECTIVE",
+      "stage_detail": "The matching registration has an SEC notice of effectiveness; trading date unconfirmed.",
+      "amendment_count": 2,
+      "is_spac": true,
+      "facts": {
+        "ipo": {
+          "value": "Initial public offering",
+          "excerpt": "This is an initial public offering of our units. No public market currently exists for our securities.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        },
+        "transfer_agent": {
+          "value": "VStock Transfer",
+          "excerpt": "The transfer agent and registrar for our securities is VStock Transfer.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        },
+        "domicile": {
+          "value": "Delaware, United States",
+          "excerpt": "We are incorporated in Delaware.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        },
+        "offered_shares": {
+          "value": "10,000,000 units",
+          "excerpt": "We are offering 10,000,000 units in this initial public offering.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        },
+        "underwriter": {
+          "value": "Example Securities LLC",
+          "excerpt": "Example Securities LLC is the representative of the underwriters.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        },
+        "auditor": {
+          "value": "Example Audit LLP",
+          "excerpt": "Our independent registered public accounting firm is Example Audit LLP.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        },
+        "effectiveness": {
+          "value": "Registration effective",
+          "excerpt": "The matching registration has a notice of effectiveness dated November 30, 2026.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        },
+        "offer_price": {
+          "value": "$10.00 per unit",
+          "excerpt": "Each unit has an offering price of $10.00.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        }
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "warnings": []
+    },
+    {
+      "filing": {
+        "cik": "0000000001",
+        "accession": "0000000001-26-000004",
+        "form": "424B4",
+        "filed": "2026-11-30",
+        "primary_document": "fictional-prospectus.htm",
+        "file_number": "333-DEMO",
+        "accepted_at": "",
+        "company": ""
+      },
+      "company": "Northline Example Holdings Ltd",
+      "disposition": "eligible",
+      "reasons": [],
+      "ticker": "DEMO",
+      "exchange": "NASDAQ",
+      "transfer_agent": "Transhare Corporation",
+      "stage": "FINAL PROSPECTUS",
+      "stage_detail": "Recent initial-offering final prospectus filed with a fixed offer price.",
+      "amendment_count": 4,
+      "is_spac": false,
+      "facts": {
+        "ipo": {
+          "value": "Initial public offering",
+          "excerpt": "This is an initial public offering of our ordinary shares. No public market currently exists for our shares.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        },
+        "transfer_agent": {
+          "value": "Transhare Corporation",
+          "excerpt": "The transfer agent and registrar for our ordinary shares is Transhare Corporation.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        },
+        "domicile": {
+          "value": "Cayman Islands",
+          "excerpt": "We are incorporated in the Cayman Islands.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        },
+        "operations": {
+          "value": "Singapore",
+          "excerpt": "Our principal operating subsidiaries conduct their business in Singapore.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        },
+        "offered_shares": {
+          "value": "2,000,000 ordinary shares",
+          "excerpt": "We are offering 2,000,000 ordinary shares.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        },
+        "underwriter": {
+          "value": "Example Securities LLC",
+          "excerpt": "Example Securities LLC is the representative of the underwriters.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        },
+        "auditor": {
+          "value": "Example Audit LLP",
+          "excerpt": "Our independent registered public accounting firm is Example Audit LLP.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        },
+        "offer_price": {
+          "value": "$4.50 per ordinary share",
+          "excerpt": "The initial public offering price is $4.50 per ordinary share.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        }
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "warnings": []
+    }
+  ],
+  "payloads": [
+    {
+      "username": "Transhare • IPO Intelligence",
+      "allowed_mentions": {
+        "parse": []
+      },
+      "embeds": [
+        {
+          "title": "DEMO  ·  Northline Example Holdings Ltd",
+          "description": "**PIPELINE**\nRegistration filed; proposed terms are not yet disclosed.",
+          "color": 8098226,
+          "fields": [
+            {
+              "name": "Listing disclosed",
+              "value": "NASDAQ",
+              "inline": true
+            },
+            {
+              "name": "Transfer agent",
+              "value": "Transhare Corporation",
+              "inline": true
+            },
+            {
+              "name": "Filing",
+              "value": "F-1 · Nov 30, 2026 · filed today",
+              "inline": false
+            },
+            {
+              "name": "Structure & terms",
+              "value": "**Legal domicile**  Cayman Islands\n**Operations**  Singapore",
+              "inline": false
+            },
+            {
+              "name": "Filing evidence",
+              "value": "“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”\n[Read source](https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm)",
+              "inline": false
+            },
+            {
+              "name": "What still needs confirmation",
+              "value": "IPO date unconfirmed.",
+              "inline": false
+            },
+            {
+              "name": "Research links",
+              "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1&owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMO)",
+              "inline": false
+            }
+          ],
+          "footer": {
+            "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions"
+          },
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm"
+        }
+      ]
+    },
+    {
+      "username": "Transhare • IPO Intelligence",
+      "allowed_mentions": {
+        "parse": []
+      },
+      "embeds": [
+        {
+          "title": "DEMO  ·  Northline Example Holdings Ltd",
+          "description": "**TERMS FILED**\nProposed offering range and share count disclosed; launch date unconfirmed.",
+          "color": 5752788,
+          "fields": [
+            {
+              "name": "Listing disclosed",
+              "value": "NASDAQ",
+              "inline": true
+            },
+            {
+              "name": "Transfer agent",
+              "value": "Transhare Corporation",
+              "inline": true
+            },
+            {
+              "name": "Filing",
+              "value": "F-1/A · Nov 30, 2026 · filed today\n3 amendments in this registration",
+              "inline": false
+            },
+            {
+              "name": "Offering terms",
+              "value": "**Proposed range**  $4.00–$5.00 per ordinary share\n**Offered shares**  2,000,000 ordinary shares\n*Offered shares are not a verified tradable float.*",
+              "inline": false
+            },
+            {
+              "name": "Offering participants",
+              "value": "**Underwriter**  Example Securities LLC\n**Auditor**  Example Audit LLP",
+              "inline": false
+            },
+            {
+              "name": "Structure & terms",
+              "value": "**Legal domicile**  Cayman Islands\n**Operations**  Singapore\n• Firm-commitment offering",
+              "inline": false
+            },
+            {
+              "name": "Filing evidence",
+              "value": "“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”\n[Read source](https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm)",
+              "inline": false
+            },
+            {
+              "name": "What still needs confirmation",
+              "value": "IPO date unconfirmed.",
+              "inline": false
+            },
+            {
+              "name": "Research links",
+              "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1&owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMO)",
+              "inline": false
+            }
+          ],
+          "footer": {
+            "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions"
+          },
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000002/fictional-prospectus.htm"
+        }
+      ]
+    },
+    {
+      "username": "Transhare • IPO Intelligence",
+      "allowed_mentions": {
+        "parse": []
+      },
+      "embeds": [
+        {
+          "title": "DEMU  ·  Harbor Example Acquisition Corp",
+          "description": "**EFFECTIVE**\nThe matching registration has an SEC notice of effectiveness; trading date unconfirmed.",
+          "color": 13346666,
+          "fields": [
+            {
+              "name": "Listing disclosed",
+              "value": "NASDAQ\nSPAC · security type in filing",
+              "inline": true
+            },
+            {
+              "name": "Transfer agent",
+              "value": "VStock Transfer",
+              "inline": true
+            },
+            {
+              "name": "Filing",
+              "value": "S-1/A · Nov 30, 2026 · filed today\n2 amendments in this registration",
+              "inline": false
+            },
+            {
+              "name": "Offering terms",
+              "value": "**Offer price**  $10.00 per unit\n**Offered shares**  10,000,000 units\n*Offered shares are not a verified tradable float.*",
+              "inline": false
+            },
+            {
+              "name": "Offering participants",
+              "value": "**Underwriter**  Example Securities LLC\n**Auditor**  Example Audit LLP",
+              "inline": false
+            },
+            {
+              "name": "Structure & terms",
+              "value": "**Legal domicile**  Delaware, United States\n• Firm-commitment offering",
+              "inline": false
+            },
+            {
+              "name": "Filing evidence",
+              "value": "“This is an initial public offering of our units. No public market currently exists for our securities.”\n[Read source](https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm)",
+              "inline": false
+            },
+            {
+              "name": "What still needs confirmation",
+              "value": "Registration effective. IPO date unconfirmed.",
+              "inline": false
+            },
+            {
+              "name": "Research links",
+              "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1&owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMU)",
+              "inline": false
+            }
+          ],
+          "footer": {
+            "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions"
+          },
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000003/fictional-prospectus.htm"
+        }
+      ]
+    },
+    {
+      "username": "Transhare • IPO Intelligence",
+      "allowed_mentions": {
+        "parse": []
+      },
+      "embeds": [
+        {
+          "title": "DEMO  ·  Northline Example Holdings Ltd",
+          "description": "**FINAL PROSPECTUS**\nRecent initial-offering final prospectus filed with a fixed offer price.",
+          "color": 9289639,
+          "fields": [
+            {
+              "name": "Listing disclosed",
+              "value": "NASDAQ",
+              "inline": true
+            },
+            {
+              "name": "Transfer agent",
+              "value": "Transhare Corporation",
+              "inline": true
+            },
+            {
+              "name": "Filing",
+              "value": "424B4 · Nov 30, 2026 · filed today\n4 amendments in this registration",
+              "inline": false
+            },
+            {
+              "name": "Offering terms",
+              "value": "**Offer price**  $4.50 per ordinary share\n**Offered shares**  2,000,000 ordinary shares\n*Offered shares are not a verified tradable float.*",
+              "inline": false
+            },
+            {
+              "name": "Offering participants",
+              "value": "**Underwriter**  Example Securities LLC\n**Auditor**  Example Audit LLP",
+              "inline": false
+            },
+            {
+              "name": "Structure & terms",
+              "value": "**Legal domicile**  Cayman Islands\n**Operations**  Singapore\n• Firm-commitment offering",
+              "inline": false
+            },
+            {
+              "name": "Filing evidence",
+              "value": "“This is an initial public offering of our ordinary shares. No public market currently exists for our shares.”\n[Read source](https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm)",
+              "inline": false
+            },
+            {
+              "name": "What still needs confirmation",
+              "value": "Final prospectus filed. Trading status is not independently verified.",
+              "inline": false
+            },
+            {
+              "name": "Research links",
+              "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1&owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMO)",
+              "inline": false
+            }
+          ],
+          "footer": {
+            "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions"
+          },
+          "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm"
+        }
+      ]
+    }
+  ]
+}
