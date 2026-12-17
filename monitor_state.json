@@ -1231,9 +1231,12 @@
       "ticker": ""
     },
     "0001973276": {
+      "announced_ticker": "LIS",
       "company": "LIS Technologies Inc",
+      "first_alert_at": "2026-12-17T14:47:10.974441+00:00",
       "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
       "last_snapshot_key": "0001973276:0001493152-26-057152",
+      "message_id": "1583133463102628048",
       "ticker": "LIS"
     },
     "0001989930": {
@@ -1375,7 +1378,7 @@
     "scan_complete": true,
     "search_end": "2026-12-17",
     "search_start": "2026-11-02",
-    "sent": 0,
+    "sent": 1,
     "started_at": "2026-12-17T14:47:07.245797+00:00",
     "suppressed": 5,
     "uncertain": 0,
@@ -1485,7 +1488,9 @@
       "attempted_at": "2026-12-17T14:47:08.900758+00:00",
       "cik": "0001973276",
       "created_at": "2026-12-17T14:47:07.245797+00:00",
+      "error": "",
       "filing_key": "0001973276:0001493152-26-057152",
+      "message_id": "1583133463102628048",
       "payload": {
         "allowed_mentions": {
           "parse": []
@@ -1540,7 +1545,8 @@
         ],
         "username": "Transhare • IPO Intelligence"
       },
-      "status": "sending",
+      "sent_at": "2026-12-17T14:47:10.974441+00:00",
+      "status": "sent",
       "ticker": "LIS"
     },
     "issuer:0002160422": {
