@@ -1348,9 +1348,12 @@
       "ticker": ""
     },
     "0002160422": {
+      "announced_ticker": "KACQ.U",
       "company": "Kartoon Studios Acquisition Corp",
+      "first_alert_at": "2026-12-17T14:47:14.246974+00:00",
       "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
       "last_snapshot_key": "0002160422:0001104659-26-137940",
+      "message_id": "1583133476541173881",
       "ticker": "KACQ.U"
     },
     "0002162540": {
@@ -1378,7 +1381,7 @@
     "scan_complete": true,
     "search_end": "2026-12-17",
     "search_start": "2026-11-02",
-    "sent": 1,
+    "sent": 2,
     "started_at": "2026-12-17T14:47:07.245797+00:00",
     "suppressed": 5,
     "uncertain": 0,
@@ -1553,7 +1556,9 @@
       "attempted_at": "2026-12-17T14:47:12.363719+00:00",
       "cik": "0002160422",
       "created_at": "2026-12-17T14:47:07.245797+00:00",
+      "error": "",
       "filing_key": "0002160422:0001104659-26-137940",
+      "message_id": "1583133476541173881",
       "payload": {
         "allowed_mentions": {
           "parse": []
@@ -1613,7 +1618,8 @@
         ],
         "username": "Transhare • IPO Intelligence"
       },
-      "status": "sending",
+      "sent_at": "2026-12-17T14:47:14.246974+00:00",
+      "status": "sent",
       "ticker": "KACQ.U"
     }
   },
