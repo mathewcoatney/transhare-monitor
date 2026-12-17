@@ -46,5 +46,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Check each public source independently without Discord credentials
-        run: python scripts/check_sources.py
+      - name: Validate collection and live venue data without Discord credentials
+        run: |
+          mkdir -p output
+          git fetch --no-tags --depth=1 origin refs/heads/data/ipo-research
+          git show FETCH_HEAD:research/snapshot.json > output/snapshot.json
+          python -m ipo_monitor.snapshot preview
+          cat output/volume.md >> "$GITHUB_STEP_SUMMARY"

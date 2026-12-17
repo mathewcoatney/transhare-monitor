@@ -109,7 +109,7 @@ def universe(records, pairs, directory):
     return rows
 
 
-def screen(rows, market, today, errors, now):
+def screen(rows, market, today, errors, now, prepared=None):
     days = sessions(today - timedelta(days=45), today - timedelta(days=1))[-22:]
     as_of = days[-1].isoformat()
     # Fetch the halt snapshot AFTER slower price reads. No quotation-only
@@ -121,6 +121,13 @@ def screen(rows, market, today, errors, now):
         try:
             if row["filed"] > days[0].isoformat():
                 row.update(measure({}, days, row["filed"]))
+                continue
+            if prepared is not None:
+                metric = prepared.get(row["key"])
+                if not metric or metric.get("status", "").startswith("HOLD"):
+                    row["status"] = "HOLD • no verified volume window"
+                    continue
+                row.update(metric)
                 continue
             bars = market.history(ticker, days[0], days[-1])
             row.update(measure(bars, days, row["filed"]))
@@ -255,19 +262,28 @@ def report(rows, summary):
 
 
 def run(sec, market, store, seed, out, *, webhook=None, now=lambda: datetime.now(timezone.utc),
-        publish=None):
+        publish=None, packet=None):
     today = now().astimezone(ET).date()
     errors = []
     state = store.data if webhook else copy.deepcopy(store.data)
     cache = {**seed, **state.get("recent_finals", {})}
-    records = inventory(sec, today, cache, errors)
+    prepared = None
+    if packet is not None:
+        if packet["session"] != sessions(today - timedelta(days=10), today - timedelta(days=1))[-1].isoformat():
+            raise DataError("Wrong daily session in volume snapshot.")
+        records = {k: seed[k] for k in packet["seed_keys"]}
+        records.update(packet["other_finals"])
+        pairs = {tuple(pair) for pair in packet["matched"]}
+        prepared = packet["metrics"]
+    else:
+        records = inventory(sec, today, cache, errors)
+        pairs = sec_pairs(sec.json(LISTINGS))
     discovery_complete = not errors
-    pairs = sec_pairs(sec.json(LISTINGS))
     directory = parse_directory(market.fetch(DIRECTORY), today)
     rows = universe(records, pairs, directory)
     if records and not any(r["listed"] for r in rows):
         raise DataError("No matched securities. Check directory coverage before updating the list.")
-    session, stamp = screen(rows, market, today, errors, now)
+    session, stamp = screen(rows, market, today, errors, now, prepared)
     text = listed_text(rows)
     held = new_halts(rows, state)
     payload = digest(rows, session, stamp, partial=bool(errors), held=held)

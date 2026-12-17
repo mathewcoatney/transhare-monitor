@@ -43,7 +43,7 @@ class Monitor:
         # Recover the entire gap after an outage, with a seven-day overlap.
         return min(self.as_of - timedelta(days=self.ongoing_days), watermark - timedelta(days=self.ongoing_days))
 
-    def run(self, *, deliver=False, out_dir: Path | None = None) -> dict:
+    def run(self, *, deliver=False, out_dir: Path | None = None, packet=None) -> dict:
         if deliver and self.webhook is None:
             raise ValueError("Delivery requires DISCORD_WEBHOOK_URL; no records have been marked sent.")
         if deliver and self.webhook_check is not None and not self.webhook_check.ready:
@@ -59,66 +59,83 @@ class Monitor:
         if self.webhook_check is not None:
             summary["webhook_ready"] = self.webhook_check.ready
         assessments: list[Assessment] = []
-        try:
-            discovered = self.sec.search(start, self.as_of)
-        except (SecError, ValueError) as exc:
-            summary["errors"].append(str(exc))
-            summary.update(healthy=False, completed_at=utc_now(), sec_requests=getattr(self.sec, "requests", 0))
-            state["last_run"] = summary
-            if deliver:
-                self.store.save()
-            self._reports(out_dir, assessments, summary, state)
-            return summary
-        summary["discovered"] = len(discovered)
-        log.info("Discovery complete: %s unique filings, %s through %s", len(discovered), start, self.as_of)
-        grouped = defaultdict(dict)
-        for filing in discovered:
-            grouped[filing.cik][filing.key] = filing
-        # Retry unresolved accessions, and continue tracking previously qualified
-        # issuers even when an EFFECT/RW/new amendment no longer mentions the agent.
-        for failure in state.get("failures", {}).values():
-            filing = Filing.from_dict(failure["filing"])
-            grouped[filing.cik][filing.key] = filing
-        for issuer in state.get("issuers", {}).values():
-            previous = state["filings"].get(issuer.get("last_snapshot_key"))
-            if previous and previous.get("disposition") == "eligible":
-                filing = Filing.from_dict(previous["filing"])
-                if (self.as_of - date.fromisoformat(filing.filed)).days <= 365:
-                    grouped[filing.cik][filing.key] = filing
-        current_by_cik = {}
-        for cik, candidates in sorted(grouped.items()):
-            candidate = max(candidates.values(), key=lambda f: (f.filed, f.accepted_at, f.accession))
-            log.info("Reviewing CIK %s (%s)", cik, candidate.company or "issuer")
-            try:
-                history = self.sec.history(cik)
-                candidate = self.sec.resolve(candidate, history)
-                # Inspect the issuer's newest supported primary filing, not an old
-                # agent mention left behind by an already completed IPO.
-                newer = [f for f in history.filings if f.form in FORMS and candidate.filed <= f.filed <= self.as_of.isoformat()]
-                if newer:
-                    candidate = max(newer, key=lambda f: (f.filed, f.accepted_at, f.accession))
-                reporting_issuer = any(f.form in PERIODIC_FORMS and f.filed <= self.as_of.isoformat() for f in history.filings)
-                document = "" if reporting_issuer else self.sec.document(candidate)
-                assessment = analyze_filing(candidate, document, history,
-                                            as_of=self.as_of, recent_final_days=self.recent_final_days)
-                assessments.append(assessment)
-                current_by_cik[cik] = assessment
-                state["filings"][candidate.key] = assessment.to_dict()
-                issuer = state["issuers"].setdefault(cik, {})
-                issuer.update({"last_snapshot_key": candidate.key, "last_checked_at": started,
-                               "ticker": assessment.ticker, "company": assessment.company})
+        if packet is not None:
+            # The collector transfers facts only. Queue policy, current ledger,
+            # message rendering, checkpoints and webhook access stay here.
+            if (packet["as_of"] != self.as_of.isoformat() or packet["start"] > start.isoformat()):
+                raise ValueError("Snapshot does not cover this filing window.")
+            summary.update(discovered=packet["discovered"], collected_at=packet["collected_at"])
+            assessments = [Assessment.from_dict(record) for record in packet["assessments"]]
+            current_by_cik = {a.filing.cik: a for a in assessments}
+            for cik, a in current_by_cik.items():
+                state["filings"][a.filing.key] = a.to_dict()
+                state["issuers"].setdefault(cik, {}).update(
+                    last_snapshot_key=a.filing.key, last_checked_at=packet["collected_at"],
+                    ticker=a.ticker, company=a.company)
                 for key, failure in list(state["failures"].items()):
                     if failure["filing"]["cik"] == cik:
                         del state["failures"][key]
+        else:
+            try:
+                discovered = self.sec.search(start, self.as_of)
             except (SecError, ValueError) as exc:
-                error = f"CIK {cik}: {exc}"
-                summary["errors"].append(error)
-                state["failures"][candidate.key] = {"filing": candidate.to_dict(), "error": str(exc), "last_attempt_at": started}
+                summary["errors"].append(str(exc))
+                summary.update(healthy=False, completed_at=utc_now(), sec_requests=getattr(self.sec, "requests", 0))
+                state["last_run"] = summary
+                if deliver:
+                    self.store.save()
+                self._reports(out_dir, assessments, summary, state)
+                return summary
+            summary["discovered"] = len(discovered)
+            log.info("Discovery complete: %s unique filings, %s through %s", len(discovered), start, self.as_of)
+            grouped = defaultdict(dict)
+            for filing in discovered:
+                grouped[filing.cik][filing.key] = filing
+            # Retry unresolved accessions, and continue tracking previously qualified
+            # issuers even when an EFFECT/RW/new amendment no longer mentions the agent.
+            for failure in state.get("failures", {}).values():
+                filing = Filing.from_dict(failure["filing"])
+                grouped[filing.cik][filing.key] = filing
+            for issuer in state.get("issuers", {}).values():
+                previous = state["filings"].get(issuer.get("last_snapshot_key"))
+                if previous and previous.get("disposition") == "eligible":
+                    filing = Filing.from_dict(previous["filing"])
+                    if (self.as_of - date.fromisoformat(filing.filed)).days <= 365:
+                        grouped[filing.cik][filing.key] = filing
+            current_by_cik = {}
+            for cik, candidates in sorted(grouped.items()):
+                candidate = max(candidates.values(), key=lambda f: (f.filed, f.accepted_at, f.accession))
+                log.info("Reviewing CIK %s (%s)", cik, candidate.company or "issuer")
+                try:
+                    history = self.sec.history(cik)
+                    candidate = self.sec.resolve(candidate, history)
+                    # Inspect the issuer's newest supported primary filing, not an old
+                    # agent mention left behind by an already completed IPO.
+                    newer = [f for f in history.filings if f.form in FORMS and candidate.filed <= f.filed <= self.as_of.isoformat()]
+                    if newer:
+                        candidate = max(newer, key=lambda f: (f.filed, f.accepted_at, f.accession))
+                    reporting_issuer = any(f.form in PERIODIC_FORMS and f.filed <= self.as_of.isoformat() for f in history.filings)
+                    document = "" if reporting_issuer else self.sec.document(candidate)
+                    assessment = analyze_filing(candidate, document, history,
+                                                as_of=self.as_of, recent_final_days=self.recent_final_days)
+                    assessments.append(assessment)
+                    current_by_cik[cik] = assessment
+                    state["filings"][candidate.key] = assessment.to_dict()
+                    issuer = state["issuers"].setdefault(cik, {})
+                    issuer.update({"last_snapshot_key": candidate.key, "last_checked_at": started,
+                                   "ticker": assessment.ticker, "company": assessment.company})
+                    for key, failure in list(state["failures"].items()):
+                        if failure["filing"]["cik"] == cik:
+                            del state["failures"][key]
+                except (SecError, ValueError) as exc:
+                    error = f"CIK {cik}: {exc}"
+                    summary["errors"].append(error)
+                    state["failures"][candidate.key] = {"filing": candidate.to_dict(), "error": str(exc), "last_attempt_at": started}
         summary["assessed"] = len(assessments)
         summary["dispositions"] = dict(Counter(a.disposition for a in assessments))
         summary["scan_complete"] = not summary["errors"]
         if summary["scan_complete"]:
-            state["last_complete_scan_utc"] = started
+            state["last_complete_scan_utc"] = packet["collected_at"] if packet else started
 
         # A previous crash after durable intent may have posted. Never replay it.
         for event in state["outbox"].values():
