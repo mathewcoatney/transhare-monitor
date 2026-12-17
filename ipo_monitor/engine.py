@@ -51,7 +51,7 @@ class Monitor:
         state = self.store.data if deliver else copy.deepcopy(self.store.data)
         started = utc_now()
         start = self.search_start(state)
-        summary = {"version": __version__, "mode": "delivery" if deliver else "preview",
+        summary = {"deferred": 0, "version": __version__, "mode": "delivery" if deliver else "preview",
                    "started_at": started, "as_of": self.as_of.isoformat(), "search_start": start.isoformat(),
                    "search_end": self.as_of.isoformat(), "discovered": 0, "assessed": 0,
                    "sent": 0, "suppressed": 0, "queued": 0, "uncertain": 0,
@@ -195,6 +195,7 @@ class Monitor:
                     if event["status"] != "pending" or event["cik"] not in current_by_cik:
                         continue
                     if event.get("next_attempt_at") and datetime.fromisoformat(event["next_attempt_at"]) > datetime.now(timezone.utc):
+                        summary["deferred"] += 1
                         continue
                     current = current_by_cik[event["cik"]]
                     # Another issuer may share a symbol; re-check after each send.
@@ -227,7 +228,7 @@ class Monitor:
         summary["completed_at"] = utc_now()
         if self.webhook_check is not None and not self.webhook_check.ready:
             summary["errors"].append(self.webhook_check.error)
-        summary["healthy"] = bool(summary["scan_complete"] and not summary["errors"] and not summary["uncertain"])
+        summary["healthy"] = bool(summary["scan_complete"] and not summary["errors"] and not summary["uncertain"] and not summary["deferred"])
         summary["sec_requests"] = getattr(self.sec, "requests", 0)
         state["last_run"] = summary
         if deliver:

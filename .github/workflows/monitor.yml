@@ -2,7 +2,7 @@ name: Transhare IPO Intelligence
 
 on:
   schedule:
-    # Preserve daily operation; move off the busy top of the hour.
+    # Fallback if the daily publication did not finish.
     - cron: '17 13 * * *'
   workflow_dispatch:
     inputs:
@@ -17,6 +17,7 @@ on:
       - 'ipo_monitor/**'
       - 'main.py'
       - 'research/finals.json'
+      - 'research/ready.json'
       - '.github/workflows/monitor.yml'
 
 concurrency:
@@ -56,17 +57,13 @@ jobs:
           git show FETCH_HEAD:research/snapshot.json > output/snapshot.json
           git rev-parse FETCH_HEAD > output/snapshot-commit.txt
 
-      - name: Recheck the venue and preview or deliver
+      - name: Check the daily publication and confirm delivery
         env:
+          BEFORE_SHA: ${{ github.event.before }}
+          PUSH_FORCED: ${{ toJSON(github.event.forced) }}
+          DELIVER_INPUT: ${{ inputs.deliver }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          DELIVERY_ENABLED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.deliver) }}
-          MONITOR_BRANCH: main
-        run: |
-          if [ "$DELIVERY_ENABLED" = "true" ]; then
-            python -m ipo_monitor.snapshot deliver
-          else
-            python -m ipo_monitor.snapshot preview --check-webhook
-          fi
+        run: python -m ipo_monitor.daily
 
       - name: Publish the scan report in the run summary
         if: always()
@@ -76,8 +73,8 @@ jobs:
           fi
           if [ -f output/report.md ]; then
             cat output/report.md >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "The monitor did not finish. Inspect the failed step before enabling delivery." >> "$GITHUB_STEP_SUMMARY"
+          elif [ ! -f research/delivery.json ]; then
+            echo "Check the monitor step for delivery status." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Preserve evidence and recovery state

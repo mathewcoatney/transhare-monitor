@@ -6,7 +6,7 @@ This guide explains what the monitor does automatically, how to review a run, an
 
 The existing public repository runs Python through GitHub Actions. The monitor uses a Discord incoming webhook; it does not need a Discord Gateway bot or Message Content Intent. SEC submissions and filings are public sources with no paid API key. [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [Discord webhooks](https://docs.discord.com/developers/resources/webhook)
 
-The default daily schedule is `17 13 * * *`: 13:17 UTC, 7:17 a.m. CST or 8:17 a.m. CDT. GitHub runs schedules on the default branch and can delay or drop scheduled jobs under load. Minute 17 avoids the start-of-hour concentration. Public-repository schedules may be disabled after 60 days without repository activity; check the workflow's status if runs stop. [Official scheduling behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+The daily request starts with a validated publication. The fallback schedule is `17 13 * * *`: 13:17 UTC, 7:17 a.m. CST or 8:17 a.m. CDT. GitHub runs schedules on the default branch and can delay or drop scheduled jobs under load. Minute 17 avoids the start-of-hour concentration. Public-repository schedules may be disabled after 60 days without repository activity; check the workflow's status if runs stop. [Official scheduling behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 Workflow runs are serialized so a manual run and scheduled run cannot send the same issuer concurrently. Delivery requires `contents: write` to save checkpoints. A repository or organization policy that prevents a checkpoint stops outgoing messages.
 
@@ -17,21 +17,27 @@ Some hosted runners reject EDGAR and Nasdaq history requests. An independent sch
 1. Check out current main, including both ledgers if present. Use Python 3.11 or later and a clean working directory.
 2. Run **python -m ipo_monitor.snapshot collect**. Allow paced requests to finish. On failure inspect the health files and run **python scripts/check_sources.py** to isolate the source. Do not publish partial output.
 3. Replace only **research/snapshot.json** on the existing **data/ipo-research** branch with the generated **output/snapshot.json**. Use a current blob SHA and compare the resulting blob with **git hash-object output/snapshot.json**. Keep private information and raw price files out of the repository.
-4. Actions fetches JSON as data. It never runs code from the data branch. Check the snapshot commit in the artifact. A packet must cover the scan window, match the release and Eastern date, identify the prior session and be at most six hours old. A missed collection needs a fresh run. Never edit the timestamp by hand.
-5. The collector re-queries the rolling window and uses immutable final-prospectus records plus previously saved additions. Reset a bad cached record only after reviewing its SEC accession. Refresh the market holiday table before 2029 or after an exceptional closure.
+4. With the publisher authenticated as the repository owner, copy only the generated **output/ready.json** to **research/ready.json** on **main** in its own commit. Use the current file SHA. This requests live delivery through the single monitor workflow. Never publish a ready file for an unverified upload. The marker contains the Eastern date, collection timestamp and SHA-256 of the exact snapshot bytes. No webhook credentials are available to the collector.
+5. Actions fetches JSON as data. It never runs code from the data branch. Check the snapshot commit in the artifact. A packet must cover the scan window, match the release and Eastern date, identify the prior session and be at most six hours old. A missed collection needs a fresh run. Never edit the timestamp by hand.
+6. The collector re-queries the rolling window and uses immutable final-prospectus records plus previously saved additions. Reset a bad cached record only after reviewing its SEC accession. Refresh the market holiday table before 2029 or after an exceptional closure.
 
 ## Trigger behavior
 
 | Trigger | Default behavior |
 | --- | --- |
-| Daily schedule | Deliver new qualified issuers, then review volume and new halt records once per completed session. |
+| Owner publication of only `research/ready.json` on main | Verify the single non-forced commit, marker and current data. Deliver the daily batch if still outstanding. |
+| Daily schedule | Recover an outstanding daily batch with a fresh, validated snapshot. |
 | Monitor-code or workflow push to `main` | Preview; no webhook messages. |
 | **Run workflow**, deliver unchecked | Preview; no webhook messages. |
 | **Run workflow**, deliver checked | Live delivery with durable Git checkpoints. |
 | Local `python main.py scan` | Preview. |
 | Local `python main.py scan --deliver --git-checkpoint` | Live delivery if configuration and checkpoint requirements are satisfied. |
 
-A preview does not update the persistent coverage cursor, pending queue or announced identities. It can show the same potential candidates repeatedly without affecting the next live run. Only the workflow's listed paths trigger its code-push preview; a documentation-only push does not.
+After both stages finish, **research/delivery.json** links to the completing run and records the date, session, coverage, queue and receipt counts. **confirmed** requires saved message identifiers. **quiet** records a completed day with no new messages. A prior date means today is still outstanding. The receipt contains no webhook or channel identifier. A failed run leaves the prior daily receipt in place.
+
+Live runs check the durable ledgers before sending. A late run after daily completion checks the saved totals and exits. A partial failure resumes only missing events, up to five new IPO cards per Eastern day. An unresolved send or inconsistent receipt blocks a retry pending reconciliation. Use the Actions summary and both saved ledgers when investigating a failure.
+
+A preview does not update the persistent coverage cursor, pending queue or announced identities. It can show the same potential candidates repeatedly without affecting the next live run. Only the listed paths start a code preview. Mixed code and marker commits cannot request a delivery.
 
 Scheduled snapshot delivery always uses Git checkpoints. A standalone local `--deliver` can use durable local files without Git, but that is not the workflow used by this repository and should not be run from disposable storage.
 

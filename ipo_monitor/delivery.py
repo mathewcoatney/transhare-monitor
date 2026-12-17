@@ -106,14 +106,27 @@ class DiscordWebhook:
         self._inspect = inspect or _inspect
         parsed = urlsplit(self._url)
         self._inspection_url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", ""))
+        self._destination = dict(parse_qsl(parsed.query)).get('thread_id')
         self._webhook_id = parsed.path.split("/")[-2]
 
     def check(self) -> WebhookCheck:
         """Verify the configured secret by GET, without posting or exposing IDs."""
         try:
-            status, headers, body = self._inspect(self._inspection_url)
-            if status != 200:
-                return WebhookCheck(False, "Discord webhook access could not be verified; check the configured secret.")
+            for attempt in range(3):
+                try:
+                    status, headers, body = self._inspect(self._inspection_url)
+                except OSError:
+                    status, headers, body = 0, {}, b""
+                if status == 200:
+                    break
+                if status in {401, 403, 404}:
+                    return WebhookCheck(False, f"Discord webhook unavailable (HTTP {status}). Check the repository secret and channel.")
+                if status not in (0, 408, 429, 500, 502, 503, 504) or attempt == 2:
+                    return WebhookCheck(False, "Discord metadata check failed. No messages attempted.")
+                delay = _cooldown(headers, body)
+                if (status == 429 and delay is None) or (delay or 0) > 30:
+                    return WebhookCheck(False, "Discord requested a cooldown. Check again later.")
+                self._sleep(max(2 ** attempt, delay or 0))
             if not isinstance(headers, dict) or not isinstance(body, (bytes, str)):
                 return WebhookCheck(False, "Discord returned invalid webhook metadata; access remains unverified.")
             metadata = json.loads(body)
@@ -123,6 +136,8 @@ class DiscordWebhook:
             if (not isinstance(webhook_id, str) or webhook_id != self._webhook_id
                     or not isinstance(channel_id, str) or not re.fullmatch(r"\d{1,25}", channel_id)):
                 return WebhookCheck(False, "Discord webhook metadata did not verify the configured destination.")
+            if not self._destination:
+                self._destination = channel_id
             return WebhookCheck(True)
         except Exception:
             # Exception details and metadata can contain webhook tokens or IDs.
@@ -153,6 +168,10 @@ class DiscordWebhook:
                 except (ValueError, UnicodeError):
                     message_id = None
                 if isinstance(message_id, str) and re.fullmatch(r"\d{1,25}", message_id):
+                    if (receipt.get("webhook_id", self._webhook_id) != self._webhook_id
+                            or (self._destination is not None and
+                                receipt.get("channel_id", self._destination) != self._destination)):
+                        return DeliveryResult("uncertain", error="The Discord receipt did not match the configured destination.")
                     return DeliveryResult("sent", message_id=message_id)
                 return DeliveryResult("uncertain", error="Discord returned no valid message receipt; check the channel before retrying.")
             if status == 429:
