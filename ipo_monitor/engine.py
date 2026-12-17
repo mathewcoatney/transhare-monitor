@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from . import __version__
 from .analysis import PERIODIC_FORMS, analyze_filing
 from .models import Assessment, Filing
 from .presentation import export_watchlist, render_alert, render_report
@@ -50,7 +51,7 @@ class Monitor:
         state = self.store.data if deliver else copy.deepcopy(self.store.data)
         started = utc_now()
         start = self.search_start(state)
-        summary = {"version": "2.0.0", "mode": "delivery" if deliver else "preview",
+        summary = {"version": __version__, "mode": "delivery" if deliver else "preview",
                    "started_at": started, "as_of": self.as_of.isoformat(), "search_start": start.isoformat(),
                    "search_end": self.as_of.isoformat(), "discovered": 0, "assessed": 0,
                    "sent": 0, "suppressed": 0, "queued": 0, "uncertain": 0,
@@ -160,7 +161,9 @@ class Monitor:
             if current is None:
                 continue  # unresolved; not deliverable in this run
             age = (self.as_of - date.fromisoformat(current.filing.filed)).days
-            if not current.eligible or age > self.alert_max_age_days or self._announced(state, event["cik"], current.ticker):
+            if (not current.eligible or not 0 <= age <= self.alert_max_age_days
+                    or event["filing_key"] != current.filing.key
+                    or self._announced(state, event["cik"], current.ticker)):
                 event.update(status="cancelled", error="No longer a fresh, unannounced qualified IPO.")
         summary["queued"] = sum(e["status"] == "pending" for e in state["outbox"].values())
         state["last_run"] = summary
@@ -238,7 +241,11 @@ class Monitor:
             (out_dir / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         dump("health.json", summary)
         dump("candidates.json", [a.to_dict() for a in assessments])
-        dump("discord-preview.json", [render_alert(a) for a in assessments if a.eligible])
+        # Show the fresh, revalidated queue only. Research candidates can be stale.
+        eligible = {a.filing.key for a in assessments if a.eligible}
+        previews = [e["payload"] for e in state["outbox"].values()
+                    if e["status"] == "pending" and e["filing_key"] in eligible]
+        dump("discord-preview.json", previews)
         dump("delivery-status.json", [{k: v for k, v in event.items() if k != "payload"}
                                       for event in state["outbox"].values()])
         (out_dir / "tradingview-watchlist.txt").write_text(export_watchlist(assessments), encoding="utf-8")

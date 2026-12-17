@@ -154,6 +154,14 @@ def render_alert(assessment: Assessment, *, as_of: date | None = None) -> dict:
     field("Listing disclosed", listing, True)
     field("Transfer agent", md(a.transfer_agent or "Unconfirmed", 120), True)
     filing_line = f"{md(a.filing.form, 24)} · {_filing_date(a, as_of)}"
+    if a.filing.accepted_at:
+        try:
+            from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+            accepted = datetime.fromisoformat(a.filing.accepted_at.replace("Z", "+00:00"))
+            if accepted.tzinfo:
+                filing_line += accepted.astimezone(ZoneInfo("America/Chicago")).strftime("\nAccepted %b %d · %I:%M %p CT")
+        except (ValueError, ZoneInfoNotFoundError):
+            pass
     if a.amendment_count:
         count = max(0, int(a.amendment_count))
         filing_line += f"\n{count} amendment{'s' if count != 1 else ''} in this registration"
@@ -163,6 +171,10 @@ def render_alert(assessment: Assessment, *, as_of: date | None = None) -> dict:
     for name, label in (("offer_price", "Offer price"), ("price_range", "Proposed range"), ("offered_shares", "Offered shares"), ("gross_proceeds", "Gross proceeds")):
         value = _fact(a, name, 170)
         if value:
+            if name == "offered_shares":
+                value = value.removesuffix(r" offered \(not public float\)")
+                if "unit" in value.lower():
+                    label = "Offered units"
             terms.append(f"**{label}**  {value}")
     if terms:
         if "offered_shares" in a.facts:
@@ -212,6 +224,7 @@ def render_alert(assessment: Assessment, *, as_of: date | None = None) -> dict:
     tv_symbol = tradingview_symbol(a)
     if tv_symbol:
         links.append(f"[TradingView](https://www.tradingview.com/chart/?symbol={quote(tv_symbol, safe='')})")
+    links.append("[Check halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradingHaltSearch)")
     if links:
         field("Research links", "  ·  ".join(links))
 
@@ -220,7 +233,7 @@ def render_alert(assessment: Assessment, *, as_of: date | None = None) -> dict:
         "description": f"**{stage}**\n{md(a.stage_detail, 360)}",
         "color": STAGE_COLORS[stage],
         "fields": fields,
-        "footer": {"text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Facts, not predictions"},
+        "footer": {"text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Verify trading status"},
     }
     if source:
         embed["url"] = source
@@ -242,10 +255,10 @@ def render_alert(assessment: Assessment, *, as_of: date | None = None) -> dict:
 
 
 def export_watchlist(assessments: Iterable[Assessment]) -> str:
-    """One TradingView-compatible exchange:symbol per line; qualified only."""
+    """TradingView expects comma-separated exchange-prefixed symbols."""
     symbols = {tradingview_symbol(a) for a in assessments if a.eligible}
     symbols.discard("")
-    return "\n".join(sorted(symbols)) + ("\n" if symbols else "")
+    return ",".join(sorted(symbols)) + ("\n" if symbols else "")
 
 
 def _report_md(value: object) -> str:

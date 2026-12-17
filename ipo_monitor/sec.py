@@ -87,8 +87,8 @@ class SecClient:
     def __init__(self, user_agent: str, *, fetch: Callable = _fetch,
                  sleep: Callable = time.sleep, clock: Callable = time.monotonic,
                  delay: float = 0.7, retries: int = 4):
-        if not user_agent or "@" not in user_agent:
-            raise ValueError("SEC_USER_AGENT must identify the monitor and a contact email.")
+        if not user_agent or ("@" not in user_agent and "https://" not in user_agent) or any(c in user_agent for c in "\r\n"):
+            raise ValueError("SEC_USER_AGENT must identify the monitor and provide a contact address.")
         self.user_agent = user_agent
         self.fetch, self.sleep, self.clock = fetch, sleep, clock
         self.delay, self.retries = max(0.11, delay), retries
@@ -146,23 +146,27 @@ class SecClient:
     def text(self, url: str) -> str:
         return self._get(url).decode("utf-8", errors="replace")
 
-    def search(self, start: date, end: date) -> list[Filing]:
+    def search(self, start: date, end: date, *, forms=FORMS) -> list[Filing]:
+        if not forms or not set(forms).issubset(FORMS):
+            raise ValueError("Unsupported SEC search form.")
         if start > end:
             raise ValueError("Search start must not follow end.")
         filings: dict[str, Filing] = {}
         for agent in AGENTS:
-            for hit in self._search_window(agent, start, end):
+            for hit in self._search_window(agent, start, end, forms):
                 filing = self._from_hit(hit)
+                if filing.form not in forms:
+                    raise SecError("SEC returned a filing outside the requested forms.")
                 if not (start.isoformat() <= filing.filed <= end.isoformat()):
                     raise SecError("SEC search returned a filing outside its requested date window.")
                 filings[filing.key] = filing
         return sorted(filings.values(), key=lambda f: (f.filed, f.accepted_at, f.accession), reverse=True)
 
-    def _search_window(self, agent: str, start: date, end: date) -> list[dict]:
+    def _search_window(self, agent: str, start: date, end: date, forms=FORMS) -> list[dict]:
         offset, total, result, fingerprints = 0, None, [], set()
         while total is None or offset < total:
             params = {"q": f'"{agent}"', "dateRange": "custom", "startdt": start.isoformat(),
-                      "enddt": end.isoformat(), "forms": ",".join(sorted(FORMS)), "from": offset, "size": 100}
+                      "enddt": end.isoformat(), "forms": ",".join(sorted(forms)), "from": offset, "size": 100}
             data = self.json("https://efts.sec.gov/LATEST/search-index?" + urlencode(params))
             if data.get("timed_out") or data.get("_shards", {}).get("failed", 0):
                 raise SecError("SEC full-text search timed out or reported failed shards.")
@@ -171,14 +175,17 @@ class SecClient:
                 raise SecError("SEC search result schema changed; no coverage was recorded.")
             count = envelope.get("total")
             relation = count.get("relation", "eq") if isinstance(count, dict) else "eq"
+            prior_total = total
             total = count.get("value") if isinstance(count, dict) else count
-            if not isinstance(total, int) or total < 0:
+            if prior_total is not None and prior_total != total:
+                raise SecError("SEC results changed during pagination. Retry the scan.")
+            if type(total) is not int or total < 0 or relation not in {"eq", "gte"}:
                 raise SecError("SEC search omitted its result count.")
             if total >= 10000 or relation == "gte":
                 if start == end:
                     raise SecError("SEC search exceeded the result window for one day; manual review needed.")
                 mid = start + timedelta(days=(end - start).days // 2)
-                return self._search_window(agent, start, mid) + self._search_window(agent, mid + timedelta(days=1), end)
+                return self._search_window(agent, start, mid, forms) + self._search_window(agent, mid + timedelta(days=1), end, forms)
             hits = envelope["hits"]
             if any(not isinstance(hit, dict) for hit in hits):
                 raise SecError("SEC returned a malformed search hit.")
@@ -187,9 +194,10 @@ class SecClient:
                     raise SecError("SEC pagination ended before all results were received.")
                 break
             fingerprint = tuple(str(h.get("_id", "")) for h in hits)
-            if fingerprint in fingerprints:
+            if (len(set(fingerprint)) != len(hits) or "" in fingerprint
+                    or offset + len(hits) > total or fingerprints.intersection(fingerprint)):
                 raise SecError("SEC repeated a search page; coverage is incomplete.")
-            fingerprints.add(fingerprint)
+            fingerprints.update(fingerprint)
             result.extend(hits)
             # SEC may ignore size. Advance by returned documents, not our request.
             offset += len(hits)

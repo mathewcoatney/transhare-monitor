@@ -33,3 +33,24 @@ jobs:
           name: experience-preview
           path: preview-captures/
           retention-days: 14
+
+  sources:
+    name: Read-only market integration
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check SEC identities, daily history, and halt coverage without credentials
+        run: python -m ipo_monitor.radar
+      - name: Show coverage
+        if: always()
+        run: |
+          if [ -f output/volume.md ]; then
+            cat output/volume.md >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 from ipo_monitor.models import Assessment, Evidence, Filing  # noqa: E402
 from ipo_monitor.presentation import render_alert  # noqa: E402
+from ipo_monitor.radar import digest  # noqa: E402
 
 
 def examples() -> list[Assessment]:
@@ -81,12 +82,12 @@ def formatted(value: str) -> str:
 
 def card(payload: dict, index: int) -> str:
     embed = payload["embeds"][0]
-    fields = "".join(f'<div class="field {"inline" if f["inline"] else "wide"}"><h3>{html.escape(f["name"])}</h3><div>{formatted(f["value"])}</div></div>' for f in embed["fields"])
+    fields = "".join(f'<div class="field {"inline" if f.get("inline") else "wide"}"><h3>{html.escape(f["name"])}</h3><div>{formatted(f["value"])}</div></div>' for f in embed["fields"])
     return f'''<section class="specimen" data-index="{index}" {'hidden' if index != 1 else ''} aria-label="{html.escape(embed['description'].split(chr(10))[0].strip('*'))} example">
       <div class="message"><div class="avatar" aria-hidden="true">T<span>·</span></div><div class="message-body">
         <div class="sender">Transhare <span class="app-label">APP</span><span class="timestamp">Fictional example · 08:17</span></div>
         <div class="embed" style="--accent:#{embed['color']:06x}">
-          <div class="specimen-label">ILLUSTRATIVE FILING DATA</div>
+          <div class="specimen-label">ILLUSTRATIVE DATA</div>
           <h2>{formatted(embed['title'])}</h2><p class="description">{formatted(embed['description'])}</p>
           <div class="fields">{fields}</div><div class="embed-footer">{html.escape(embed['footer']['text'])}</div>
         </div></div></div>
@@ -102,6 +103,7 @@ CSS = r'''
 @media(min-width:1500px){.page{padding-top:45px}.hero{padding:52px 0 42px}.hero h1{font-size:51px}}
 @media(max-width:1150px){.workspace{grid-template-columns:155px minmax(0,1fr)}.annotations{display:none}.page{padding-left:30px;padding-right:30px}.sidebar{padding-left:8px;padding-right:8px}.hero h1{font-size:40px}}
 @media(max-width:740px){.page{padding:20px 15px 30px}.topbar{padding-bottom:18px}.brand{font-size:9px;gap:9px;letter-spacing:.13em}.topnote{display:none}.hero{padding:32px 0 25px;display:block}.hero h1{font-size:35px}.hero p{font-size:13px;max-width:410px}.demo-badge{display:inline-flex;margin-top:20px}.workspace{display:block;border-radius:11px}.sidebar{display:none}.channel-header{padding:0 15px;font-size:12px}.channel-header small{font-size:9px}.stage-picker{padding:15px 11px 0;gap:1px}.stage-tab{font-size:8px;padding:6px 7px}.specimen{padding:19px 11px 18px}.message{gap:8px}.avatar{width:27px;height:27px;font-size:17px;line-height:25px;border-radius:9px}.sender{font-size:11px;gap:5px}.timestamp{font-size:8px;display:block}.embed{padding:16px 14px}.embed h2{font-size:14px}.fields{gap:15px 12px}.field{font-size:10px}.field h3{font-size:9px}.description{font-size:10px}.payload{margin-left:35px}.payload summary{font-size:9px}.bottom{grid-template-columns:1fr;gap:20px}.principle{padding-top:13px}.principle .index{float:left;margin-right:12px;margin-top:3px}.principle p{margin-left:26px}.principle h2{font-size:12px}.footer{display:block;line-height:2}}
+@media(max-width:740px){.footer{display:grid;gap:8px}.stage-tab{font-size:10px}.stage-picker{gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 '''
 
@@ -110,19 +112,27 @@ def main() -> None:
     records = examples()
     payloads = [render_alert(a, as_of=date(2026, 11, 30)) for a in records]
     tabs = "".join(f'<button class="stage-tab" role="tab" aria-selected="{str(i == 1).lower()}" data-target="{i}" type="button">{html.escape(a.stage)}</button>' for i, a in enumerate(records))
+    tabs += '<button class="stage-tab" role="tab" aria-selected="false" data-target="4" type="button">VOLUME</button>'
+    payloads.append(digest([
+        dict(ticker="TEST", status="HOLD", screenable=False,
+             halts=[dict(date="2026-11-30", code="T12", reason="information requested")]),
+        dict(ticker="DEMO", status="NEW 3×", screenable=True, exchange="NASDAQ", rvol=4.28,
+             previous_rvol=.80, change_pct=8.2, close_location=.87, agent="Transhare Corporation",
+             url=records[0].filing.url, cik=records[0].filing.cik),
+    ], "2026-11-30", "2026-12-01T13:17:00+00:00"))
     specimen = "".join(card(payload, i) for i, payload in enumerate(payloads))
     output = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Transhare / VStock — Discord experience preview</title><style>{CSS}</style></head>
 <body><main class="page">
-<header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">T·</span>TRANSHARE / VSTOCK<span class="version">v2.0</span></div><div class="topnote">Discord experience · design specimen</div></header>
-<section class="hero"><div><p class="eyebrow">IPO filing intelligence</p><h1>Every alert. Clear evidence.</h1><p>The terms that matter, the source behind them, and an honest account of what is still unconfirmed.</p></div><div class="demo-badge"><span class="demo-dot" aria-hidden="true"></span>Fictional examples · no live data</div></section>
+<header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">T·</span>TRANSHARE / VSTOCK<span class="version">v3.0</span></div><div class="topnote">Discord experience · design specimen</div></header>
+<section class="hero"><div><p class="eyebrow">IPO filing intelligence</p><h1>IPO filings and volume alerts</h1><p>Follow the prospectus through listing. Review new volume surges and halt notices in a separate daily digest.</p></div><div class="demo-badge"><span class="demo-dot" aria-hidden="true"></span>Fictional examples · no live data</div></section>
 <div class="workspace">
 <aside class="sidebar" aria-label="Illustrative Discord channel"><div class="server">Research desk<small>DISCORD PREVIEW</small></div><div class="channels-title">IPO INTELLIGENCE</div><div class="channel selected"><b>#</b>transhare-vstock</div><div class="channel"><b>#</b>research-notes</div><div class="side-note"><strong>New names. Useful context.</strong>One introduction per issuer. Filing evidence stays attached to the research record.</div></aside>
 <div class="channel-view"><div class="channel-header"><span class="hash" aria-hidden="true">#</span>transhare-vstock<small>Evidence-led IPO alerts</small></div><div class="stage-picker" role="tablist" aria-label="Preview a filing stage">{tabs}</div>{specimen}</div>
 <aside class="annotations"><p class="eyebrow">The card, explained</p><div class="annotation"><div class="annotation-num">01 / CONTEXT</div><h3>A factual stage</h3><p>Registration, disclosed terms, effectiveness, or final prospectus. <strong>No prediction from amendment count.</strong></p></div><div class="annotation"><div class="annotation-num">02 / RESEARCH</div><h3>The details worth opening</h3><p>Price and offered shares when disclosed. Named providers, legal domicile and operations stay distinct.</p></div><div class="annotation"><div class="annotation-num">03 / EVIDENCE</div><h3>Go straight to the filing</h3><p>A short source excerpt supports the alert. Full evidence and exclusion reasons remain in the scan report.</p></div><div class="annotation-divider"></div><div class="workflow-label">DELIVERY PRINCIPLES</div><div class="small-check"><span>✓</span> No repeated ticker introductions</div><div class="small-check"><span>✓</span> No invented float or launch date</div><div class="small-check"><span>✓</span> No role or everyone mentions</div><div class="small-check"><span>✓</span> Source links on every card</div></aside>
 </div>
 <section class="bottom" aria-label="Design principles"><div class="principle"><div class="index">01</div><h2>Upcoming offering first</h2><p>Qualified new IPO filings get a concise card. Resales, secondary offerings and established public issuers stay out.</p></div><div class="principle"><div class="index">02</div><h2>Unknown means unconfirmed</h2><p>An effective registration is not a trading date. Offering size is not a verified float. The wording keeps that distinction visible.</p></div><div class="principle"><div class="index">03</div><h2>Traceable at every step</h2><p>Every card comes from the same structured facts used in the audit report and TradingView watchlist export.</p></div></section>
-<p class="demo-note" id="demo-note"><strong>Preview disclosure:</strong> All companies, ticker symbols, filing identifiers, dates, prices, share counts and participants shown here are fictional examples. The cards are rendered from the real <code>render_alert()</code> output. Source links in this preview deliberately stay on this page. This file does not connect to Discord or report a live scan.</p>
+<p class="demo-note" id="demo-note"><strong>Illustration only.</strong> All companies, ticker symbols, filing identifiers, dates, prices, share counts and participants shown here are fictional examples. The cards are rendered from the production filing and volume renderers. Source links in this preview deliberately stay on this page. This file does not connect to Discord or report a live scan.</p>
 <footer class="footer"><span>TRANSHARE / VSTOCK · IPO INTELLIGENCE</span><span>Self-contained preview · no external assets</span></footer>
 </main><script>
 const tabs=Array.from(document.querySelectorAll('.stage-tab'));

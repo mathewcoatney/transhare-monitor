@@ -72,7 +72,7 @@ class PresentationTests(unittest.TestCase):
 
     def test_watchlist_qualifies_normalizes_and_deduplicates(self):
         data = [candidate(), candidate(), candidate(ticker="FUND.U", exchange="NYSE"), candidate(ticker="ALPHA", exchange="NYSE American"), candidate(ticker="IS"), candidate(ticker="SUSP", disposition="review"), candidate(ticker="OTCX", exchange="OTCQB"), candidate(ticker="EVIL?redirect=bad"), candidate(ticker="REJT", disposition="rejected")]
-        self.assertEqual(export_watchlist(data), "AMEX:ALPHA\nNASDAQ:EXMU\nNYSE:FUND.U\n")
+        self.assertEqual(export_watchlist(data), "AMEX:ALPHA,NASDAQ:EXMU,NYSE:FUND.U\n")
 
     def test_report_preserves_rejections_reviews_and_evidence(self):
         good = candidate()

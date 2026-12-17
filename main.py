@@ -51,7 +51,7 @@ def main(argv=None) -> int:
         store = StateStore(args.state, legacy_path=args.legacy_state, checkpoint=checkpoint)
         webhook = DiscordWebhook(os.environ.get("DISCORD_WEBHOOK_URL", "")) if args.deliver or args.check_webhook else None
         webhook_check = webhook.check() if args.check_webhook else None
-        sec = SecClient(os.environ.get("SEC_USER_AGENT", "TranshareMonitor mathewcoatney@gmail.com"))
+        sec = SecClient(os.environ.get("SEC_USER_AGENT", "TranshareMonitor/3.0 (+https://github.com/mathewcoatney/transhare-monitor/issues)"))
         monitor = Monitor(sec, store, webhook=webhook, as_of=args.as_of or today,
                           backfill_days=args.backfill_days, ongoing_days=args.ongoing_days,
                           max_alerts=args.max_alerts, webhook_check=webhook_check)

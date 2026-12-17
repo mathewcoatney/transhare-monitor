@@ -118,23 +118,24 @@ def _later(candidate: Filing, selected: Filing) -> bool:
 
 def _ipo_statement(cover: str, company: str = "") -> re.Match[str] | None:
     introduction = r"\bThis\s+is\s+(?:the|an|a|our)\s+(?:(?:firm[ -]commitment\s+)?underwritten\s+|firm[ -]commitment\s+)?initial\s+public\s+offering"
-    qualification = r"(?:\s*\([^)]{1,100}\))?(?:\s+on\s+a\s+(?:self[ -]underwritten,?\s+)?(?:firm[ -]commitment|best[ -]efforts)\s+basis)?"
+    qualification = r"(?:\s*\([^)]{1,100}\)|,\s+or\s+the\s+\"offering,?\")?(?:\s+on\s+a\s+(?:self[ -]underwritten,?\s+)?(?:firm[ -]commitment|best[ -]efforts)\s+basis)?"
     patterns = [
-        introduction + qualification + r"\s+of\s+our\s+" + _SECURITY,
+        introduction + qualification + r"\s+of\s+our\s+(?:[\d,]+\s+)?" + _SECURITY,
         r"\bThis\s+is\s+our\s+initial\s+public\s+offering\b",
         r"\bWe\s+are\s+offering\b[^.;]{0,240}\bin\s+(?:our|an|the)\s+initial\s+public\s+offering\b",
         r"\bThis\s+prospectus\s+relates\s+to\s+(?:the|our|an)\s+initial\s+public\s+offering\s+of\s+our\s+" + _SECURITY,
         r"\bWe\s+are\s+making\s+(?:our|an)\s+initial\s+public\s+offering\s+of\s+our\s+" + _SECURITY,
     ]
-    if company.strip():
+    if re.search(r"[a-z0-9]", company, re.I):
         # SEC's issuer name sometimes abbreviates a suffix that is spelled out on
         # the cover. Match only that harmless legal-suffix variation, not fuzzy
         # company-name similarity.
-        suffixes = {"ltd": r"(?:Ltd\.?|Limited)", "limited": r"(?:Ltd\.?|Limited)",
+        suffixes = {"co": r"(?:Co\.?|Company)", "and": r"(?:and|&)", "&": r"(?:and|&)", "ltd": r"(?:Ltd\.?|Limited)", "limited": r"(?:Ltd\.?|Limited)",
                     "inc": r"(?:Inc\.?|Incorporated)", "incorporated": r"(?:Inc\.?|Incorporated)",
                     "corp": r"(?:Corp\.?|Corporation)", "corporation": r"(?:Corp\.?|Corporation)"}
-        tokens = re.sub(r"[,.]", "", company).split()
+        tokens = re.sub(r"[,.]", " ", re.sub(r"/[A-Z]{2}$", "", company)).split()
         name = r"\s*,?\s+".join(suffixes.get(token.lower(), re.escape(token)) for token in tokens)
+        patterns.append(r"\bThis\s+prospectus\s+relates\s+to\s+(?:\(i\)\s+)?(?:an|the)\s+initial\s+public\s+offering" + qualification + r"\s+of\b[^;]{1,250}?\b" + name + r"\b")
         patterns.append(introduction + qualification + r"\s+(?:of|by)\b[^;]{0,350}?\b" + name + r"\b")
     for pattern in patterns:
         match = re.search(pattern, cover, _FLAGS)
@@ -169,13 +170,14 @@ def _non_ipo_reason(cover: str) -> tuple[str, re.Match[str]] | None:
 
 def _agent(result: Assessment, text: str) -> None:
     agent_pattern = r"(?:Transhare(?:\s+Corporation)?|V\s*Stock\s+Transfer(?:,?\s*(?:LLC|L\.L\.C\.))?)"
-    role = r"transfer\s+agent(?:\s+and\s+(?:registrar|warrant\s+agent))?"
+    role = r"transfer\s+agent(?:\s+and\s+(?:(?:branch\s+)?registrar|warrant\s+agent))?"
     patterns = [
         rf"\b(?:Our\s+)?{role}\s*(?:(?:for|of)\s+[^.;]{{1,120}}?\s+)?(?:is|will\s+be|shall\s+be|:)\s*(?P<agent>{agent_pattern})\b",
         rf"\b(?P<agent>{agent_pattern})\s*(?:,\s*[^.;]{{0,180}}?\s*)?(?:is|will\s+(?:act|serve)\s+as|serves\s+as|acts\s+as)\s+(?:our|the)\s+{role}\b",
-        rf"\bWe\s+have\s+(?:appointed|engaged|retained)\s+(?P<agent>{agent_pattern})(?:\s+to\s+(?:act|serve)|\s+as)?\s+(?:as\s+)?(?:our|the)\s+{role}\b",
+        rf"\bWe\s+have\s+(?:appointed|engaged|retained)\s+(?P<agent>{agent_pattern})(?:,\s+(?:telephone|located|with\s+offices)[^.;]{{2,160}}?,)?(?:\s+to\s+(?:act|serve)|\s+as)?\s+(?:as\s+)?(?:our|the)\s+{role}\b",
         rf"\bTransfer\s+Agent\s*:\s*(?P<agent>{agent_pattern})\b",
-        rf"(?:^|\n)\s*Transfer\s+Agent(?:\s+and\s+Registrar)?\s*:?\s+(?P<agent>{agent_pattern})\b",
+        rf"(?:^|\n)\s*Transfer\s+Agent(?:\s+and\s+Registrar)?\s*:?\s*(?P<agent>{agent_pattern})\b",
+        rf"\bTransfer\s+Agent(?P<agent>{agent_pattern})\b(?=\s+Use\s+of\s+proceeds)",
     ]
     candidates: list[tuple[int, re.Match[str]]] = []
     for pattern in patterns:
@@ -195,6 +197,9 @@ def _agent(result: Assessment, text: str) -> None:
             candidates.append((match.start(), match))
     if not candidates:
         return
+    if len({m.group("agent").lower().startswith("transhare") for _, m in candidates}) > 1:
+        result.warnings.append("Conflicting agent roles in this prospectus. Confirm the share class.")
+        return
     _, match = min(candidates, key=lambda item: item[0])
     result.transfer_agent = "Transhare Corporation" if match.group("agent").lower().startswith("transhare") else "VStock Transfer"
     _fact(result, "transfer_agent", result.transfer_agent, text, match)
@@ -203,13 +208,22 @@ def _agent(result: Assessment, text: str) -> None:
 def _listing(result: Assessment, cover: str) -> None:
     exchange = r"(?P<exchange>(?:the\s+)?(?:Nasdaq(?:\s+(?:Capital|Global(?:\s+Select)?|Stock)\s+Market)?|NYSE\s+American|New\s+York\s+Stock\s+Exchange|NYSE))"
     patterns = [
-        rf"\bWe\s+(?:have\s+applied|applied|will\s+apply|intend(?:\s+to\s+apply)?|plan(?:\s+to\s+apply)?|expect|have\s+been\s+approved|have\s+submitted\s+an\s+application)\s+(?:to|for)\s+(?:list|listing\s+of)\b[^.;]{{0,220}}?\bon\s+{exchange}\b",
-        rf"\bWe\s+(?:have\s+applied|will\s+apply|intend\s+to\s+apply)\s+to\s+have\s+our\b[^.;]{{0,170}}?\blisted\s+on\s+{exchange}\b",
+        rf"\bWe\s+(?:have\s+applied|applied|will\s+apply|intend(?:\s+to\s+apply)?|plan(?:\s+to\s+apply)?|expect|have\s+been\s+approved|have\s+submitted\s+an\s+application)\s+(?:to|for)\s+(?:list|listing(?:\s+of)?)\b[^.;]{{0,220}}?\bon\s+{exchange}\b",
+        rf"\bWe\s+(?:have\s+applied|have\s+been\s+approved|will\s+apply|intend\s+to\s+apply)\s+to\s+have\s+our\b[^.;]{{0,170}}?\blisted\s+on\s+{exchange}\b",
         rf"\bWe\s+have\s+reserved\s+(?:the\s+)?symbol\s+[\"']?(?P<reserved_ticker>(?-i:[A-Z][A-Z0-9.\-/]{{0,9}}))[\"']?\s+for\s+(?:purposes\s+of\s+|the\s+)?listing\s+(?:of\s+)?our\b[^.;]{{0,160}}?\bon\s+{exchange}\b",
         rf"\bWe\s+(?:have\s+applied|intend\s+to\s+apply|plan\s+to\s+apply)\s+(?:for\s+)?(?:the\s+)?listing\s+of\b[^.;]{{0,220}}?\bon\s+{exchange}\b",
         rf"\bOur\s+(?:[A-Za-z-]+\s+){{0,5}}(?:shares|stock|units|ADSs?|securities)\s+(?:have\s+been|are)\s+approved\s+for\s+listing\s+on\s+{exchange}\b",
         rf"\bOur\s+(?:[A-Za-z-]+\s+){{0,5}}(?:shares|stock|units|ADSs?|securities)\s+(?:will|are\s+expected\s+to)\s+(?:be\s+listed|begin\s+trading|trade)\s+on\s+{exchange}\b",
         rf"\b(?:The\s+)?{_SECURITY}\s+(?:offered\s+(?:hereby|in\s+this\s+offering)\s+)?(?:have\s+been|are)\s+approved\s+for\s+listing\s+on\s+{exchange}\b",
+    ]
+    patterns += [
+        rf"""\bOur\s+(?:[A-Za-z-]+\s+){{0,5}}(?:stock|shares?|units|ADSs?)\s+(?:has\s+been|have\s+been|is|are)\s+approved\s+for\s+listing\s+under\s+the\s+(?:trading\s+)?symbol\s+["'](?P<reserved_ticker>(?-i:[A-Z][A-Z0-9.]{{0,9}}))["']\s+on\s+{exchange}\b""",
+        rf"\bWe\s+have\s+received\s+the\s+approval\s+letter\s+to\s+have\s+our\s+[^.;]{{1,100}}?\s+listed\s+on\s+{exchange}\b",
+        rf"\bWe\s+have\s+received\s+the\s+approval\s+letter\s+from\s+{exchange}(?:\s*\([^)]{{1,30}}\))?(?=\s+under\s+the\s+symbol)",
+        rf"\b(?:The\s+)?(?:Nasdaq(?:\s+Stock\s+Market)?|NYSE)(?:\s*\([^)]{{1,30}}\))?\s+has\s+approved\s+the\s+listing\s+of\s+our\b[^.;]{{1,100}}?\bon\s+{exchange}\b",
+        rf"\bWe\s+(?:have\s+)?received\s+(?:the\s+)?approval(?:\s+letter)?\s+from\s+{exchange}(?:\s+LLC)?(?:\s*\([^)]{{1,40}}\))?\s+to\s+list\s+our\s+[^.;]{{1,80}}?(?=\s+under\s+the\s+(?:trading\s+)?symbol)",
+        rf"\bWe\s+have\s+(?:obtained|received)\s+(?:the\s+)?approval(?:\s+letter)?(?:\s+from\s+[^.;]{{1,100}}?)?\s+(?:to\s+list|for\s+(?:the\s+)?listing\s+of)\s+[^.;]{{1,110}}?\bon\s+{exchange}\b",
+        rf"\bOur\s+(?:[A-Za-z-]+\s+){{0,5}}(?:stock|shares?|units|ADSs?|securities)\s+(?:has\s+been|have\s+been|is|are)\s+approved\s+(?:to\s+trade|to\s+list|to\s+be\s+listed|for\s+trading|for\s+listing)\s+on\s+{exchange}\b",
     ]
     candidates = [match for pattern in patterns for match in re.finditer(pattern, cover, _FLAGS)]
     if not candidates:
@@ -229,6 +243,14 @@ def _listing(result: Assessment, cover: str) -> None:
             _fact(result, "ticker", result.ticker, cover, listing)
             break
         after = cover[listing.end():listing.end() + 160]
+        # Normalize the printed NYSE unit suffix, never substitute the common.
+        unit = re.search(r"""(?i:under\s+(?:the\s+)?(?:trading\s+)?symbol)\s+["']([A-Z]{1,5})\s+U\.?["']""", after)
+        if unit and result.exchange == "NYSE" and re.search(r"\bunits\b", listing.group(), re.I):
+            result.ticker = unit.group(1) + ".U"
+            excerpt = _snippet(cover, listing.start(), listing.end() + unit.end(), margin=20)
+            result.facts["ticker"] = Evidence(result.ticker, excerpt, result.filing.url)
+            result.warnings.append("Unit symbol normalized to .U. Confirm broker notation before use.")
+            break
         ticker = re.search(r"\b(?i:under\s+(?:the\s+)?(?:proposed\s+)?(?:trading\s+|ticker\s+)?symbol)\s+[\"'](?P<ticker>[A-Z][A-Z0-9.\-/]{0,9})[.,]?[\"']", after)
         if ticker and ticker.group("ticker").rstrip(".") not in {"NASDAQ", "NYSE", "TBD", "PENDING", "NONE"}:
             result.ticker = ticker.group("ticker").rstrip(".")
@@ -242,6 +264,8 @@ def _terms(result: Assessment, text: str, ipo: re.Match[str]) -> None:
     # calculations or amounts in financial statements later in the prospectus.
     cover = text[max(0, ipo.start() - 1800): min(len(text), ipo.end() + 5000)]
     offered = re.search(rf"\bWe\s+are\s+offering\s+(?:up\s+to\s+)?(?P<count>\d[\d,]*(?:\.\d+)?(?:\s+million)?)\s+(?P<security>{_SECURITY})\b", cover, _FLAGS)
+    if not offered:
+        offered = re.search(rf"\bThis\s+is\s+(?:the|an|our)\s+(?:firm\s+commitment\s+)?initial\s+public\s+offering(?:\s*\([^)]{{1,100}}\))?\s+of\s+(?:our\s+)?(?P<count>\d[\d,]+)\s+(?P<security>{_SECURITY})\b", cover, _FLAGS)
     if offered:
         _fact(result, "offered_shares", f"{offered.group('count')} {offered.group('security')} offered (not public float)", cover, offered)
     money = r"(?:US\s*\$|U\.S\.\s*\$|\$)\s*(\d+(?:,\d{3})*(?:\.\d{1,4})?)"
@@ -257,12 +281,16 @@ def _terms(result: Assessment, text: str, ipo: re.Match[str]) -> None:
             if float(low.replace(",", "")) > 0 and float(high.replace(",", "")) >= float(low.replace(",", "")):
                 _fact(result, "price_range", f"${low}-${high} proposed", cover, match)
                 break
-    exact = re.search(rf"\b{price_context}\s+(?:is|will\s+be|has\s+been\s+set\s+at|of)\s+{money}\s+(?:per|for\s+each)\s+(?:ordinary\s+share|share|unit|ADS)\b", cover, _FLAGS)
+    exact = re.search(rf"\b{price_context}\s+(?:is|will\s+be|has\s+been\s+set\s+at|of)\s+{money}\s+(?:per|for\s+each)\s+(?:(?:class\s+[a-z]\s+)?(?:ordinary|common)\s+share|share|unit|ADS)\b", cover, _FLAGS)
+    if not exact:
+        exact = re.search(rf"\bEach\s+unit\s+has\s+an\s+offering\s+price\s+of\s+{money}\s+and\s+consists\s+of\b", cover, _FLAGS)
     if exact:
         prefix = cover[max(0, exact.start() - 70):exact.start()]
         if not re.search(r"\b(?:assum(?:e|ed|ing)|midpoint|illustrat(?:ive|ion)|hypothetical)\b", prefix, re.I):
             amount = exact.group(1)
             suffix = "stated IPO price" if result.filing.form.upper() == "424B4" else "proposed"
+            if exact.group().lower().startswith("each unit"):
+                suffix += " per unit"
             _fact(result, "offer_price", f"${amount} {suffix}", cover, exact)
 
 
@@ -291,12 +319,16 @@ def _research(result: Assessment, text: str, cover: str) -> None:
     }
     for key, options in patterns.items():
         for pattern in options:
-            match = re.search(pattern, text, _FLAGS)
-            if match:
+            for match in re.finditer(pattern, text, _FLAGS):
                 name = _entity_name(match.group("name"))
-                if 2 <= len(name) <= 110 and not re.search(r"\b(?:underwriting\s+agreement|we\s+|our\s+|the\s+company|have\s+been)\b", name, re.I):
+                # Matching a sentence after "auditor is" is not a firm name.
+                if (2 <= len(name) <= 100 and name[0].isupper()
+                        and not re.search(r"\b(?:underwriting\s+agreement|we|our|the\s+company|have\s+been|not|offering|this|that|will|has|had|have|may|was|is|were|are|as\s+of|incurred|agreed|acting|to\s+be)\b", name, re.I)
+                        and not re.search(r"[a-z]{4,}\.\s+[A-Z]", name)):
                     _fact(result, key, name, text, match)
                     break
+            if key in result.facts:
+                break
     locations = r"(?:Cayman\s+Islands|British\s+Virgin\s+Islands|Bermuda|Delaware|Nevada|Hong\s+Kong|Singapore|China|PRC|United\s+States|Japan|Malaysia|Taiwan|Australia|Canada)"
     domicile_patterns = [
         rf"\b(?:We\s+are|Our\s+(?:Company|company)\s+is)\s+(?:a[n]?\s+)?(?P<place>{locations})\s+(?:holding\s+company|corporation|company)\b",
@@ -321,6 +353,12 @@ def _research(result: Assessment, text: str, cover: str) -> None:
 
 def _flags(result: Assessment, cover: str) -> None:
     spac = re.search(r"\bWe\s+are\s+(?:a[n]?\s+)?(?:(?:newly\s+(?:organized|incorporated)|blank)[ -])?(?:blank[ -]check\s+company|special\s+purpose\s+acquisition\s+company)\b", cover, re.I)
+    if not spac and re.search(r"\bour\s+initial\s+business\s+combination\b", cover, re.I):
+        spac = re.search(r"\b(?:blank[ -]check\s+company|special\s+purpose\s+acquisition\s+company)\b", cover[:2400], re.I)
+    if not spac and re.search(r"\b(?:our|the)\s+initial\s+business\s+combination\b", cover[:12000], re.I):
+        spac = re.search(r"\b(?:is|we\s+are)\s+a\s+(?:newly\s+(?:incorporated|organized)\s+)?(?:blank[ -]check\s+company|special\s+purpose\s+acquisition\s+company)\b", cover[:3500], re.I)
+    if not spac:
+        spac = re.search(r"\b(?:is|we\s+are)\s+a\s+(?:newly\s+(?:incorporated|organized)\s+)?blank[ -]check\s+company\b[^.]{0,170}\b(?:initial\s+business\s+combination|formed\s+for\s+the\s+purpose\s+of\s+effecting)\b", cover[:3500], re.I)
     if spac:
         result.is_spac = True
         result.flags.append("SPAC / blank-check company")
@@ -410,6 +448,8 @@ def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_
         return result
     _fact(result, "ipo", "Issuer explicitly describes its own initial public offering", cover, ipo)
     mixed = re.search(r"\b(?:contains\s+disclosure\b[^.]{0,120}\btwo\s+separate\s+final\s+prospectuses|Resale\s+Shares\b[^.]{0,180}\bconcurrently\s+with\s+our\s+initial\s+public\s+offering)\b", cover, re.I)
+    if not mixed:
+        mixed = re.search(r"\b(?:shares\s+offered\s+by\s+(?:the\s+)?selling\s+(?:share|stock)holders|(?:resale|selling\s+shareholder)\s+prospectus\s+(?:is|covers|relates)|(?:shares|securities)\s+to\s+be\s+sold\s+by\s+(?:the\s+)?selling\s+(?:share|stock)holders)\b", cover[:10000], re.I)
     if mixed:
         result.reasons.append("Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO.")
         _fact(result, "concurrent_resale", "Separate IPO and resale prospectuses in the same registration", cover, mixed)
