@@ -52,7 +52,66 @@
       "ticker": "ELOG"
     }
   },
-  "outbox": {},
+  "outbox": {
+    "volume:2026-12-16": {
+      "attempted_at": "2026-12-17T14:47:23.653510+00:00",
+      "cik": "aggregate",
+      "filing_key": "volume:2026-12-16",
+      "halt_keys": [
+        "0002046656:HCHL:2026-06-11:19:50:00.000:T12",
+        "0002058349:EFTY:2025-10-03:19:50:00:T12",
+        "0002046117:MAGH:2025-12-04:19:50:00:T12",
+        "0001995075:MGN:2026-12-14:19:50:00.000:H10"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 14259537,
+            "description": "2 new 3× volume events · 4 newly observed halt notices\nClosed session vs prior 20. Both directions count. Check current status before any decision.",
+            "fields": [
+              {
+                "name": "HOLD  /  HCHL",
+                "value": "T12 · information requested · 2026-06-11"
+              },
+              {
+                "name": "HOLD  /  EFTY",
+                "value": "T12 · information requested · 2025-10-03"
+              },
+              {
+                "name": "HOLD  /  MAGH",
+                "value": "T12 · information requested · 2025-12-04"
+              },
+              {
+                "name": "HOLD  /  MGN",
+                "value": "H10 · SEC suspension · 2026-12-14"
+              },
+              {
+                "name": "HCAI  ·  29.26×  ·  +47.37%",
+                "value": "Transhare · Close at 37% of range · Open to close -6.91% · Prior 0.01×\n[Chart](https://www.tradingview.com/chart/?symbol=NASDAQ%3AHCAI) · [Recent filings](https://www.sec.gov/edgar/browse/?CIK=1958399&owner=exclude) · [IPO](https://www.sec.gov/Archives/edgar/data/1958399/000121390025010702/ea0230031-424b4_huachenai.htm)"
+              },
+              {
+                "name": "ELOG  ·  3.95×  ·  +3.03%",
+                "value": "VStock · Close at 89% of range · Up, top quarter · Open to close +3.03% · Prior 0.39×\n[Chart](https://www.tradingview.com/chart/?symbol=NASDAQ%3AELOG) · [Recent filings](https://www.sec.gov/edgar/browse/?CIK=2013320&owner=exclude) · [IPO](https://www.sec.gov/Archives/edgar/data/2013320/000164117225025815/form424b4.htm)"
+              },
+              {
+                "name": "Verify first",
+                "value": "[Nasdaq halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts) · [Research list](https://raw.githubusercontent.com/mathewcoatney/transhare-monitor/main/research/tradingview-listed.txt) · [Full report](https://github.com/mathewcoatney/transhare-monitor/actions/workflows/monitor.yml)"
+              }
+            ],
+            "footer": {
+              "text": "Paper research only • Halt snapshot 2026-12-17T14:47 UTC"
+            },
+            "title": "POST-IPO  /  2026-12-16"
+          }
+        ],
+        "username": "Transhare • Volume review"
+      },
+      "status": "sending"
+    }
+  },
   "recent_finals": {
     "0001973276:0001493152-26-057152": {
       "agent": "VStock Transfer",
