@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
 import math
 import os
 import re
@@ -29,6 +30,12 @@ FOLLOW = {"up_top", "open_close_pct"}
 AGENTS = {"VStock Transfer", "Transhare Corporation"}
 SCRATCH = Path("output")
 SNAPSHOT = SCRATCH / "snapshot.json"
+
+
+def marker(raw):
+    packet = json.loads(raw)
+    return {"as_of": packet["as_of"], "collected_at": packet["collected_at"],
+            "sha256": hashlib.sha256(raw).hexdigest()}
 
 
 def make_packet(scan, volume, seed):
@@ -60,8 +67,10 @@ def validate(packet, seed, now):
     _check_no_credentials(packet)
     today = now.astimezone(ET).date()
     stamp = datetime.fromisoformat(packet["collected_at"])
+    if stamp.tzinfo is None:
+        raise ValueError("Collection time must include a timezone.")
     if (packet["version"] != __version__ or packet["as_of"] != today.isoformat()
-            or stamp.date() != today or not -60 <= (now - stamp).total_seconds() <= 6*3600):
+            or stamp.astimezone(ET).date() != today or not -60 <= (now - stamp).total_seconds() <= 6*3600):
         raise ValueError("Snapshot is stale or belongs to another release or date.")
     if packet["session"] != sessions(today-timedelta(days=10), today-timedelta(days=1))[-1].isoformat():
         raise ValueError("Unexpected session in daily snapshot.")
@@ -106,9 +115,17 @@ def validate(packet, seed, now):
         age = (today-date.fromisoformat(row["filed"])).days
         if not 0 <= age < 730:
             raise ValueError("Final outside two-year cohort.")
+    identities = {(k.split(":")[0], r["ticker"], r["exchange"]) for k, r in records.items()
+                  if r.get("disposition") == "eligible"}
+    for match in packet["matched"]:
+        if not isinstance(match, list) or len(match) != 3 or tuple(match) not in identities:
+            raise ValueError("Unverified listing identity.")
     for key, metric in packet["metrics"].items():
         if key not in records or not set(metric).issubset(METRICS | FOLLOW):
             raise ValueError("Foreign instrument or forbidden market field.")
+        r = records[key]
+        if [key.split(":")[0], r.get("ticker"), r.get("exchange")] not in packet["matched"]:
+            raise ValueError("Volume observations must match the listing identity.")
         status = metric["status"]
         if status in {"HOLD", "NEW • under 22 sessions"}:
             continue
@@ -145,10 +162,11 @@ def collect(seed):
     data = validate(make_packet(SCRATCH,SCRATCH,seed),seed,now())
     SNAPSHOT.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",encoding="utf-8")
     print("Complete public snapshot", data["as_of"], data["assessed"], "assessments")
+    (SCRATCH / "ready.json").write_text(json.dumps(marker(SNAPSHOT.read_bytes()), indent=2) + "\n", encoding="utf-8")
     print(SNAPSHOT)
 
 
-def consume(path, seed, *, deliver=False, check=False):
+def consume(path, seed, *, deliver=False, check=False, max_alerts=5):
     if not 0 < path.stat().st_size <= 3_000_000:
         raise ValueError("Snapshot size outside supported range.")
     packet = validate(json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object),seed,now())
@@ -168,16 +186,17 @@ def consume(path, seed, *, deliver=False, check=False):
         LIST_PATH.write_text(text)
         checkpoint()
     filings = Monitor(None,ledger("monitor_state.json","seen_filings.json"),webhook=webhook,
-                      webhook_check=result,as_of=date.fromisoformat(packet["as_of"]))
+                      webhook_check=result, max_alerts=max_alerts, as_of=date.fromisoformat(packet["as_of"]))
     summary = filings.run(deliver=deliver,out_dir=SCRATCH,packet=packet)
     print(json.dumps(summary,indent=2))
-    if not summary["healthy"]:
-        raise ValueError("Filing delivery is unhealthy. No subsequent digest.")
+    if not summary["healthy"] or summary.get("deferred"):
+        raise ValueError("Filing delivery incomplete. Inspect saved receipts and cooldowns before retrying.")
     volume = run(None,MarketClient(),ledger("market_state.json"),seed,SCRATCH,
                  webhook=webhook if deliver else None,publish=publish if deliver else None,packet=packet)
     print(json.dumps(volume,indent=2))
     if not volume["healthy"]:
         raise ValueError("Incomplete volume review. See volume-health.json.")
+    return summary, volume
 
 
 def main():

@@ -4,7 +4,7 @@ Daily Discord research for **Transhare and VStock**. One card introduces each fr
 
 The collector uses public data and Python. It needs a host with SEC and daily-history access. GitHub Actions validates the result, checks the venue and sends through the existing Discord webhook. No brokerage integration or order routing.
 
-[Daily runs](../../actions/workflows/monitor.yml) · [TradingView list](research/tradingview-listed.txt) · [Operations](docs/OPERATIONS.md) · [Validation](docs/VALIDATION.md)
+[Last completed day](research/delivery.json) · [Daily runs](../../actions/workflows/monitor.yml) · [TradingView list](research/tradingview-listed.txt) · [Operations](docs/OPERATIONS.md) · [Validation](docs/VALIDATION.md)
 
 ## What an alert tells you
 
@@ -41,18 +41,18 @@ The first scan looks back 45 days to establish context. Later scans overlap the 
 
 ## Daily operation
 
-The workflow is scheduled for **13:17 UTC each day — 7:17 a.m. CST / 8:17 a.m. CDT**. GitHub schedules are best effort and can start late; this is a daily filing monitor. GitHub may disable inactive public-repository schedules after 60 days without repository activity. [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+The daily collector starts at **6:15 a.m. Central**. As soon as its complete scan is published, a verified ready file requests delivery. The **13:17 UTC** schedule checks for a missed delivery. GitHub can delay scheduled jobs. GitHub may disable inactive public-repository schedules after 60 days without repository activity. [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
-At most **five introductions** are delivered per run, plus one digest per prior completed session if new observations warrant it. Up to five new halt records and eight new volume events appear in the digest. The full report includes the remainder. Additional queued records are checked again against current evidence before a later delivery. Already-announced CIKs and tickers are suppressed. Later amendments and stages remain in research reports without another routine introduction.
+At most **five introductions** are delivered per Eastern calendar day, plus one digest per prior completed session if new observations warrant it. Up to five new halt records and eight new volume events appear in the digest. The full report includes the remainder. Additional queued records are checked again against current evidence before a later delivery. Already-announced CIKs and tickers are suppressed. Later amendments and stages remain in research reports without another routine introduction.
 
 The old `seen_filings.json` seed list is preserved and imported. Do not delete that file or the new `monitor_state.json` to “fix” a quiet channel; that would remove delivery history.
 
 ## Scheduled operation
 
-1. The external collector runs from a clean checkout of the default branch. It writes a dated JSON snapshot to the separate data branch. See [handoff and recovery](docs/OPERATIONS.md).
+1. The collector publishes a dated JSON snapshot to the data branch, verifies the content, then updates only `research/ready.json` on main. See [handoff and recovery](docs/OPERATIONS.md).
 2. Actions reads only the JSON file, verifies its date, session, filing evidence and coverage, and loads its own suppression state. A missing or stale packet stops delivery. GitHub rechecks the venue and halt feed for the volume review.
-3. A scheduled run delivers. Code pushes to the default branch and manual runs without **deliver** preview the cards and check the webhook without posting. Manual previews require a current snapshot.
-4. Inspect the Actions summary for coverage, held records and the prospective benchmark. Confirm a post using its saved-message receipt. A healthy empty day is normal.
+3. The ready file, fallback schedule and a checked **deliver** manual run share one daily receipt. The first successful run finishes the day. Other code changes and unchecked manual runs only preview the cards.
+4. Check `research/delivery.json` for today’s date, the run link and confirmed message counts. **quiet** means both scans completed with no new messages. A missing or older date calls for a check of the Actions log. No Discord health messages are sent.
 
 ## Research files from each run
 

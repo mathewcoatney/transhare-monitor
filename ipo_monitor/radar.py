@@ -193,6 +193,8 @@ def digest(rows, session, stamp, partial=False, held=None):
         location = f"Close at {pos:.0%} of range" if pos is not None else "Flat range"
         if r.get("up_top", r.get("direction")=="UP" and (pos or 0)>=.75):
             location += " · Up, top quarter"
+        if "open_close_pct" in r:
+            location += f" · Open to close {r['open_close_pct']:+.2f}%"
         issuer = f"https://www.sec.gov/edgar/browse/?CIK={int(r['cik'])}&owner=exclude"
         fields.append({"name": f"{symbol}  ·  {r['rvol']:.2f}×  ·  {r['change_pct']:+.2f}%",
                        "value": f"{r['agent'].split()[0]} · {location} · Prior {r['previous_rvol']:.2f}×\n"
@@ -202,7 +204,7 @@ def digest(rows, session, stamp, partial=False, held=None):
     events = "event" if len(fresh) == 1 else "events"
     notices = "notice" if len(held) == 1 else "notices"
     description = ("**Partial data • inspect coverage**\n" if partial else "") + (
-        f"{len(fresh)} new 3× volume {events} · {len(held)} new halt {notices}{extra}\n"
+        f"{len(fresh)} new 3× volume {events} · {len(held)} newly observed halt {notices}{extra}\n"
         "Closed session vs prior 20. Both directions count. Check current status before any decision.")
     fields.append({"name": "Verify first", "value":
                    f"[Nasdaq halts]({HALT_PAGE}) · [Research list]({RAW_LIST}) · [Full report]({RUNS})"})
