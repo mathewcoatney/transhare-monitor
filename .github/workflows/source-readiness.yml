@@ -1,0 +1,23 @@
+name: Public data availability
+
+on:
+  push:
+    branches: [fix/collector-readiness]
+    paths: ['.github/workflows/source-readiness.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify public data access without Discord or state writes
+        run: python scripts/check_sources.py
