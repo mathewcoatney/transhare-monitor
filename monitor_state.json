@@ -1422,6 +1422,7 @@
   },
   "outbox": {
     "issuer:0001880995": {
+      "attempted_at": "2026-12-17T14:47:15.463830+00:00",
       "cik": "0001880995",
       "created_at": "2026-12-17T14:47:07.245797+00:00",
       "filing_key": "0001880995:0001213900-26-129488",
@@ -1484,7 +1485,7 @@
         ],
         "username": "Transhare • IPO Intelligence"
       },
-      "status": "pending",
+      "status": "sending",
       "ticker": "ALIM"
     },
     "issuer:0001973276": {
