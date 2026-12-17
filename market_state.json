@@ -1,0 +1,70 @@
+{
+  "failures": {},
+  "filings": {},
+  "issuers": {},
+  "last_complete_scan_utc": null,
+  "last_run": {
+    "crosses": 2,
+    "delivery": "preview",
+    "dispositions": {
+      "eligible": 82,
+      "rejected": 172,
+      "review": 23
+    },
+    "errors": [],
+    "finals": 277,
+    "halt_snapshot": "2026-12-17T14:47:18+00:00",
+    "held": 32,
+    "listed": 65,
+    "newly_seen_halts": 4,
+    "research_symbols": 55,
+    "screened": 39,
+    "session": "2026-12-16"
+  },
+  "legacy": {
+    "ciks": [],
+    "filings": [],
+    "tickers": []
+  },
+  "observations": {
+    "2026-12-16:0001958399": {
+      "change_pct": 47.37,
+      "close_location": 0.3727,
+      "cohort": "other crosses",
+      "key": "0001958399:0001213900-25-010702",
+      "outcome": "late",
+      "recorded_at": "2026-12-17T14:47:21.122972+00:00",
+      "rvol": 29.2603,
+      "session": "2026-12-16",
+      "target": "2026-12-17",
+      "ticker": "HCAI"
+    },
+    "2026-12-16:0002013320": {
+      "change_pct": 3.03,
+      "close_location": 0.8947,
+      "cohort": "up + top quarter",
+      "key": "0002013320:0001641172-25-025815",
+      "outcome": "late",
+      "recorded_at": "2026-12-17T14:47:21.122972+00:00",
+      "rvol": 3.9487,
+      "session": "2026-12-16",
+      "target": "2026-12-17",
+      "ticker": "ELOG"
+    }
+  },
+  "outbox": {},
+  "recent_finals": {
+    "0001973276:0001493152-26-057152": {
+      "agent": "VStock Transfer",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "filed": "2026-12-17",
+      "issuer": "LIS Technologies Inc",
+      "offered_shares": "3,100,000 shares offered (not public float)",
+      "spac": false,
+      "ticker": "LIS",
+      "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm"
+    }
+  },
+  "schema_version": 2
+}
