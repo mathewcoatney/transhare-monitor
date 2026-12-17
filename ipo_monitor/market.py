@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from http.client import IncompleteRead
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -64,16 +65,27 @@ def read_public(url: str) -> bytes:
     # Only public market requests. Never forward SEC contact info or Discord credentials.
     req = Request(url, headers={"User-Agent": "IPOResearchMonitor/3.0",
                                 "Accept": "application/json,text/plain,application/xml,*/*"})
-    try:
-        with build_opener(NoRedirect()).open(req, timeout=15) as response:
-            data = response.read(4_000_001)
-            if response.status != 200 or not 0 < len(data) <= 4_000_000:
-                raise DataError("Invalid market response size or status.")
-            return data
-    except HTTPError as exc:
-        raise DataError(f"Market data HTTP {exc.code}") from None
-    except (OSError, TimeoutError) as exc:
-        raise DataError("Market data unavailable") from exc
+    opener = build_opener(NoRedirect())
+    for attempt in range(3):
+        delay = 2 ** (attempt + 1)
+        try:
+            with opener.open(req, timeout=15) as response:
+                data = response.read(4_000_001)
+                if response.status != 200 or not 0 < len(data) <= 4_000_000:
+                    raise DataError("Invalid market response size or status.")
+                return data
+        except HTTPError as exc:
+            wait = (exc.headers or {}).get("Retry-After")
+            exc.close()
+            if (attempt == 2 or exc.code not in {408, 429, 500, 502, 503, 504}
+                    or (wait is not None and (not re.fullmatch(r"[0-9]{1,2}", wait) or int(wait)>60))):
+                raise DataError(f"Market data HTTP {exc.code}") from None
+            delay = max(delay, int(wait or 0), 10 if exc.code == 429 else 0)
+        except (OSError, IncompleteRead) as exc:
+            if attempt == 2:
+                raise DataError("Market data unavailable") from exc
+        time.sleep(delay)
+    raise DataError("Market source retries exhausted.")
 
 
 def sec_pairs(data: dict) -> set[tuple[str, str, str]]:
