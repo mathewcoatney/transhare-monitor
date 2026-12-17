@@ -289,6 +289,14 @@ class AnalysisTests(unittest.TestCase):
         result = self.analyze(doc.replace("The initial", "Assuming the initial"))
         self.assertNotIn("offer_price", result.facts)
 
+    def test_final_common_stock_price_and_hypothetical_amount(self):
+        base = BASE.replace("The initial public offering price per share will be between US$4.00 and US$6.00.",
+                            "The initial public offering price of our common stock is $6.00 per share.")
+        final = replace(self.filing, form="424B4")
+        self.assertEqual("$6.00 stated IPO price", self.analyze(base, filing=final).facts["offer_price"].value)
+        example = base.replace("The initial", "The assumed initial")
+        self.assertNotIn("offer_price", self.analyze(example, filing=final).facts)
+
     def test_risk_keywords_do_not_create_flags(self):
         doc = BASE + " We review the business. We do not use a variable interest entity. We are a Cayman Islands holding company. Underwriters may receive warrants as compensation."
         result = self.analyze(doc)

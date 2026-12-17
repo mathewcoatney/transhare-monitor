@@ -269,7 +269,7 @@ def _terms(result: Assessment, text: str, ipo: re.Match[str]) -> None:
     if offered:
         _fact(result, "offered_shares", f"{offered.group('count')} {offered.group('security')} offered (not public float)", cover, offered)
     money = r"(?:US\s*\$|U\.S\.\s*\$|\$)\s*(\d+(?:,\d{3})*(?:\.\d{1,4})?)"
-    price_context = r"(?:initial\s+public\s+offering|public\s+offering|offering)\s+price(?:\s+(?:per\s+(?:ordinary\s+share|share|unit|ADS)|of\s+(?:the\s+)?(?:ordinary\s+shares|shares|units|ADSs)))?"
+    price_context = r"(?:initial\s+public\s+offering|public\s+offering|offering)\s+price(?:\s+(?:per\s+(?:ordinary\s+share|share|unit|ADS)|of\s+(?:(?:the|our)\s+)?(?:(?:class\s+[a-z]\s+)?(?:ordinary\s+shares|common\s+(?:shares|stock))|shares|units|ADSs)))?"
     range_patterns = [
         rf"\b{price_context}[^.;]{{0,100}}?\bbetween\s+{money}\s+(?:and|to)\s+{money}",
         rf"\b{price_context}[^.;]{{0,100}}?\b(?:range\s+of|from)\s+{money}\s*(?:to|-)\s*{money}",
