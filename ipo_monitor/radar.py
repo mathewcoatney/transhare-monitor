@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 from .analysis import PERIODIC_FORMS, analyze_filing
 from .delivery import DiscordWebhook
+from .forward import observe, scorecard
 from .market import (DIRECTORY, HALTS, HALT_PAGE, LISTINGS, STATUS, DataError, MarketClient,
                      measure, parse_directory, parse_halts, sec_pairs, sessions)
 from .persistence import GitCheckpoint
@@ -190,6 +191,8 @@ def digest(rows, session, stamp, partial=False, held=None):
         chart = "https://www.tradingview.com/chart/?symbol=" + quote(ex + ":" + symbol, safe="")
         pos = r["close_location"]
         location = f"Close at {pos:.0%} of range" if pos is not None else "Flat range"
+        if r.get("up_top", r.get("direction")=="UP" and (pos or 0)>=.75):
+            location += " · Up, top quarter"
         issuer = f"https://www.sec.gov/edgar/browse/?CIK={int(r['cik'])}&owner=exclude"
         fields.append({"name": f"{symbol}  ·  {r['rvol']:.2f}×  ·  {r['change_pct']:+.2f}%",
                        "value": f"{r['agent'].split()[0]} · {location} · Prior {r['previous_rvol']:.2f}×\n"
@@ -301,16 +304,14 @@ def run(sec, market, store, seed, out, *, webhook=None, now=lambda: datetime.now
     (out / "volume.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
     (out / "volume-preview.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
     (out / "finals.json").write_text(json.dumps(records, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
+    book = state.setdefault("observations", {})
+    if stamp and not errors:
+        observe(book, rows, session, now())
+    (out / "forward.json").write_text(json.dumps(book, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
     if webhook:
         if publish and text and discovery_complete:
             publish(text)
         state["recent_finals"] = {k: v for k, v in records.items() if k not in seed}
-        # Save all fresh observations even when a session's digest is capped.
-        book = state.setdefault("observations", {})
-        for row in rows:
-            if row["status"] == "NEW 3×":
-                key = session + ":" + row["cik"]
-                book.setdefault(key, {k: row[k] for k in ("ticker", "key", "rvol", "change_pct", "close_location")})
         state["last_run"] = summary
         store.save()
         keys = [key for row in held[:5] for key in row["halt_keys"]]
@@ -321,7 +322,7 @@ def run(sec, market, store, seed, out, *, webhook=None, now=lambda: datetime.now
     if webhook:
         store.save()
     (out / "volume-health.json").write_text(json.dumps(summary, indent=2) + "\n")
-    (out / "volume.md").write_text(report(rows, summary), encoding="utf-8")
+    (out / "volume.md").write_text(report(rows, summary) + "\n" + scorecard(book), encoding="utf-8")
     return summary
 
 

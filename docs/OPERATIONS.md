@@ -10,11 +10,21 @@ The default daily schedule is `17 13 * * *`: 13:17 UTC, 7:17 a.m. CST or 8:17 a.
 
 Workflow runs are serialized so a manual run and scheduled run cannot send the same issuer concurrently. Delivery requires `contents: write` to save checkpoints. A repository or organization policy that prevents a checkpoint stops outgoing messages.
 
+## Data handoff
+
+Some hosted runners reject EDGAR and Nasdaq history requests. An independent scheduled job on a data-capable host prepares the public facts at 06:15 America/Chicago. It never sees the Discord secret. The delivery runner only needs the public listing directory, halt feed, GitHub and Discord.
+
+1. Check out current main, including both ledgers if present. Use Python 3.11 or later and a clean working directory.
+2. Run **python -m ipo_monitor.snapshot collect**. Allow paced requests to finish. On failure inspect the health files and run **python scripts/check_sources.py** to isolate the source. Do not publish partial output.
+3. Replace only **research/snapshot.json** on the existing **data/ipo-research** branch with the generated **output/snapshot.json**. Use a current blob SHA and compare the resulting blob with **git hash-object output/snapshot.json**. Keep private information and raw price files out of the repository.
+4. Actions fetches JSON as data. It never runs code from the data branch. Check the snapshot commit in the artifact. A packet must cover the scan window, match the release and Eastern date, identify the prior session and be at most six hours old. A missed collection needs a fresh run. Never edit the timestamp by hand.
+5. The collector re-queries the rolling window and uses immutable final-prospectus records plus previously saved additions. Reset a bad cached record only after reviewing its SEC accession. Refresh the market holiday table before 2029 or after an exceptional closure.
+
 ## Trigger behavior
 
 | Trigger | Default behavior |
 | --- | --- |
-| Daily schedule | Scan and deliver fresh, qualified, unannounced issuers. |
+| Daily schedule | Deliver new qualified issuers, then review volume and new halt records once per completed session. |
 | Monitor-code or workflow push to `main` | Preview; no webhook messages. |
 | **Run workflow**, deliver unchecked | Preview; no webhook messages. |
 | **Run workflow**, deliver checked | Live delivery with durable Git checkpoints. |
@@ -23,16 +33,18 @@ Workflow runs are serialized so a manual run and scheduled run cannot send the s
 
 A preview does not update the persistent coverage cursor, pending queue or announced identities. It can show the same potential candidates repeatedly without affecting the next live run. Only the workflow's listed paths trigger its code-push preview; a documentation-only push does not.
 
-The GitHub delivery path requires `--git-checkpoint`. A standalone local `--deliver` can use durable local files without Git, but that is not the workflow used by this repository and should not be run from disposable storage.
+Scheduled snapshot delivery always uses Git checkpoints. A standalone local `--deliver` can use durable local files without Git, but that is not the workflow used by this repository and should not be run from disposable storage.
 
 ## Inputs
 
 | Input | Location | Meaning |
 | --- | --- | --- |
 | `DISCORD_WEBHOOK_URL` | GitHub repository **Secret** | Existing webhook for the intended channel. Required for delivery. |
-| `SEC_USER_AGENT` | Repository **Variable**, or environment | Monitor identity plus contact email for SEC requests. |
+| `SEC_USER_AGENT` | Collector environment | Optional SEC identity override. The default uses the public project contact. |
 | `seen_filings.json` | Versioned file | Legacy suppression records imported into the current state. Preserve it. |
 | `monitor_state.json` | Versioned file created/updated by live runs | Issuer history, snapshots, coverage and delivery queue. |
+
+The volume ledger **market_state.json** holds delivery receipts, recent final prospectuses and observed events. Preserve it alongside **monitor_state.json**. The research list uses current identity checks and deliberately retains flagged names. A missing or stale halt feed blocks the volume digest. Independently qualified IPO cards may already have been delivered before a venue check fails.
 
 The webhook URL contains a credential. Error messages are designed not to print it. Keep it out of source, issues, PRs and screenshots.
 
@@ -67,7 +79,7 @@ Open **Actions → Transhare IPO Intelligence → the run**. The readable report
 | `rejected` | A definite exclusion applies; the report records why. |
 | Healthy, zero sent | Can be normal: no new issuer qualified, or all were already introduced. |
 | Incomplete discovery | Coverage is unknown, so no messages are published from that run. |
-| Issuer-specific source failure | That issuer is blocked. Independently verified issuers can still be delivered. The run remains unhealthy and does not advance its coverage cursor. |
+| Issuer-specific source failure | The scheduled collector will not publish a failed scan. Standalone filing-only mode can still process independently verified issuers. |
 | Uncertain delivery | Discord might have received a message, but the monitor cannot establish the result. Reconciliation is required. |
 
 `candidates.json` preserves attributed values and excerpts. `discord-preview.json` contains possible card payloads, not posting receipts. `delivery-status.json` provides the actual queue/receipt status. `tradingview-watchlist.txt` uses `NASDAQ:`, `NYSE:` or `AMEX:` prefixes for valid qualified symbols; some proposed symbols will not resolve on TradingView yet.
@@ -102,7 +114,7 @@ The design prioritizes avoiding duplicates. It does not promise exactly-once del
 
 ## Reconciling an uncertain delivery
 
-Keep the event and attempted timestamp. Search the intended Discord channel for the issuer/ticker around that time. Compare the exact filing accession and card content.
+For volume delivery, reconcile the session key in market_state.json and preserve its halt fingerprints. Any uncertain volume receipt holds the digest queue. For introductions, use the issuer key in monitor_state.json. Keep the event and attempted timestamp. Search the intended Discord channel for the issuer/ticker around that time. Compare the exact filing accession and card content.
 
 - **Present:** preserve the Discord message ID and resolve the existing event as delivered. Keep that issuer suppressed for future introductions.
 - **Absent:** after inspecting the channel, resolve the existing event for retry. The next scan must revalidate freshness and qualification.
@@ -126,4 +138,6 @@ To roll back code, restore the previous code while preserving the latest deliver
 
 SEC full-text search is a website-backed endpoint, not a promised stable versioned API. Indexing can lag and unusual prospectus wording can require review. The monitor records missing evidence rather than inventing it. Requests identify the monitor and are paced below the SEC's published maximum. [SEC access guidance](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
 
-This feed does not consume real-time quote, volume, exchange-halt or SEC-suspension feeds. It does not establish tradability, tradable float or misconduct. Those require separate evidence.
+Daily history comes from the Nasdaq website. The [symbol directory](https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs) and [halt snapshot](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHaltCodes) are checked again before the volume decision. Absence from a snapshot cannot certify trading. Corporate actions and changed identifiers may compromise comparisons. Check [SEC suspensions](https://www.sec.gov/enforcement-litigation/trading-suspensions) and current issuer filings separately.
+
+The forward table records each qualifying observation once, including events beyond the Discord display cap. A first observation at or after the target session's regular open is late. Missing outcomes stay missing. The table measures daily changes, including available bars with later holds, without assuming an executable trade. Preview changes exist only in the run artifact.

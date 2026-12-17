@@ -55,9 +55,9 @@ These are reliability/product choices, not historical user quotations.
 | Incomplete discovery blocks posting; incomplete issuer evidence blocks that issuer. | Do not infer missing source facts. Other independently verified issuers remain usable, while incomplete runs stay visibly unhealthy. |
 | Complete research and delivery artifacts. | Make qualification, exclusion and actual delivery independently inspectable. |
 
-## Related requests not claimed as implemented
+## December 17 follow-up
 
-Other recovered discussions mention 3× relative-volume alerts, studying historical runners and differentiating regulatory/manipulation halts from volatility halts. Those need additional data and a separately specified market-monitoring loop. This free daily filing scan does not advertise those capabilities.
+The daily post-IPO review now covers the prior completed session, a fresh 3× volume cross, an independently refreshed halt check and a prospective next-session benchmark. Live prices and intraday triggers remain outside the daily workflow. The 730-day population is anchored to filing dates. Incomplete coverage can exclude names. A separate data collector prepares a validated public packet for the hosted runner. A failed collection blocks publication.
 
 The report supports further research. It does not claim verified tradable float, live trading status, a return forecast, proof of manipulation or SEC approval of investment merits.
 

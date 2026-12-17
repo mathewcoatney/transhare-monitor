@@ -117,7 +117,7 @@ def main() -> None:
         dict(ticker="TEST", status="HOLD", screenable=False,
              halts=[dict(date="2026-11-30", code="T12", reason="information requested")]),
         dict(ticker="DEMO", status="NEW 3×", screenable=True, exchange="NASDAQ", rvol=4.28,
-             previous_rvol=.80, change_pct=8.2, close_location=.87, agent="Transhare Corporation",
+             previous_rvol=.80, up_top=True, change_pct=8.2, close_location=.87, agent="Transhare Corporation",
              url=records[0].filing.url, cik=records[0].filing.cik),
     ], "2026-11-30", "2026-12-01T13:17:00+00:00"))
     specimen = "".join(card(payload, i) for i, payload in enumerate(payloads))

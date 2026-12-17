@@ -1,3 +1,20 @@
+# December 17, 2026 validation
+
+A read-only test used actual SEC discovery, canonical prospectuses, Nasdaq daily bars, listed symbols and the halt feed. These numbers describe that run only. The [hosted integration preview](https://github.com/mathewcoatney/transhare-monitor/actions/runs/50017281381) validated the handoff without webhook credentials.
+
+| Stage | Observed |
+| --- | --- |
+| November 2 through December 17 | 43 filing matches and 28 assessed issuers |
+| Decision | 7 eligible, 12 rejected and 9 held for review |
+| Introduction preview | 2 queued, 5 suppressed, zero sent |
+| Two-year final prospectuses | 276 records, 81 eligible, 172 rejected and 23 held for review |
+| Current venue match | 64 listed instruments, including 54 common-share research symbols |
+| December 16 | 39 measured, 2 new volume events and 4 newly observed halt records |
+
+The hosted runner could reach Nasdaq directory and halt data but received HTTP 403 from EDGAR and daily history. This is why the scheduled pipeline separates collection and delivery. Tests cover clock and session checks, legacy state, cold restarts, interrupted delivery, exact thresholds, partial history, stale halt notices and next-session outcomes. Paper outcomes are a separate research exercise. A preview is never evidence of a received post.
+
+---
+
 # Validation — November 30, 2026
 
 ## Code and regression checks

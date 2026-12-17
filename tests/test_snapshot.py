@@ -81,6 +81,17 @@ class Handoff(unittest.TestCase):
         self.assertIn("H10",(self.out/"volume.md").read_text())
         market.history.assert_not_called()
 
+    def test_forward_return_is_optional_but_never_one_sided(self):
+        metrics = self.packet["metrics"][FILING.key]
+        for edits in (dict(up_top=True),dict(open_close_pct=-20),dict(up_top=True,open_close_pct=-101),
+                      dict(up_top=True,open_close_pct=0,direction="DOWN"),
+                      dict(up_top=True,open_close_pct=0,close_location=.21)):
+            data = dict(self.packet,metrics={FILING.key:dict(metrics,**edits)})
+            with self.assertRaises(ValueError):
+                validate(data,self.seed,NOW)
+        metrics.update(up_top=True,open_close_pct=-1.25)
+        validate(self.packet,self.seed,NOW)
+
     def test_absent_metric_cannot_become_volume_event(self):
         _, market = mock_sources()
         self.packet["metrics"]={}

@@ -8,6 +8,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from decimal import Decimal
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError
@@ -216,9 +217,13 @@ def measure(bars: dict[date, Bar], days: list[date], filed: str) -> dict:
     rvol = 20 * today.volume / denominator
     crossed = 20 * today.volume >= 3 * denominator and 20 * prior.volume < 3 * previous
     clv = (today.close - today.low) / (today.high - today.low) if today.high > today.low else None
+    # Use the unrounded prices for the cohort boundary, including exact ties.
+    high, low, close = (Decimal(str(p)) for p in (today.high, today.low, today.close))
+    top = today.close > prior.close and high > low and 4 * close >= 3 * high + low
     change = 100 * (today.close / prior.close - 1)
     status = "NEW 3×" if crossed else "CONTINUATION" if rvol >= 3 else "BELOW 3×"
     return dict(status=status, rvol=round(rvol, 4), previous_rvol=round(20 * prior.volume / previous, 4),
+                up_top=top, open_close_pct=round(100 * (today.close / today.open - 1), 6),
                 change_pct=round(change, 2), close_location=round(clv, 4) if clv is not None else None,
                 direction="UP" if change > 0 else "DOWN" if change < 0 else "FLAT",
                 close_times_volume=round(today.close * today.volume, 2))

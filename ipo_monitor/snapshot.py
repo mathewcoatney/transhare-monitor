@@ -25,6 +25,7 @@ from .sec import ACCESSION, FORMS, SecClient, valid_document
 from .state import StateStore, _check_no_credentials, _unique_object
 
 METRICS = {"status", "rvol", "previous_rvol", "change_pct", "close_location", "direction", "close_times_volume"}
+FOLLOW = {"up_top", "open_close_pct"}
 AGENTS = {"VStock Transfer", "Transhare Corporation"}
 SCRATCH = Path("output")
 SNAPSHOT = SCRATCH / "snapshot.json"
@@ -38,7 +39,7 @@ def make_packet(scan, volume, seed):
     if not (health["healthy"] and health["scan_complete"] and stats["healthy"]):
         raise ValueError("Incomplete collection. Do not publish this snapshot.")
     rows, finals = read(volume, "volume.json"), read(volume, "finals.json")
-    metrics = {r["key"]: {k: r[k] for k in METRICS if k in r} for r in rows
+    metrics = {r["key"]: {k: r[k] for k in METRICS | FOLLOW if k in r} for r in rows
                if r["listed"] and (r.get("screenable") or r.get("halts"))}
     # Keep no actual halt data in the handoff. A hit during collection can
     # only remove an event, never promote it if the notice later disappears.
@@ -106,12 +107,20 @@ def validate(packet, seed, now):
         if not 0 <= age < 730:
             raise ValueError("Final outside two-year cohort.")
     for key, metric in packet["metrics"].items():
-        if key not in records or not set(metric).issubset(METRICS):
+        if key not in records or not set(metric).issubset(METRICS | FOLLOW):
             raise ValueError("Foreign instrument or forbidden market field.")
         status = metric["status"]
         if status in {"HOLD", "NEW • under 22 sessions"}:
             continue
-        if (set(metric) != METRICS or status not in {"NEW 3×","CONTINUATION","BELOW 3×"}
+        if set(metric) & FOLLOW:
+            outcome = metric.get("open_close_pct")
+            if (type(metric.get("up_top")) is not bool or type(outcome) not in {int,float}
+                    or not math.isfinite(outcome) or outcome < -100
+                    or (metric["up_top"] and (metric.get("direction") != "UP"
+                                               or (metric.get("close_location") or 0) < .75))):
+                raise ValueError("Invalid forward research metric.")
+        if (set(metric) - FOLLOW != METRICS or status not in {"NEW 3×","CONTINUATION","BELOW 3×"}
+                or metric["direction"] not in {"UP","DOWN","FLAT"}
                 or any(type(metric[k]) not in {int,float} or not math.isfinite(metric[k])
                        for k in ("rvol","previous_rvol","change_pct","close_times_volume"))
                 or metric["rvol"] < 0 or metric["previous_rvol"] < 0
