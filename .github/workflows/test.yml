@@ -46,11 +46,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Check SEC identities, daily history, and halt coverage without credentials
-        run: python -m ipo_monitor.radar
-      - name: Show coverage
-        if: always()
-        run: |
-          if [ -f output/volume.md ]; then
-            cat output/volume.md >> "$GITHUB_STEP_SUMMARY"
-          fi
+      - name: Check each public source independently without Discord credentials
+        run: python scripts/check_sources.py

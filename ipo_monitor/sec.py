@@ -116,6 +116,14 @@ class SecClient:
                     raise SecError(f"Empty SEC response from {parsed.hostname}.")
                 return body
             if status not in {0, 429, 500, 502, 503, 504}:
+                if status == 403:
+                    message = body.lower()
+                    issue = "access denied"
+                    if b"undeclared automated tool" in message:
+                        issue = "automated request declaration or network policy"
+                    elif b"request rate threshold" in message:
+                        issue = "network rate threshold"
+                    raise SecError(f"SEC HTTP 403 from {parsed.hostname} ({issue}). Check SEC contact and host eligibility.")
                 raise SecError(f"SEC HTTP {status} from {parsed.hostname}; scan is incomplete.")
             if attempt + 1 < self.retries:
                 wait = float(2 ** (attempt + 1))
