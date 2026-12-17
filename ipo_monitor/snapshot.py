@@ -6,8 +6,8 @@ delivery receipts or message text. GitHub rechecks current listing and halt data
 from __future__ import annotations
 
 import argparse
-import json
 import hashlib
+import json
 import math
 import os
 import re
@@ -54,7 +54,9 @@ def make_packet(scan, volume, seed):
         if item["status"].startswith("HOLD"):
             item.clear()
             item["status"] = "HOLD"
-    return dict(version=__version__, collected_at=health["started_at"], as_of=health["as_of"],
+    # A preview writes a later started_at. Preserve the original observation time.
+    collected_at = health.get("collected_at", health["started_at"])
+    return dict(version=__version__, collected_at=collected_at, as_of=health["as_of"],
                 start=health["search_start"], discovered=health["discovered"], assessed=health["assessed"],
                 assessments=read(scan, "candidates.json"), session=stats["session"],
                 seed_keys=sorted(k for k in finals if k in seed),

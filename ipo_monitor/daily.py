@@ -4,7 +4,7 @@ Only trusted main code runs. The data branch contributes exactly one JSON blob.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -89,13 +89,20 @@ def already_finished(day, counts):
     if not RECEIPT.exists():
         return False
     receipt = _read_json(RECEIPT)
-    if receipt["as_of"] != day:
-        return False
-    if (receipt["status"] != ("confirmed" if sum(counts) else "quiet")
-            or counts != (receipt["ipo_receipts"], receipt["volume_receipts"])
+    prior = date.fromisoformat(receipt["as_of"]).isoformat()
+    if prior > day:
+        raise ValueError("Future completion receipt. Check the run date before retrying.")
+    # Even tomorrow, a missing ledger must not be treated as a fresh install.
+    recorded = counts if prior == day else confirmed(prior)
+    if (receipt["status"] != ("confirmed" if sum(recorded) else "quiet")
+            or recorded != (receipt["ipo_receipts"], receipt["volume_receipts"])
             or not (IPO.is_file() and MARKET.is_file())):
         raise ValueError("The daily receipt and message history disagree. Review before retrying.")
-    return True
+    return prior == day
+
+
+def quantity(n, label):
+    return f"{n} {label}" + ("" if n == 1 else "s")
 
 
 def report(text):
@@ -113,20 +120,18 @@ def daily(env, now, path=snapshot.SNAPSHOT):
     if live:
         counts = confirmed(today)
         if already_finished(today, counts):
-            report(f"Already completed. Saved Discord receipts for {counts[0]} IPO cards and "
-                   f"{counts[1]} volume digests. No repeat delivery.")
+            report(f"Already completed. Saved receipts for {quantity(counts[0], 'IPO card')} and "
+                   f"{quantity(counts[1], 'volume digest')}. No repeat delivery.")
             return
     seed = _read_json(snapshot.ROOT / "finals.json")
     filings, volume = snapshot.consume(path, seed, deliver=live, check=True,
                                        max_alerts=max(0, 5 - counts[0]) if live else 5)
     if not live:
-        report(f"Preview only. {filings['queued']} IPO cards queued. Volume review complete. "
+        report(f"Preview only. {quantity(filings['queued'], 'IPO card')} queued. Volume review complete. "
                "No Discord posts or changes to delivery history.")
         return
     if filings["as_of"] != today or not filings["healthy"] or not volume["healthy"]:
         raise ValueError("Incomplete run. No completion receipt recorded.")
-    if filings.get("deferred"):
-        raise ValueError("Delivery deferred by Discord. Wait for the cooldown before retrying.")
     ipos, digests = confirmed(today)
     if (ipos != counts[0] + filings["sent"]
             or digests != counts[1] + int(volume["delivery"] == "sent")):
@@ -143,8 +148,11 @@ def daily(env, now, path=snapshot.SNAPSHOT):
     checkpoint = GitCheckpoint(Path.cwd(), RECEIPT)
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     checkpoint()
-    report(f"**{receipt['status'].capitalize()}** · {ipos} IPO cards and {digests} volume digests "
-           f"confirmed by Discord. {filings['queued']} IPO cards remain queued.")
+    if ipos or digests:
+        report(f"**Confirmed** · Discord saved {quantity(ipos, 'IPO card')} and "
+               f"{quantity(digests, 'volume digest')}. Remaining queue size is {filings['queued']}.")
+    else:
+        report("**Quiet day** · Both scans completed successfully. No new alerts qualified.")
 
 
 def main():

@@ -91,6 +91,25 @@ class DailyPipeline(unittest.TestCase):
         self.assertEqual(2, len(self.sent))
         self.hook.check.assert_called_once()
 
+    def test_next_day_checks_the_prior_receipts_before_resetting_anything(self):
+        self.execute()
+        tomorrow = (NOW + timedelta(days=1)).date().isoformat()
+        self.assertFalse(daily.already_finished(tomorrow, (0, 0)))
+        daily.IPO.unlink()
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            daily.already_finished(tomorrow, (0, 0))
+
+    def test_preview_cannot_refresh_the_age_of_the_previous_collection(self):
+        self.packet["collected_at"] = (NOW - timedelta(hours=1)).isoformat()
+        snapshot.SNAPSHOT.write_text(json.dumps(self.packet))
+        self.execute(GITHUB_EVENT_NAME="workflow_dispatch")
+        packet = snapshot.make_packet(snapshot.SCRATCH, snapshot.SCRATCH, {FILING.key: RECORD})
+        self.assertEqual(self.packet["collected_at"], packet["collected_at"])
+
+    def test_single_digest_label(self):
+        self.assertEqual("1 volume digest", daily.quantity(1, "volume digest"))
+        self.assertEqual("0 IPO cards", daily.quantity(0, "IPO card"))
+
     def test_preview_and_foreign_push_cannot_post(self):
         for env in (dict(GITHUB_EVENT_NAME="workflow_dispatch", DELIVER_INPUT="false"),
                     dict(GITHUB_EVENT_NAME="workflow_dispatch"), dict(GITHUB_ACTOR="other"),
