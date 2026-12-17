@@ -1,0 +1,1613 @@
+{
+  "failures": {},
+  "filings": {
+    "0001554818:0001683168-26-009591": {
+      "amendment_count": 0,
+      "company": "AUDDIA INC.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-16T22:18:33.000Z",
+        "accession": "0001683168-26-009591",
+        "cik": "0001554818",
+        "company": "AUDDIA INC.",
+        "file_number": "333-300318",
+        "filed": "2026-12-16",
+        "form": "424B4",
+        "primary_document": "auddia_424b4.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001620704:0001477932-26-007188": {
+      "amendment_count": 5,
+      "company": "MED-X, INC.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {
+        "exclusion": {
+          "excerpt": "this prospectus (the \"Registered Stockholders\"), in connection with our direct listing (the \"Direct Listing\") on the Nasdaq Global Market (\"Nasdaq\"). Unlike",
+          "url": "https://www.sec.gov/Archives/edgar/data/1620704/000147793226007188/medx_s1a.htm",
+          "value": "Direct listing/resale is outside the fresh underwritten IPO scope."
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-19T21:10:01.000Z",
+        "accession": "0001477932-26-007188",
+        "cik": "0001620704",
+        "company": "MED-X, INC.",
+        "file_number": "333-299158",
+        "filed": "2026-11-19",
+        "form": "S-1/A",
+        "primary_document": "medx_s1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Direct listing/resale is outside the fresh underwritten IPO scope."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001624512:0001213900-26-121027": {
+      "amendment_count": 0,
+      "company": "Boxlight Corp",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-11-17T02:36:07.000Z",
+        "accession": "0001213900-26-121027",
+        "cik": "0001624512",
+        "company": "Boxlight Corp",
+        "file_number": "333-299084",
+        "filed": "2026-11-17",
+        "form": "S-1/A",
+        "primary_document": "ea0312355-s1a3_boxlight.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2017-05-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001698506:0001213900-26-116984": {
+      "amendment_count": 2,
+      "company": "Simwon America Corp.",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "exchange": {
+          "excerpt": "public offering price per share to be between US$18.00 and US$22.00. We have reserved the symbol \"SWA\" for purposes of listing our Common Stock and we intend to list our Common Stock on The Nasdaq Global Market. At this time, the Nasdaq Stock Market LLC (\"Nasdaq\") has not yet app",
+          "url": "https://www.sec.gov/Archives/edgar/data/1698506/000121390026116984/ea0270032-21.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "Shares by the Selling Stockholders Simwon America Corp. (\"SWA\") This is an initial public offering (this \"Offering\" or the \"IPO\") of 2,500,000 shares (the \"Shares\") of Common Stock, no par value per share (the \"Common Stock\") of Simwon America Corp. Prior to this offering, there has been no public market for our Comm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1698506/000121390026116984/ea0270032-21.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offered_shares": {
+          "excerpt": "Shares by the Selling Stockholders Simwon America Corp. (\"SWA\") This is an initial public offering (this \"Offering\" or the \"IPO\") of 2,500,000 shares (the \"Shares\") of Common Stock, no par value per share (the \"Common S",
+          "url": "https://www.sec.gov/Archives/edgar/data/1698506/000121390026116984/ea0270032-21.htm",
+          "value": "2,500,000 shares offered (not public float)"
+        },
+        "offering_basis": {
+          "excerpt": "assuming an initial public offering price if US$20.00 per share. This Offering is being conducted on a firm commitment basis. The Underwriter is obligated to take and pay for all of the Common S",
+          "url": "https://www.sec.gov/Archives/edgar/data/1698506/000121390026116984/ea0270032-21.htm",
+          "value": "Firm-commitment offering"
+        },
+        "price_range": {
+          "excerpt": "are offered by the Selling Stockholders. We currently expect the initial public offering price per share to be between US$18.00 and US$22.00. We have reserved the symbol \"SWA\" for purposes of listing our Common",
+          "url": "https://www.sec.gov/Archives/edgar/data/1698506/000121390026116984/ea0270032-21.htm",
+          "value": "$18.00-$22.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "public offering price per share to be between US$18.00 and US$22.00. We have reserved the symbol \"SWA\" for purposes of listing our Common Stock and we intend to list our Common Stock on The Nasdaq Global Market. At this time, the Nasdaq Stock Market LLC (\"Nasdaq\") has not yet app",
+          "url": "https://www.sec.gov/Archives/edgar/data/1698506/000121390026116984/ea0270032-21.htm",
+          "value": "SWA"
+        },
+        "transfer_agent": {
+          "excerpt": "will be closed and our Common Stock Shares will be trading on Nasdaq. Transfer Agent and Registrar VStock Transfer, LLC 9 Table of Contents RISK FACTORS An investment in shares of our Commo",
+          "url": "https://www.sec.gov/Archives/edgar/data/1698506/000121390026116984/ea0270032-21.htm",
+          "value": "VStock Transfer"
+        },
+        "underwriter": {
+          "excerpt": "We, the Selling Stockholders, and the underwriter will enter into an underwriting agreement with WallachBeth Capital LLC as representative (the \"representative\") of the underwriters (collect",
+          "url": "https://www.sec.gov/Archives/edgar/data/1698506/000121390026116984/ea0270032-21.htm",
+          "value": "WallachBeth Capital LLC"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-06T22:10:42.000Z",
+        "accession": "0001213900-26-116984",
+        "cik": "0001698506",
+        "company": "Simwon America Corp.",
+        "file_number": "333-299383",
+        "filed": "2026-11-06",
+        "form": "S-1/A",
+        "primary_document": "ea0270032-21.htm"
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "SWA",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0001880995:0001213900-26-129488": {
+      "amendment_count": 23,
+      "company": "Alopexx, Inc.",
+      "disposition": "eligible",
+      "exchange": "NYSE AMERICAN",
+      "facts": {
+        "auditor": {
+          "excerpt": "31, 2025 and for the year then ended included in this prospectus have been audited by CBIZ CPAs P.C., an independent registered public accounting firm, as set forth in th",
+          "url": "https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm",
+          "value": "CBIZ CPAs P.C."
+        },
+        "exchange": {
+          "excerpt": "price of our shares will be between $10.00 and $12.00 per share. We have applied to have our common stock listed on the NYSE American LLC (the \"NYSE American\") under the symbol \"ALIM\". Upon completion of",
+          "url": "https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm",
+          "value": "NYSE AMERICAN"
+        },
+        "ipo": {
+          "excerpt": "DATED DECEMBER 15, 2026 3,000,000 Shares Common Stock Alopexx, Inc. This is a firm commitment initial public offering of shares of common stock of Alopexx, Inc. Prior to this offering, there has been no public market for our comm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "price_range": {
+          "excerpt": "has been no public market for our common stock. We estimate that the initial public offering price of our shares will be between $10.00 and $12.00 per share. We have applied to have our common stock listed on the NYS",
+          "url": "https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm",
+          "value": "$10.00-$12.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "$12.00 per share. We have applied to have our common stock listed on the NYSE American LLC (the \"NYSE American\") under the symbol \"ALIM\". Upon completion of",
+          "url": "https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm",
+          "value": "ALIM"
+        },
+        "transfer_agent": {
+          "excerpt": "deem to be in their best interests. Transfer Agent and Registrar The transfer agent and registrar for our common stock upon the closing of this offering will be VStock Transfer LLC. The transfer agent and registrar's address is 18 Lafayette Place, Wo",
+          "url": "https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-15T13:40:33.000Z",
+        "accession": "0001213900-26-129488",
+        "cik": "0001880995",
+        "company": "Alopexx, Inc.",
+        "file_number": "333-263328",
+        "filed": "2026-12-15",
+        "form": "S-1/A",
+        "primary_document": "ea0231844-14.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "ALIM",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0001888014:0001213900-26-129421": {
+      "amendment_count": 0,
+      "company": "AKANDA CORP.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-15T01:19:21.000Z",
+        "accession": "0001213900-26-129421",
+        "cik": "0001888014",
+        "company": "AKANDA CORP.",
+        "file_number": "333-300563",
+        "filed": "2026-12-15",
+        "form": "F-1",
+        "primary_document": "ea0315089-f1_akanda.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2022-05-02); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001930510:0001213900-26-126463": {
+      "amendment_count": 0,
+      "company": "VCI Global Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-03T21:14:44.000Z",
+        "accession": "0001213900-26-126463",
+        "cik": "0001930510",
+        "company": "VCI Global Ltd",
+        "file_number": "333-299190",
+        "filed": "2026-12-03",
+        "form": "F-1/A",
+        "primary_document": "ea0314138-f1a2_vci.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2023-05-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001973276:0001493152-26-057152": {
+      "amendment_count": 3,
+      "company": "LIS Technologies Inc",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "effectiveness": {
+          "excerpt": "SEC submissions records list Form EFFECT for registration 333-299634, accession 9999999995-26-003802, filed 2026-12-11. This is not a trading-start confirmation.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1973276/999999999526003802/xslEFFECTX01/primary_doc.xml",
+          "value": "SEC effectiveness notice filed 2026-12-11"
+        },
+        "exchange": {
+          "excerpt": "public offering price of our common stock is $6.00 per share. Our common stock has been approved for listing on the Nasdaq Capital Market, or Nasdaq, under the symbol \"LIS.\" We are an \"emerging growth compan",
+          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "Registration No. 333-299634 3,100,000 Shares of Common Stock This is the initial public offering of 3,100,000 shares of common stock, par value $0.0001 per share, of LIS Technologies Inc., a Nevada corporation, on a firm commitment basis. Prior to this off",
+          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offer_price": {
+          "excerpt": "offering, there has been no public market for our common stock. The initial public offering price of our common stock is $6.00 per share. Our common stock has been approved for listing on the Nasdaq Capital",
+          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+          "value": "$6.00 stated IPO price"
+        },
+        "offered_shares": {
+          "excerpt": "Registration No. 333-299634 3,100,000 Shares of Common Stock This is the initial public offering of 3,100,000 shares of common stock, par value $0.0001 per share, of LIS Technologies Inc",
+          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+          "value": "3,100,000 shares offered (not public float)"
+        },
+        "ticker": {
+          "excerpt": "$6.00 per share. Our common stock has been approved for listing on the Nasdaq Capital Market, or Nasdaq, under the symbol \"LIS.\" We are an \"emerging",
+          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+          "value": "LIS"
+        },
+        "transfer_agent": {
+          "excerpt": "otherwise in compliance with the Securities Act. Transfer Agent The transfer agent and registrar for our common stock is VStock Transfer LLC. (1) The number of shares of our common stock to be outstanding upon",
+          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-17T14:21:43.000Z",
+        "accession": "0001493152-26-057152",
+        "cik": "0001973276",
+        "company": "LIS Technologies Inc",
+        "file_number": "333-299634",
+        "filed": "2026-12-17",
+        "form": "424B4",
+        "primary_document": "form424b4.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "FINAL PROSPECTUS",
+      "stage_detail": "Final IPO prospectus filed; trading start is unconfirmed.",
+      "ticker": "LIS",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0001989930:0001213900-26-130122": {
+      "amendment_count": 0,
+      "company": "Founder Group Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-16T21:01:53.000Z",
+        "accession": "0001213900-26-130122",
+        "cik": "0001989930",
+        "company": "Founder Group Ltd",
+        "file_number": "333-300444",
+        "filed": "2026-12-16",
+        "form": "F-1/A",
+        "primary_document": "ea0315720-f1a1_founder.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2025-04-25); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001998284:0001104659-26-125497": {
+      "amendment_count": 1,
+      "company": "Jingrui Wang Pu Holdings Group Ltd.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {
+        "concurrent_resale": {
+          "excerpt": "NOTE This registration statement on Form F-1 (File No. 333-298785) contains disclosure that will be circulated as two separate final prospectuses, as set forth below. ● Public offering prospectus. A prospectus (the",
+          "url": "https://www.sec.gov/Archives/edgar/data/1998284/000110465926125497/tm2611036d2_f1a.htm",
+          "value": "Separate IPO and resale prospectuses in the same registration"
+        },
+        "ipo": {
+          "excerpt": "Class A Ordinary Shares Jingrui Wang Pu Holdings Group Ltd. This is an initial public offering on a firm commitment basis of our class A ordinary shares, par value $0.0005 per share (\"Class A Ordinary Shares\"). We are offe",
+          "url": "https://www.sec.gov/Archives/edgar/data/1998284/000110465926125497/tm2611036d2_f1a.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-11T02:59:06.000Z",
+        "accession": "0001104659-26-125497",
+        "cik": "0001998284",
+        "company": "Jingrui Wang Pu Holdings Group Ltd.",
+        "file_number": "333-298785",
+        "filed": "2026-11-12",
+        "form": "F-1/A",
+        "primary_document": "tm2611036d2_f1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002018222:0001493152-26-051641": {
+      "amendment_count": 0,
+      "company": "707 Cayman Holdings Ltd.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-11-13T19:15:55.000Z",
+        "accession": "0001493152-26-051641",
+        "cik": "0002018222",
+        "company": "707 Cayman Holdings Ltd.",
+        "file_number": "333-297458",
+        "filed": "2026-11-13",
+        "form": "424B4",
+        "primary_document": "form424b4.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2026-01-16); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002023153:0001493152-26-051860": {
+      "amendment_count": 0,
+      "company": "HomesToLife Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-11-13T22:25:15.000Z",
+        "accession": "0001493152-26-051860",
+        "cik": "0002023153",
+        "company": "HomesToLife Ltd",
+        "file_number": "333-298560",
+        "filed": "2026-11-13",
+        "form": "424B4",
+        "primary_document": "form424b4.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2025-04-07); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002024258:0001493152-26-056196": {
+      "amendment_count": 0,
+      "company": "PHAOS TECHNOLOGY HOLDINGS (CAYMAN) Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-10T21:36:43.000Z",
+        "accession": "0001493152-26-056196",
+        "cik": "0002024258",
+        "company": "PHAOS TECHNOLOGY HOLDINGS (CAYMAN) Ltd",
+        "file_number": "333-296002",
+        "filed": "2026-12-10",
+        "form": "F-1/A",
+        "primary_document": "ex107.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2025-09-18); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002046370:0001213900-26-124757": {
+      "amendment_count": 13,
+      "company": "Uptrend Holdings Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-11-30T15:56:30.000Z",
+        "accession": "0001213900-26-124757",
+        "cik": "0002046370",
+        "company": "Uptrend Holdings Ltd",
+        "file_number": "333-287408",
+        "filed": "2026-11-30",
+        "form": "424B4",
+        "primary_document": "ea0221953-30.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Final prospectus is more than 2 calendar days old; stale final alert suppressed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002049323:0001213900-26-122098": {
+      "amendment_count": 11,
+      "company": "AM PM Group Ltd",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "counsel": {
+          "excerpt": "Shares sold in the offering. 142 Table of Contents LEGAL MATTERS We are being represented by Loeb & Loeb LLP with respect to certain legal matters of U.S. federal securities laws. The validity of our Ordinary Shares offered",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "Loeb & Loeb LLP"
+        },
+        "exchange": {
+          "excerpt": "offering is expected to be between US$4.00 and US$5.00 per share. We intend to apply to list our Ordinary Shares on the Nasdaq Global Market under the symbol \"AMPM\". There is no assurance that our listing appli",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "NOVEMBER 19, 2026 7,500,000 Ordinary Shares AM PM Group Limited This is the initial public offering of the Ordinary Shares of no par value (\"Ordinary Shares\"), of AM PM Group Limited (\"APGL\"). We are offering 7,500,000 Ordinary Shares of APGL, represen",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offered_shares": {
+          "excerpt": "no par value (\"Ordinary Shares\"), of AM PM Group Limited (\"APGL\"). We are offering 7,500,000 Ordinary Shares of APGL, representing 27.27% of the issued and outstanding Ordinary S",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "7,500,000 Ordinary Shares offered (not public float)"
+        },
+        "offering_basis": {
+          "excerpt": "complete. Any representation to the contrary is a criminal offense. This offering is being conducted on a firm commitment basis. The underwriters are obligated to take and pay for all of the shares",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "Firm-commitment offering"
+        },
+        "operations": {
+          "excerpt": "operating company. As a holding company with no material operations, we conduct our operations in Hong Kong through our operating subsidiary, AM PM (HK). This is an offering of",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "Hong Kong"
+        },
+        "price_range": {
+          "excerpt": "there has been no public market for our Ordinary Shares. The offering price of our Ordinary Shares in this offering is expected to be between US$4.00 and US$5.00 per share. We intend to apply to list our Ordinary Shares on the Nasd",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "$4.00-$5.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "US$5.00 per share. We intend to apply to list our Ordinary Shares on the Nasdaq Global Market under the symbol \"AMPM\". There is no assura",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "AMPM"
+        },
+        "transfer_agent": {
+          "excerpt": "Eligible for Future Sale\" and \"Underwriting\" for more information. Transfer Agent Vstock Transfer, LLC Proposed Nasdaq Global Market symbol We intend to apply to list our O",
+          "url": "https://www.sec.gov/Archives/edgar/data/2049323/000121390026122098/ea0224186-23.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-19T16:22:25.000Z",
+        "accession": "0001213900-26-122098",
+        "cik": "0002049323",
+        "company": "AM PM Group Ltd",
+        "file_number": "333-289696",
+        "filed": "2026-11-19",
+        "form": "F-1/A",
+        "primary_document": "ea0224186-23.htm"
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "AMPM",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0002065232:0001493152-26-053883": {
+      "amendment_count": 3,
+      "company": "Fitness Fanatics Ltd",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-11-24T11:07:55.000Z",
+        "accession": "0001493152-26-053883",
+        "cik": "0002065232",
+        "company": "Fitness Fanatics Ltd",
+        "file_number": "333-298340",
+        "filed": "2026-11-24",
+        "form": "F-1/A",
+        "primary_document": "formf-1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Exhibit-only amendment does not reproduce the prospectus; prior terms are not silently inherited."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002071166:0001213900-26-118959": {
+      "amendment_count": 8,
+      "company": "LORENZO DEVELOPMENTS INC.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-11-12T21:20:56.000Z",
+        "accession": "0001213900-26-118959",
+        "cik": "0002071166",
+        "company": "LORENZO DEVELOPMENTS INC.",
+        "file_number": "333-290068",
+        "filed": "2026-11-12",
+        "form": "F-1/A",
+        "primary_document": "ea0247073-16.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002078532:0001213900-26-128136": {
+      "amendment_count": 3,
+      "company": "Red Wisdom Creation Ltd",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {
+        "concurrent_resale": {
+          "excerpt": "to the Public offering Prospectus (the \"Resale Prospectus\"). The Resale Prospectus is substantively identical to the Public Offering Prospectus, except for",
+          "url": "https://www.sec.gov/Archives/edgar/data/2078532/000121390026128136/ea0250270-11.htm",
+          "value": "Separate IPO and resale prospectuses in the same registration"
+        },
+        "ipo": {
+          "excerpt": "2026 Red Wisdom Creation Limited [500,000] Class A Ordinary Shares This is the initial public offering of our Class A Ordinary Shares. Prior to this offering, there has been no public market for our Clas",
+          "url": "https://www.sec.gov/Archives/edgar/data/2078532/000121390026128136/ea0250270-11.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-10T02:48:14.000Z",
+        "accession": "0001213900-26-128136",
+        "cik": "0002078532",
+        "company": "Red Wisdom Creation Ltd",
+        "file_number": "333-292775",
+        "filed": "2026-12-10",
+        "form": "F-1/A",
+        "primary_document": "ea0250270-11.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002092291:0001185185-26-005845": {
+      "amendment_count": 5,
+      "company": "Timwood Holdings Ltd",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "auditor": {
+          "excerpt": "which determinations were vacated on December 15, 2022. Our current auditor, Onestop Assurance PAC is not headquartered in mainland China or Hong Kong and was not ident",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "Onestop Assurance PAC"
+        },
+        "counsel": {
+          "excerpt": "for us by David Fong & Co., our Hong Kong counsel. Certain other legal matters as to United States Federal and New York State law in connection with this Offering will be passed upon for us by Loeb & Loeb LLP. Kingswood Capital Partners, LLC is being represented by Sichenzia Ro",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "Loeb & Loeb LLP"
+        },
+        "domicile": {
+          "excerpt": "is not approved by Nasdaq, this Offering will not be completed. Our Company is a Cayman Islands holding company with no operations of its own. We are not a mainland Chinese operatin",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "Cayman Islands"
+        },
+        "exchange": {
+          "excerpt": "public offering price per share will be between US$4.00 and US$6.00. We intend to list our Ordinary Shares on the Nasdaq Capital Market under the symbol \"TIWD\" At this time, Nasdaq has not yet approved our",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "ordinary shares, US$0.0001 par value per share (\"Ordinary Shares\"). This is the initial public offering of our Ordinary Shares. Prior to this Offering, there has been no public market for our Ordi",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offered_shares": {
+          "excerpt": "December 8, 2026 Timwood Holdings Limited 6,250,000 Ordinary Shares We are offering 6,250,000 ordinary shares, US$0.0001 par value per share (\"Ordinary Shares\"). This is the initi",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "6,250,000 ordinary shares offered (not public float)"
+        },
+        "offering_basis": {
+          "excerpt": "reduce proceeds available to us before expenses. See \"Underwriting.\" This Offering is being conducted on a firm commitment basis. The underwriters are obligated to take and pay for all of the Ordina",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "Firm-commitment offering"
+        },
+        "operations": {
+          "excerpt": "of its own. We are not a mainland Chinese operating company. We conduct our operations in Hong Kong through our Operating Subsidiary, Timwood Asia Logistics Limited. Inv",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "Hong Kong"
+        },
+        "price_range": {
+          "excerpt": "market for our Ordinary Shares. It is currently estimated that the initial public offering price per share will be between US$4.00 and US$6.00. We intend to list our Ordinary Shares on the Nasdaq Capital Market u",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "$4.00-$6.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "and US$6.00. We intend to list our Ordinary Shares on the Nasdaq Capital Market under the symbol \"TIWD\" At this time, Nasda",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "TIWD"
+        },
+        "transfer_agent": {
+          "excerpt": "carefully consider before deciding to invest in the Ordinary Shares. Transfer Agent: Transhare Corporation 17 Table of Contents RISK FACTORS An investment in our Ordinary Share",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "Transhare Corporation"
+        },
+        "underwriter": {
+          "excerpt": "LAWS. 99 Table of Contents UNDERWRITING We expect to enter into an underwriting agreement with Kingswood Capital Partners, LLC, as representative of the several underwriters named therein (the \"Re",
+          "url": "https://www.sec.gov/Archives/edgar/data/2092291/000118518526005845/timwoodf1a5120726.htm",
+          "value": "Kingswood Capital Partners, LLC"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-08T11:03:14.000Z",
+        "accession": "0001185185-26-005845",
+        "cik": "0002092291",
+        "company": "Timwood Holdings Ltd",
+        "file_number": "333-297367",
+        "filed": "2026-12-08",
+        "form": "F-1/A",
+        "primary_document": "timwoodf1a5120726.htm"
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "TIWD",
+      "transfer_agent": "Transhare Corporation",
+      "warnings": []
+    },
+    "0002095509:0001213900-26-120404": {
+      "amendment_count": 2,
+      "company": "Gold Stone Technical Inc.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {
+        "concurrent_resale": {
+          "excerpt": "A Ordinary Shares offered by the Company 16,288,778 Class A Ordinary Shares offered by the Selling Shareholders Gold Stone Technical Inc. This prospectus relates to (i) an initial p",
+          "url": "https://www.sec.gov/Archives/edgar/data/2095509/000121390026120404/ea0268448-12.htm",
+          "value": "Separate IPO and resale prospectuses in the same registration"
+        },
+        "ipo": {
+          "excerpt": "Shares offered by the Selling Shareholders Gold Stone Technical Inc. This prospectus relates to (i) an initial public offering (this \"Offering\") of 750,000 Class A ordinary shares, or Class A Ordinary Shares, par value US$0.0001 per share, of Gold Stone Technical Inc. (\"Gold Stone\"), Cayman Islands exempted company with limited liabili",
+          "url": "https://www.sec.gov/Archives/edgar/data/2095509/000121390026120404/ea0268448-12.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-16T17:54:13.000Z",
+        "accession": "0001213900-26-120404",
+        "cik": "0002095509",
+        "company": "Gold Stone Technical Inc.",
+        "file_number": "333-297055",
+        "filed": "2026-11-16",
+        "form": "F-1/A",
+        "primary_document": "ea0268448-12.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002113733:0001213900-26-116779": {
+      "amendment_count": 1,
+      "company": "Bogd FT Ltd",
+      "disposition": "eligible",
+      "exchange": "NYSE AMERICAN",
+      "facts": {
+        "auditor": {
+          "excerpt": "2024 and December 31, 2025 included in this Registration Statement have been audited by AOGB CPA Limited, an independent registered public accounting firm, as stated in their",
+          "url": "https://www.sec.gov/Archives/edgar/data/2113733/000121390026116779/ea0310415-f1a1_bogdft.htm",
+          "value": "AOGB CPA Limited"
+        },
+        "exchange": {
+          "excerpt": "price will be in the range of $4.00 to $6.00 per Ordinary Share. We have reserved the symbol \"BOGD\" for purposes of listing our Ordinary Shares on the NYSE American and plan to apply to list our Ordinary Shares on the NYSE American. H",
+          "url": "https://www.sec.gov/Archives/edgar/data/2113733/000121390026116779/ea0310415-f1a1_bogdft.htm",
+          "value": "NYSE AMERICAN"
+        },
+        "ipo": {
+          "excerpt": "DATED NOVEMBER 6, 2026 Bogd FT Limited 6,250,000 Ordinary Shares This is an initial public offering (the \"Offering\") of the ordinary shares, $0.0001 par value per share (\"Ordinary Shares\") of Bogd FT Limited (\"Bogd Cayman\", \"we\", or the \"Company\"). This offering is being condu",
+          "url": "https://www.sec.gov/Archives/edgar/data/2113733/000121390026116779/ea0310415-f1a1_bogdft.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offering_basis": {
+          "excerpt": "Shares\") of Bogd FT Limited (\"Bogd Cayman\", \"we\", or the \"Company\"). This offering is being conducted on a firm commitment basis. Prior to this Offering, there has been no public market for our Ordi",
+          "url": "https://www.sec.gov/Archives/edgar/data/2113733/000121390026116779/ea0310415-f1a1_bogdft.htm",
+          "value": "Firm-commitment offering"
+        },
+        "price_range": {
+          "excerpt": "has been no public market for our Ordinary Shares. We expect the initial public offering price will be in the range of $4.00 to $6.00 per Ordinary Share. We have reserved the symbol \"BOGD\" for purposes o",
+          "url": "https://www.sec.gov/Archives/edgar/data/2113733/000121390026116779/ea0310415-f1a1_bogdft.htm",
+          "value": "$4.00-$6.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "price will be in the range of $4.00 to $6.00 per Ordinary Share. We have reserved the symbol \"BOGD\" for purposes of listing our Ordinary Shares on the NYSE American and plan to apply to list our Ordinary Shares on the NYSE American. H",
+          "url": "https://www.sec.gov/Archives/edgar/data/2113733/000121390026116779/ea0310415-f1a1_bogdft.htm",
+          "value": "BOGD"
+        },
+        "transfer_agent": {
+          "excerpt": "Shares listed on the NYSE American. Proposed Ticker symbol \"BOGD\" Transfer Agent VStock Transfer, LLC Use of proceeds Based upon an assumed Offering price of $4.00, which",
+          "url": "https://www.sec.gov/Archives/edgar/data/2113733/000121390026116779/ea0310415-f1a1_bogdft.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-06T18:41:26.000Z",
+        "accession": "0001213900-26-116779",
+        "cik": "0002113733",
+        "company": "Bogd FT Ltd",
+        "file_number": "333-298681",
+        "filed": "2026-11-06",
+        "form": "F-1/A",
+        "primary_document": "ea0310415-f1a1_bogdft.htm"
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "BOGD",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0002114145:0001213900-26-115596": {
+      "amendment_count": 5,
+      "company": "Tracx Logis Ltd.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {
+        "exclusion": {
+          "excerpt": "on the Nasdaq Capital Market under the symbol \"TRCX\" In addition, we are registering an aggregate of 497,344 ordinary shares for resale by certain Resale Shareholders by means of the Resale Prospectus. The Re",
+          "url": "https://www.sec.gov/Archives/edgar/data/2114145/000121390026115596/ea0274222-16.htm",
+          "value": "Resale registration for selling securityholders."
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-03T21:49:30.000Z",
+        "accession": "0001213900-26-115596",
+        "cik": "0002114145",
+        "company": "Tracx Logis Ltd.",
+        "file_number": "333-297747",
+        "filed": "2026-11-03",
+        "form": "F-1/A",
+        "primary_document": "ea0274222-16.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Resale registration for selling securityholders."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002123920:0001213900-26-123456": {
+      "amendment_count": 2,
+      "company": "Focus Media Network Ltd",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "counsel": {
+          "excerpt": "Total US$ 1,331,036.50 107 Table of Contents LEGAL MATTERS We are being represented by Concord & Sage PC with respect to certain legal matters of U.S. federal securities laws. ArentFox Schiff LLP, Washington, DC is actin",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "Concord & Sage PC"
+        },
+        "domicile": {
+          "excerpt": "to fund our operations and any dividends we may declare.\" Because we are incorporated under the laws of the Cayman Islands, you may encounter difficulty protecting your interests as a sharehol",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "Cayman Islands"
+        },
+        "exchange": {
+          "excerpt": "to be between US$4.00 and US$6.00 per Class A Ordinary Share. We have applied to list our Class A Ordinary Shares on the Nasdaq Capital Market under the symbol \"FMSN\". At this time, Nasdaq Capital Market has not",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "2026 Focus Media Network Limited 5,000,000 CLASS A ORDINARY SHARES This is an initial public offering (\"Offering\") of Class A Ordinary Shares, par value US$0.0001 per share (\"Class A Ordinary Shares\") of Focus Media Network Limited (\"FMSN Cayman\"), a Cayman Islands exempted company with limited liabi",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offered_shares": {
+          "excerpt": "Cayman\"), a Cayman Islands exempted company with limited liability. We are offering 5,000,000 Class A Ordinary Shares of FMSN Cayman, on a firm commitment basis. Prior to this offering, t",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "5,000,000 Class A Ordinary Shares offered (not public float)"
+        },
+        "offering_basis": {
+          "excerpt": "reduce proceeds available to us before expenses. See \"Underwriting.\" This Offering is being conducted on a firm commitment basis. The underwriters are obligated to take and pay for all of the Class",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "Firm-commitment offering"
+        },
+        "price_range": {
+          "excerpt": "there has been no public market for our Class A Ordinary Shares. The initial public offering price is expected to be between US$4.00 and US$6.00 per Class A Ordinary Share. We have applied to list our Class A Ordin",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "$4.00-$6.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "A Ordinary Share. We have applied to list our Class A Ordinary Shares on the Nasdaq Capital Market under the symbol \"FMSN\". At this time, Nasd",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "FMSN"
+        },
+        "transfer_agent": {
+          "excerpt": "approve our listing application, this Offering will be terminated. Transfer Agent VStock Transfer, LLC The number of Class A Ordinary Shares to be outstanding after this Of",
+          "url": "https://www.sec.gov/Archives/edgar/data/2123920/000121390026123456/ea0284557-11.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-24T15:36:47.000Z",
+        "accession": "0001213900-26-123456",
+        "cik": "0002123920",
+        "company": "Focus Media Network Ltd",
+        "file_number": "333-299671",
+        "filed": "2026-11-24",
+        "form": "F-1/A",
+        "primary_document": "ea0284557-11.htm"
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "FMSN",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0002128185:0001628280-26-075089": {
+      "amendment_count": 1,
+      "company": "TFP Group Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {
+        "exclusion": {
+          "excerpt": "owners, and maintain a beneficial ownership register. For so long as our Ordinary Shares are listed on an \"appointed stock exchange\" (which includes the NYSE) we will be ex",
+          "url": "https://www.sec.gov/Archives/edgar/data/2128185/000162828026075089/tfpgrouplimited-fx1a1.htm",
+          "value": "Issuer's securities are already trading or quoted."
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-19T21:17:57.000Z",
+        "accession": "0001628280-26-075089",
+        "cik": "0002128185",
+        "company": "TFP Group Ltd",
+        "file_number": "333-299135",
+        "filed": "2026-11-19",
+        "form": "F-1/A",
+        "primary_document": "tfpgrouplimited-fx1a1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer's securities are already trading or quoted."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002141583:0001104659-26-124074": {
+      "amendment_count": 2,
+      "company": "Rezera Inc.",
+      "disposition": "review",
+      "exchange": "NASDAQ",
+      "facts": {
+        "auditor": {
+          "excerpt": "and 2024, and for the years then ended, included in this prospectus have been audited by Deloitte & Touche LLP, an independent registered public accounting firm, as stated in their",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926124074/tmq-20261109xs1a.htm",
+          "value": "Deloitte & Touche LLP"
+        },
+        "exchange": {
+          "excerpt": "public offering price will be between $11.00 and $13.00 per share. We have applied to list our common stock on the Nasdaq Global Market under the symbol \"RZRA.\" We believe that upon the completion of this",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926124074/tmq-20261109xs1a.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "Common Stock We are offering 16,666,667 shares of our common stock. This is the initial public offering of our common stock, and prior to this offering, there has been no public market for our",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926124074/tmq-20261109xs1a.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offered_shares": {
+          "excerpt": "9, 2026 PRELIMINARY PROSPECTUS 16,666,667 Shares Common Stock We are offering 16,666,667 shares of our common stock. This is the initial public offering of our commo",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926124074/tmq-20261109xs1a.htm",
+          "value": "16,666,667 shares offered (not public float)"
+        },
+        "price_range": {
+          "excerpt": "has been no public market for our common stock. We expect that the initial public offering price will be between $11.00 and $13.00 per share. We have applied to list our common stock on the Nasdaq Glo",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926124074/tmq-20261109xs1a.htm",
+          "value": "$11.00-$13.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "$13.00 per share. We have applied to list our common stock on the Nasdaq Global Market under the symbol \"RZRA.\" We believe that upo",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926124074/tmq-20261109xs1a.htm",
+          "value": "RZRA"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-11-09T11:05:57.000Z",
+        "accession": "0001104659-26-124074",
+        "cik": "0002141583",
+        "company": "Rezera Inc.",
+        "file_number": "333-299571",
+        "filed": "2026-11-09",
+        "form": "S-1/A",
+        "primary_document": "tmq-20261109xs1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "A current or appointed Transhare/VStock transfer-agent role was not confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "RZRA",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002142104:0001213900-26-125682": {
+      "amendment_count": 1,
+      "company": "KAT Construction Services, Inc.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-02T11:16:34.000Z",
+        "accession": "0001213900-26-125682",
+        "cik": "0002142104",
+        "company": "KAT Construction Services, Inc.",
+        "file_number": "333-299696",
+        "filed": "2026-12-02",
+        "form": "S-1/A",
+        "primary_document": "ea0297900-07.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002160422:0001104659-26-137940": {
+      "amendment_count": 3,
+      "company": "Kartoon Studios Acquisition Corp",
+      "disposition": "eligible",
+      "exchange": "NYSE",
+      "facts": {
+        "effectiveness": {
+          "excerpt": "SEC submissions records list Form EFFECT for registration 333-299838, accession 9999999995-26-003832, filed 2026-12-15. This is not a trading-start confirmation.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2160422/999999999526003832/xslEFFECTX01/primary_doc.xml",
+          "value": "SEC effectiveness notice filed 2026-12-15"
+        },
+        "exchange": {
+          "excerpt": "distribution and liquidation if no initial business combination.\" Our units have been approved for listing on the New York Stock Exchange (\"NYSE\"), under the symbol \"KACQ U.\" We expect the Class A ordinary s",
+          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
+          "value": "NYSE"
+        },
+        "ipo": {
+          "excerpt": "and media services, located primarily in North America. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one Class",
+          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offer_price": {
+          "excerpt": "North America. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one Class A ordinary share and one redeemable warrant. Each warrant e",
+          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
+          "value": "$10.00 stated IPO price per unit"
+        },
+        "spac": {
+          "excerpt": "underwriter will not exercise its over-allotment option. Our Company We are a blank check company incorporated on September 18, 2026 as a Cayman Islands exempted compa",
+          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
+          "value": "SPAC / blank-check company"
+        },
+        "ticker": {
+          "excerpt": "combination.\" Our units have been approved for listing on the New York Stock Exchange (\"NYSE\"), under the symbol \"KACQ U.\" We expect the Class",
+          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
+          "value": "KACQ.U"
+        },
+        "transfer_agent": {
+          "excerpt": "to in connection therewith. Our Transfer Agent and Warrant Agent The transfer agent for our Class A ordinary shares and warrant agent for our warrants is VStock Transfer, LLC. We have agreed to indemnify VStock Transfer, LLC in its roles as tra",
+          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-16T22:26:02.000Z",
+        "accession": "0001104659-26-137940",
+        "cik": "0002160422",
+        "company": "Kartoon Studios Acquisition Corp",
+        "file_number": "333-299838",
+        "filed": "2026-12-16",
+        "form": "424B4",
+        "primary_document": "tm2627415-22_424b3.htm"
+      },
+      "flags": [
+        "SPAC / blank-check company"
+      ],
+      "is_spac": true,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "FINAL PROSPECTUS",
+      "stage_detail": "Final IPO prospectus filed; trading start is unconfirmed.",
+      "ticker": "KACQ.U",
+      "transfer_agent": "VStock Transfer",
+      "warnings": [
+        "Unit symbol normalized to .U. Confirm broker notation before use."
+      ]
+    },
+    "0002162540:0001193125-26-497719": {
+      "amendment_count": 2,
+      "company": "American Barrick Gold Corp",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-15T22:25:36.000Z",
+        "accession": "0001193125-26-497719",
+        "cik": "0002162540",
+        "company": "American Barrick Gold Corp",
+        "file_number": "333-299961",
+        "filed": "2026-12-15",
+        "form": "S-1/A",
+        "primary_document": "d338869ds1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Exhibit-only amendment does not reproduce the prospectus; prior terms are not silently inherited."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    }
+  },
+  "issuers": {
+    "0001554818": {
+      "company": "AUDDIA INC.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001554818:0001683168-26-009591",
+      "ticker": ""
+    },
+    "0001620704": {
+      "company": "MED-X, INC.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001620704:0001477932-26-007188",
+      "ticker": ""
+    },
+    "0001624512": {
+      "company": "Boxlight Corp",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001624512:0001213900-26-121027",
+      "ticker": ""
+    },
+    "0001698506": {
+      "company": "Simwon America Corp.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001698506:0001213900-26-116984",
+      "ticker": "SWA"
+    },
+    "0001880995": {
+      "company": "Alopexx, Inc.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001880995:0001213900-26-129488",
+      "ticker": "ALIM"
+    },
+    "0001888014": {
+      "company": "AKANDA CORP.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001888014:0001213900-26-129421",
+      "ticker": ""
+    },
+    "0001930510": {
+      "company": "VCI Global Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001930510:0001213900-26-126463",
+      "ticker": ""
+    },
+    "0001973276": {
+      "company": "LIS Technologies Inc",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001973276:0001493152-26-057152",
+      "ticker": "LIS"
+    },
+    "0001989930": {
+      "company": "Founder Group Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001989930:0001213900-26-130122",
+      "ticker": ""
+    },
+    "0001998284": {
+      "company": "Jingrui Wang Pu Holdings Group Ltd.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0001998284:0001104659-26-125497",
+      "ticker": ""
+    },
+    "0002018222": {
+      "company": "707 Cayman Holdings Ltd.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002018222:0001493152-26-051641",
+      "ticker": ""
+    },
+    "0002023153": {
+      "company": "HomesToLife Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002023153:0001493152-26-051860",
+      "ticker": ""
+    },
+    "0002024258": {
+      "company": "PHAOS TECHNOLOGY HOLDINGS (CAYMAN) Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002024258:0001493152-26-056196",
+      "ticker": ""
+    },
+    "0002046370": {
+      "company": "Uptrend Holdings Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002046370:0001213900-26-124757",
+      "ticker": ""
+    },
+    "0002049323": {
+      "company": "AM PM Group Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002049323:0001213900-26-122098",
+      "ticker": "AMPM"
+    },
+    "0002065232": {
+      "company": "Fitness Fanatics Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002065232:0001493152-26-053883",
+      "ticker": ""
+    },
+    "0002071166": {
+      "company": "LORENZO DEVELOPMENTS INC.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002071166:0001213900-26-118959",
+      "ticker": ""
+    },
+    "0002078532": {
+      "company": "Red Wisdom Creation Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002078532:0001213900-26-128136",
+      "ticker": ""
+    },
+    "0002092291": {
+      "company": "Timwood Holdings Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002092291:0001185185-26-005845",
+      "ticker": "TIWD"
+    },
+    "0002095509": {
+      "company": "Gold Stone Technical Inc.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002095509:0001213900-26-120404",
+      "ticker": ""
+    },
+    "0002113733": {
+      "company": "Bogd FT Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002113733:0001213900-26-116779",
+      "ticker": "BOGD"
+    },
+    "0002114145": {
+      "company": "Tracx Logis Ltd.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002114145:0001213900-26-115596",
+      "ticker": ""
+    },
+    "0002123920": {
+      "company": "Focus Media Network Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002123920:0001213900-26-123456",
+      "ticker": "FMSN"
+    },
+    "0002128185": {
+      "company": "TFP Group Ltd",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002128185:0001628280-26-075089",
+      "ticker": ""
+    },
+    "0002141583": {
+      "company": "Rezera Inc.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002141583:0001104659-26-124074",
+      "ticker": "RZRA"
+    },
+    "0002142104": {
+      "company": "KAT Construction Services, Inc.",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002142104:0001213900-26-125682",
+      "ticker": ""
+    },
+    "0002160422": {
+      "company": "Kartoon Studios Acquisition Corp",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002160422:0001104659-26-137940",
+      "ticker": "KACQ.U"
+    },
+    "0002162540": {
+      "company": "American Barrick Gold Corp",
+      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_snapshot_key": "0002162540:0001193125-26-497719",
+      "ticker": ""
+    }
+  },
+  "last_complete_scan_utc": "2026-12-17T14:36:22.247946+00:00",
+  "last_run": {
+    "as_of": "2026-12-17",
+    "assessed": 28,
+    "collected_at": "2026-12-17T14:36:22.247946+00:00",
+    "deferred": 0,
+    "discovered": 43,
+    "dispositions": {
+      "eligible": 8,
+      "rejected": 12,
+      "review": 8
+    },
+    "errors": [],
+    "mode": "delivery",
+    "queued": 3,
+    "scan_complete": true,
+    "search_end": "2026-12-17",
+    "search_start": "2026-11-02",
+    "sent": 0,
+    "started_at": "2026-12-17T14:47:07.245797+00:00",
+    "suppressed": 5,
+    "uncertain": 0,
+    "version": "3.0.0",
+    "webhook_ready": true
+  },
+  "legacy": {
+    "ciks": [],
+    "filings": [],
+    "raw_entries": [
+      "TICKER:AFA",
+      "TICKER:DTDT",
+      "TICKER:ELOG",
+      "TICKER:GMCG",
+      "TICKER:NBRGU",
+      "TICKER:NPT",
+      "TICKER:SEAH",
+      "TICKER:SSEA",
+      "TICKER:SSEAR",
+      "TICKER:SSEAU",
+      "TICKER:YDDL",
+      "TICKER:ZGM"
+    ],
+    "tickers": [
+      "AFA",
+      "DTDT",
+      "ELOG",
+      "GMCG",
+      "NBRGU",
+      "NPT",
+      "SEAH",
+      "SSEA",
+      "SSEAR",
+      "SSEAU",
+      "YDDL",
+      "ZGM"
+    ]
+  },
+  "outbox": {
+    "issuer:0001880995": {
+      "cik": "0001880995",
+      "created_at": "2026-12-17T14:47:07.245797+00:00",
+      "filing_key": "0001880995:0001213900-26-129488",
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5752788,
+            "description": "**TERMS FILED**\nProposed offering terms disclosed; pricing and launch date are unconfirmed.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Listing disclosed",
+                "value": "NYSE AMERICAN"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "inline": false,
+                "name": "Filing",
+                "value": "S-1/A · Dec 15, 2026 · 2 days old\nAccepted Dec 15 · 07:40 AM CT\n23 amendments in this registration"
+              },
+              {
+                "inline": false,
+                "name": "Offering terms",
+                "value": "**Proposed range**  $10.00-$12.00 proposed"
+              },
+              {
+                "inline": false,
+                "name": "Offering participants",
+                "value": "**Auditor**  CBIZ CPAs P.C."
+              },
+              {
+                "inline": false,
+                "name": "Filing evidence",
+                "value": "“DATED DECEMBER 15, 2026 3,000,000 Shares Common Stock Alopexx, Inc. This is a firm commitment initial public offering of shares of common stock of Alopexx, Inc. Prior to this offering, there has been no public market for our comm”\n[Read source](https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm)"
+              },
+              {
+                "inline": false,
+                "name": "What still needs confirmation",
+                "value": "IPO date unconfirmed."
+              },
+              {
+                "inline": false,
+                "name": "Research links",
+                "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1880995&owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=AMEX%3AALIM)  ·  [Check halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradingHaltSearch)"
+              }
+            ],
+            "footer": {
+              "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Verify trading status"
+            },
+            "title": "ALIM  ·  Alopexx, Inc.",
+            "url": "https://www.sec.gov/Archives/edgar/data/1880995/000121390026129488/ea0231844-14.htm"
+          }
+        ],
+        "username": "Transhare • IPO Intelligence"
+      },
+      "status": "pending",
+      "ticker": "ALIM"
+    },
+    "issuer:0001973276": {
+      "cik": "0001973276",
+      "created_at": "2026-12-17T14:47:07.245797+00:00",
+      "filing_key": "0001973276:0001493152-26-057152",
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 9289639,
+            "description": "**FINAL PROSPECTUS**\nFinal IPO prospectus filed; trading start is unconfirmed.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Listing disclosed",
+                "value": "NASDAQ"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "inline": false,
+                "name": "Filing",
+                "value": "424B4 · Dec 17, 2026 · filed today\nAccepted Dec 17 · 08:21 AM CT\n3 amendments in this registration"
+              },
+              {
+                "inline": false,
+                "name": "Offering terms",
+                "value": "**Offer price**  $6.00 stated IPO price\n**Offered shares**  3,100,000 shares\n*Offered shares are not a verified tradable float.*"
+              },
+              {
+                "inline": false,
+                "name": "Filing evidence",
+                "value": "“Registration No. 333-299634 3,100,000 Shares of Common Stock This is the initial public offering of 3,100,000 shares of common stock, par value $0.0001 per share, of LIS Technologies Inc., a Nevada corporation, on a firm commitment basis. Prior to this off”\n[Read source](https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm)"
+              },
+              {
+                "inline": false,
+                "name": "What still needs confirmation",
+                "value": "Final prospectus filed. Trading status is not independently verified."
+              },
+              {
+                "inline": false,
+                "name": "Research links",
+                "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=1973276&owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NASDAQ%3ALIS)  ·  [Check halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradingHaltSearch)"
+              }
+            ],
+            "footer": {
+              "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Verify trading status"
+            },
+            "title": "LIS  ·  LIS Technologies Inc",
+            "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm"
+          }
+        ],
+        "username": "Transhare • IPO Intelligence"
+      },
+      "status": "pending",
+      "ticker": "LIS"
+    },
+    "issuer:0002160422": {
+      "cik": "0002160422",
+      "created_at": "2026-12-17T14:47:07.245797+00:00",
+      "filing_key": "0002160422:0001104659-26-137940",
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 9289639,
+            "description": "**FINAL PROSPECTUS**\nFinal IPO prospectus filed; trading start is unconfirmed.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Listing disclosed",
+                "value": "NYSE\nSPAC · security type in filing"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "inline": false,
+                "name": "Filing",
+                "value": "424B4 · Dec 16, 2026 · 1 day old\nAccepted Dec 16 · 04:26 PM CT\n3 amendments in this registration"
+              },
+              {
+                "inline": false,
+                "name": "Offering terms",
+                "value": "**Offer price**  $10.00 stated IPO price per unit"
+              },
+              {
+                "inline": false,
+                "name": "Structure & terms",
+                "value": "• SPAC / blank-check company"
+              },
+              {
+                "inline": false,
+                "name": "Filing evidence",
+                "value": "“and media services, located primarily in North America. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one Class”\n[Read source](https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm)"
+              },
+              {
+                "inline": false,
+                "name": "What still needs confirmation",
+                "value": "Final prospectus filed. Trading status is not independently verified.\nUnit symbol normalized to .U. Confirm broker notation before use."
+              },
+              {
+                "inline": false,
+                "name": "Research links",
+                "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=2160422&owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=NYSE%3AKACQ.U)  ·  [Check halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradingHaltSearch)"
+              }
+            ],
+            "footer": {
+              "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Verify trading status"
+            },
+            "title": "KACQ.U  ·  Kartoon Studios Acquisition Corp",
+            "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm"
+          }
+        ],
+        "username": "Transhare • IPO Intelligence"
+      },
+      "status": "pending",
+      "ticker": "KACQ.U"
+    }
+  },
+  "schema_version": 2
+}
