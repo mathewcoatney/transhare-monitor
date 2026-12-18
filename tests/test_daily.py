@@ -152,7 +152,7 @@ class DailyPipeline(unittest.TestCase):
             snapshot.validate(self.packet, {FILING.key: RECORD}, NOW)
 
     def test_healthy_empty_day_has_its_own_receipt(self):
-        self.packet.update(assessments=[], discovered=0, assessed=0, metrics={})
+        self.packet.update(assessments=[], discovered=0, assessed=0, metrics={}, quiet_reviews={})
         snapshot.SNAPSHOT.write_text(json.dumps(self.packet))
         self.execute(GITHUB_EVENT_NAME="schedule")
         self.assertFalse(self.sent)

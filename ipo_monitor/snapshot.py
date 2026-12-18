@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import __version__
+from .quiet import validate_review
 from .delivery import DiscordWebhook
 from .engine import Monitor
 from .market import MarketClient, sessions
@@ -46,7 +47,7 @@ def make_packet(scan, volume, seed):
     if not (health["healthy"] and health["scan_complete"] and stats["healthy"]):
         raise ValueError("Incomplete collection. Do not publish this snapshot.")
     rows, finals = read(volume, "volume.json"), read(volume, "finals.json")
-    metrics = {r["key"]: {k: r[k] for k in METRICS | FOLLOW if k in r} for r in rows
+    metrics = {r["key"]: {k: r[k] for k in METRICS | FOLLOW | {"review"} if k in r} for r in rows
                if r["listed"] and (r.get("screenable") or r.get("halts"))}
     # Keep no actual halt data in the handoff. A hit during collection can
     # only remove an event, never promote it if the notice later disappears.
@@ -54,6 +55,9 @@ def make_packet(scan, volume, seed):
         if item["status"].startswith("HOLD"):
             item.clear()
             item["status"] = "HOLD"
+    # Keep the core market summary readable by the previous release during
+    # rollout. Only numeric measurements and public evidence cross this boundary.
+    reviews = {k: m.pop("review") for k,m in metrics.items() if "review" in m}
     # A preview writes a later started_at. Preserve the original observation time.
     collected_at = health.get("collected_at", health["started_at"])
     return dict(version=__version__, collected_at=collected_at, as_of=health["as_of"],
@@ -62,7 +66,7 @@ def make_packet(scan, volume, seed):
                 seed_keys=sorted(k for k in finals if k in seed),
                 other_finals={k:v for k,v in finals.items() if k not in seed},
                 matched=[[r["cik"],r["ticker"],r["exchange"]] for r in rows if r["listed"]],
-                metrics=metrics)
+                metrics=metrics, quiet_reviews=reviews)
 
 
 def validate(packet, seed, now):
@@ -122,14 +126,19 @@ def validate(packet, seed, now):
     for match in packet["matched"]:
         if not isinstance(match, list) or len(match) != 3 or tuple(match) not in identities:
             raise ValueError("Unverified listing identity.")
+    reviews = packet.get("quiet_reviews", {})
+    if not isinstance(reviews, dict) or not set(reviews).issubset(packet["metrics"]):
+        raise ValueError("Unmatched quiet-volume review.")
     for key, metric in packet["metrics"].items():
-        if key not in records or not set(metric).issubset(METRICS | FOLLOW):
+        if key not in records or not isinstance(metric, dict) or not set(metric).issubset(METRICS | FOLLOW):
             raise ValueError("Foreign instrument or forbidden market field.")
         r = records[key]
         if [key.split(":")[0], r.get("ticker"), r.get("exchange")] not in packet["matched"]:
             raise ValueError("Volume observations must match the listing identity.")
         status = metric["status"]
         if status in {"HOLD", "NEW • under 22 sessions"}:
+            if set(metric) != {"status"} or key in reviews:
+                raise ValueError("Non-trading observations cannot contain signal fields.")
             continue
         if set(metric) & FOLLOW:
             outcome = metric.get("open_close_pct")
@@ -142,10 +151,15 @@ def validate(packet, seed, now):
                 or metric["direction"] not in {"UP","DOWN","FLAT"}
                 or any(type(metric[k]) not in {int,float} or not math.isfinite(metric[k])
                        for k in ("rvol","previous_rvol","change_pct","close_times_volume"))
+                or metric["close_times_volume"] <= 0 or metric["change_pct"] < -100
                 or metric["rvol"] < 0 or metric["previous_rvol"] < 0
-                or (metric["close_location"] is not None and not 0 <= metric["close_location"] <= 1)
+                or (metric["close_location"] is not None and (type(metric["close_location"]) not in (int, float) or not 0 <= metric["close_location"] <= 1))
                 or (status == "NEW 3×" and (metric["rvol"] < 3 or metric["previous_rvol"] > 3))):
             raise ValueError("Invalid market metric.")
+        if key in reviews:
+            validate_review(reviews[key], metric, packet["session"], r, key.split(":")[0], stamp)
+        elif "quiet_reviews" in packet:
+            raise ValueError("Missing quiet-volume measurements.")
     return packet
 
 
@@ -160,7 +174,8 @@ def collect(seed):
     summary = monitor.run(out_dir=SCRATCH)
     if not summary["healthy"]:
         raise ValueError("SEC coverage incomplete. Inspect health.json.")
-    run(sec,MarketClient(),StateStore("market_state.json"),seed,SCRATCH)
+    run(sec,MarketClient(),StateStore("market_state.json"),seed,SCRATCH,
+        cutoff=datetime.fromisoformat(summary["started_at"]))
     data = validate(make_packet(SCRATCH,SCRATCH,seed),seed,now())
     SNAPSHOT.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",encoding="utf-8")
     print("Complete public snapshot", data["as_of"], data["assessed"], "assessments")

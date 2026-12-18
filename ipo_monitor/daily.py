@@ -144,6 +144,8 @@ def daily(env, now, path=snapshot.SNAPSHOT):
                    collected_at=filings["collected_at"], trigger=trigger, run=RUNS + run_id,
                    filings=filings["discovered"], issuers=filings["assessed"],
                    session=volume["session"], screened=volume["screened"], crosses=volume["crosses"],
+                   quiet_candidates=volume["quiet_candidates"], purchase_matches=volume["purchase_matches"],
+                   late_volume=volume["late"], disclosure_unavailable=volume["disclosure_unavailable"],
                    ipo_receipts=ipos, volume_receipts=digests, queued=filings["queued"])
     checkpoint = GitCheckpoint(Path.cwd(), RECEIPT)
     RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

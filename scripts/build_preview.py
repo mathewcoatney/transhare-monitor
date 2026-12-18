@@ -18,15 +18,15 @@ sys.path.insert(0, str(ROOT))
 
 from ipo_monitor.models import Assessment, Evidence, Filing  # noqa: E402
 from ipo_monitor.presentation import render_alert  # noqa: E402
-from ipo_monitor.radar import digest  # noqa: E402
+from ipo_monitor.quiet_card import digest  # noqa: E402
 
 
 def examples() -> list[Assessment]:
     records = []
     stages = [
-        ("PIPELINE", "Registration filed; proposed terms are not yet disclosed.", "F-1", "DEMO", "Northline Example Holdings Ltd", 0),
-        ("TERMS FILED", "Proposed offering range and share count disclosed; launch date unconfirmed.", "F-1/A", "DEMO", "Northline Example Holdings Ltd", 3),
-        ("EFFECTIVE", "The matching registration has an SEC notice of effectiveness; trading date unconfirmed.", "S-1/A", "DEMU", "Harbor Example Acquisition Corp", 2),
+        ("PIPELINE", "Registration filed. Proposed terms remain undisclosed.", "F-1", "DEMO", "Northline Example Holdings Ltd", 0),
+        ("TERMS FILED", "The issuer disclosed the proposed range and share count. Launch date unconfirmed.", "F-1/A", "DEMO", "Northline Example Holdings Ltd", 3),
+        ("EFFECTIVE", "The SEC issued a notice of effectiveness for this registration. Trading date unconfirmed.", "S-1/A", "DEMU", "Harbor Example Acquisition Corp", 2),
         ("FINAL PROSPECTUS", "Recent initial-offering final prospectus filed with a fixed offer price.", "F-1/A", "DEMO", "Northline Example Holdings Ltd", 4),
     ]
     for i, (stage, detail, form, ticker, company, amendments) in enumerate(stages):
@@ -112,26 +112,37 @@ def main() -> None:
     records = examples()
     payloads = [render_alert(a, as_of=date(2026, 11, 30)) for a in records]
     tabs = "".join(f'<button class="stage-tab" role="tab" aria-selected="{str(i == 1).lower()}" data-target="{i}" type="button">{html.escape(a.stage)}</button>' for i, a in enumerate(records))
-    tabs += '<button class="stage-tab" role="tab" aria-selected="false" data-target="4" type="button">VOLUME</button>'
+    tabs += '<button class="stage-tab" role="tab" aria-selected="false" data-target="4" type="button">QUIET VOLUME</button>'
+    # The fictional purchase was public a day after the volume event.
+    ipo = records[-1].filing
+    filing = Filing(ipo.cik, "0000000001-27-000005", "4", "2027-01-13",
+                    accepted_at="2027-01-13T21:12:00+00:00")
+    evidence = dict(transaction_date="2027-01-12", filed=filing.filed,
+                    shares=2500, price=2.68, url=filing.index_url,
+                    accepted_at=filing.accepted_at, accession=filing.accession,
+                    row=1, ticker="DEMO")
+    quiet = dict(route="matched", session=evidence["transaction_date"],
+                 stats=dict(rv=42800, volume_k=112, dollars=300160,
+                            gap_bp=121, change_bp=200, range_bp=630),
+                 filing=dict(status="matched", evidence=evidence))
     payloads.append(digest([
-        dict(ticker="TEST", status="HOLD", screenable=False,
-             halts=[dict(date="2026-11-30", code="T12", reason="information requested")]),
-        dict(ticker="DEMO", status="NEW 3×", screenable=True, exchange="NASDAQ", rvol=4.28,
-             previous_rvol=.80, up_top=True, change_pct=8.2, close_location=.87, agent="Transhare Corporation",
-             url=records[0].filing.url, cik=records[0].filing.cik),
-    ], "2026-11-30", "2026-12-01T13:17:00+00:00"))
+        dict(ticker="TEST", screenable=False,
+             halts=[dict(date="2027-01-13", code="T12", reason="information requested")]),
+        dict(ticker="DEMO", screenable=True, exchange="NASDAQ", quiet=quiet,
+             agent="Transhare Corporation", url=ipo.url, cik=ipo.cik),
+    ], "2027-01-13", "2027-01-14T13:17:00+00:00"))
     specimen = "".join(card(payload, i) for i, payload in enumerate(payloads))
     output = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Transhare / VStock — Discord experience preview</title><style>{CSS}</style></head>
 <body><main class="page">
-<header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">T·</span>TRANSHARE / VSTOCK<span class="version">v3.0</span></div><div class="topnote">Discord experience · design specimen</div></header>
-<section class="hero"><div><p class="eyebrow">IPO filing intelligence</p><h1>IPO filings and volume alerts</h1><p>Follow the prospectus through listing. Review new volume surges and halt notices in a separate daily digest.</p></div><div class="demo-badge"><span class="demo-dot" aria-hidden="true"></span>Fictional examples · no live data</div></section>
+<header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">T·</span>TRANSHARE / VSTOCK</div><div class="topnote">Discord experience · design specimen</div></header>
+<section class="hero"><div><p class="eyebrow">IPO filing intelligence</p><h1>IPO filings and volume alerts</h1><p>Follow the prospectus through listing. The quiet volume tab pairs a past session with a later Form 4 filing. Halt notices appear separately in the same digest.</p></div><div class="demo-badge"><span class="demo-dot" aria-hidden="true"></span>Fictional examples · no live data</div></section>
 <div class="workspace">
 <aside class="sidebar" aria-label="Illustrative Discord channel"><div class="server">Research desk<small>DISCORD PREVIEW</small></div><div class="channels-title">IPO INTELLIGENCE</div><div class="channel selected"><b>#</b>transhare-vstock</div><div class="channel"><b>#</b>research-notes</div><div class="side-note"><strong>New names. Useful context.</strong>One introduction per issuer. Filing evidence stays attached to the research record.</div></aside>
-<div class="channel-view"><div class="channel-header"><span class="hash" aria-hidden="true">#</span>transhare-vstock<small>Evidence-led IPO alerts</small></div><div class="stage-picker" role="tablist" aria-label="Preview a filing stage">{tabs}</div>{specimen}</div>
+<div class="channel-view"><div class="channel-header"><span class="hash" aria-hidden="true">#</span>transhare-vstock<small>Evidence-led IPO alerts</small></div><div class="stage-picker" role="tablist" aria-label="Preview an alert">{tabs}</div>{specimen}</div>
 <aside class="annotations"><p class="eyebrow">The card, explained</p><div class="annotation"><div class="annotation-num">01 / CONTEXT</div><h3>A factual stage</h3><p>Registration, disclosed terms, effectiveness, or final prospectus. <strong>No prediction from amendment count.</strong></p></div><div class="annotation"><div class="annotation-num">02 / RESEARCH</div><h3>The details worth opening</h3><p>Price and offered shares when disclosed. Named providers, legal domicile and operations stay distinct.</p></div><div class="annotation"><div class="annotation-num">03 / EVIDENCE</div><h3>Go straight to the filing</h3><p>A short source excerpt supports the alert. Full evidence and exclusion reasons remain in the scan report.</p></div><div class="annotation-divider"></div><div class="workflow-label">DELIVERY PRINCIPLES</div><div class="small-check"><span>✓</span> No repeated ticker introductions</div><div class="small-check"><span>✓</span> No invented float or launch date</div><div class="small-check"><span>✓</span> No role or everyone mentions</div><div class="small-check"><span>✓</span> Source links on every card</div></aside>
 </div>
-<section class="bottom" aria-label="Design principles"><div class="principle"><div class="index">01</div><h2>Upcoming offering first</h2><p>Qualified new IPO filings get a concise card. Resales, secondary offerings and established public issuers stay out.</p></div><div class="principle"><div class="index">02</div><h2>Unknown means unconfirmed</h2><p>An effective registration is not a trading date. Offering size is not a verified float. The wording keeps that distinction visible.</p></div><div class="principle"><div class="index">03</div><h2>Traceable at every step</h2><p>Every card comes from the same structured facts used in the audit report and TradingView watchlist export.</p></div></section>
+<section class="bottom" aria-label="Design principles"><div class="principle"><div class="index">01</div><h2>Upcoming offering first</h2><p>Qualified new IPO filings get a concise card. Resales, secondary offerings and established public issuers stay out.</p></div><div class="principle"><div class="index">02</div><h2>Read both dates</h2><p>The trade date marks the quiet session. The filing date shows when the purchase was reported. Unconfirmed sessions stay in the report by default.</p></div><div class="principle"><div class="index">03</div><h2>Traceable at every step</h2><p>Every card comes from the same structured facts used in the audit report and TradingView watchlist export.</p></div></section>
 <p class="demo-note" id="demo-note"><strong>Illustration only.</strong> All companies, ticker symbols, filing identifiers, dates, prices, share counts and participants shown here are fictional examples. The cards are rendered from the production filing and volume renderers. Source links in this preview deliberately stay on this page. This file does not connect to Discord or report a live scan.</p>
 <footer class="footer"><span>TRANSHARE / VSTOCK · IPO INTELLIGENCE</span><span>Self-contained preview · no external assets</span></footer>
 </main><script>

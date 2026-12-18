@@ -26,6 +26,15 @@ def observe(book, rows, session, stamp):
         obs.update(outcome="observed", gross_pct=row["open_close_pct"],
                    follow_status=row["status"])
     for row in rows:
+        decision = row.get("quiet", {})
+        event = decision.get("session")
+        if (row["screenable"] and decision.get("route") == "matched" and event and event < session):
+            # A filing published later creates a new prospective record only
+            # when known. The original event and its outcome stay frozen.
+            follow = f"filing:{row['cik']}:{event}"
+            book.setdefault(follow, dict(key=row["key"], ticker=row["ticker"], session=session,
+                source_session=event, recorded_at=stamp.isoformat(), target=target.isoformat(),
+                lane="delayed Form 4", outcome="pending" if stamp < opening else "late"))
         if row["status"] != "NEW 3×" or not row["screenable"]:
             continue
         key = session + ":" + row["cik"]
@@ -35,6 +44,12 @@ def observe(book, rows, session, stamp):
         if strong is None:  # compatibility with the initial 3.0 packet
             strong = row["direction"] == "UP" and (row.get("close_location") or 0) >= .75
         book[key] = {k: row[k] for k in ("ticker","key","rvol","change_pct","close_location")}
+        if decision:
+            if session == event:
+                filing = decision.get("filing", {}).get("status")
+                book[key]["lane"] = "Form 4 by next open" if filing == "matched" else "quiet, unconfirmed"
+            else:
+                book[key]["lane"] = "excluded crosses" if row.get("review") else "insufficient history"
         book[key].update(session=session, recorded_at=stamp.isoformat(), target=target.isoformat(),
                          cohort="up + top quarter" if strong else "other crosses",
                          outcome="pending" if stamp < opening else "late")
@@ -47,11 +62,14 @@ def scorecard(book):
              "A missing bar stays missing. Late observations are excluded.", "",
              "| Event close | Recorded | Measured | Pending | Missing | Late | Mean | Median | Worst |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
-    for cohort in ("up + top quarter", "other crosses"):
-        rows = [x for x in book.values() if x.get("cohort") == cohort]
+    for cohort in ("Form 4 by next open", "delayed Form 4", "quiet, unconfirmed", "excluded crosses", "insufficient history",
+                   "up + top quarter", "other crosses"):
+        rows = [x for x in book.values() if cohort in (x.get("lane"), x.get("cohort"))]
         pct = [r["gross_pct"] for r in rows if r["outcome"] == "observed"]
         numbers = [len(rows), len(pct)] + [sum(r["outcome"] == s for r in rows)
                                           for s in ("pending", "missing", "late")]
         results = [f"{fn(pct):+.2f}%" if pct else "—" for fn in (mean, median, min)]
         parts.append("| " + " | ".join([cohort, *map(str, numbers), *results]) + " |")
+    parts.extend(["", "The last two rows use the original close-position grouping and overlap the new groups. "
+                  "A delayed filing starts its own clock when the report is observable. No earlier return is credited to it."])
     return "\n".join(parts) + "\n"

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from ipo_monitor.delivery import DeliveryResult
 from ipo_monitor.market import (
@@ -208,8 +208,15 @@ class VolumeDeliveryTests(unittest.TestCase):
 
     def scan(self, post=True):
         sec, market = mock_sources()
-        return run(sec,market,self.store,{FILING.key:RECORD},self.out,
-                   webhook=self.webhook if post else None,now=lambda:NOW)
+        days = sessions(NOW.date()-timedelta(days=60), NOW.date()-timedelta(days=1))[-28:]
+        bars = {d: Bar(d, 4, 4.05, 3.95, 4, 25_000) for d in days}
+        bars[days[-1]] = Bar(days[-1], 4, 4.08, 3.95, 4.02, 100_000)
+        market.history.return_value = bars
+        evidence = dict(ticker="DEMO", transaction_date="2026-12-16", filed="2026-12-16",
+                        shares=250, price=4.0, url=FILING.index_url)
+        with patch("ipo_monitor.disclosures.search", return_value=dict(status="matched", evidence=evidence)):
+            return run(sec,market,self.store,{FILING.key:RECORD},self.out,
+                       webhook=self.webhook if post else None,now=lambda:NOW)
 
     def test_nonmutating_volume_preview(self):
         self.assertEqual("preview", self.scan(False)["delivery"])

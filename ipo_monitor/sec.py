@@ -142,6 +142,10 @@ class SecClient:
                 self.sleep(wait)
         raise SecError(f"SEC requests exhausted for {parsed.hostname}; scan is incomplete.")
 
+    def public_bytes(self, url: str) -> bytes:
+        """Reuse SEC identification, pacing, host checks and safe retries for XML."""
+        return self._get(url)
+
     def json(self, url: str) -> dict:
         try:
             value = json.loads(self._get(url))
