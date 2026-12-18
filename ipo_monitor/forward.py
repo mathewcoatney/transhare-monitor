@@ -31,10 +31,15 @@ def observe(book, rows, session, stamp):
         if (row["screenable"] and decision.get("route") == "matched" and event and event < session):
             # A filing published later creates a new prospective record only
             # when known. The original event and its outcome stay frozen.
-            follow = f"filing:{row['cik']}:{event}"
-            book.setdefault(follow, dict(key=row["key"], ticker=row["ticker"], session=session,
-                source_session=event, recorded_at=stamp.isoformat(), target=target.isoformat(),
-                lane="delayed Form 4", outcome="pending" if stamp < opening else "late"))
+            original = book.get(f"{event}:{row['cik']}", {})
+            # A capped or unsent card has no delivery receipt. That does not
+            # make a previously observed, timely filing new on the next pass.
+            known = original.get("lane") == "Form 4 by next open" and original.get("outcome") != "late"
+            if not known:
+                follow = f"filing:{row['cik']}:{event}"
+                book.setdefault(follow, dict(key=row["key"], ticker=row["ticker"], session=session,
+                    source_session=event, recorded_at=stamp.isoformat(), target=target.isoformat(),
+                    lane="delayed Form 4", outcome="pending" if stamp < opening else "late"))
         if row["status"] != "NEW 3×" or not row["screenable"]:
             continue
         key = session + ":" + row["cik"]
