@@ -145,6 +145,35 @@ class QuietRouting(unittest.TestCase):
         self.assertEqual("sent", status)
         self.assertEqual([],store.data["outbox"]["volume:"+S]["quiet_keys"])
 
+    def test_match_known_before_open_is_counted_once_even_if_card_capped(self):
+        book = {}
+        row = example()
+        row["quiet"] = quiet.decide(row, S, NOW, set())
+        self.assertEqual(row["quiet"]["route"], "matched")
+        observe(book, [row], S, NOW)
+        first = book[f"{S}:{row['cik']}"]
+        self.assertEqual(first["lane"], "Form 4 by next open")
+        # An omitted card has no Discord receipt, even though the filing
+        # was known when the original observation was recorded.
+        row.update(status="BELOW 3×", open_close_pct=1.5)
+        observe(book, [row], "2026-12-17", NOW + timedelta(days=1))
+        observe(book, [row], "2026-12-18", NOW + timedelta(days=2))
+        self.assertEqual(len(book), 1)
+        self.assertEqual(first["outcome"], "observed")
+        self.assertEqual(first["gross_pct"], 1.5)
+
+    def test_followup_after_late_original_starts_its_own_clock(self):
+        book = {}
+        row = example()
+        opening = quiet.deadline(S)
+        row["quiet"] = quiet.decide(row, S, opening, set())
+        observe(book, [row], S, opening)
+        row.update(status="BELOW 3×", open_close_pct=1.5, quiet=dict(route="matched", session=S))
+        observe(book, [row], "2026-12-17", NOW + timedelta(days=1))
+        self.assertEqual(book[f"{S}:{row['cik']}"]["outcome"], "late")
+        follow = book[f"filing:{row['cik']}:{S}"]
+        self.assertEqual((follow["outcome"], follow["target"]), ("pending", "2026-12-18"))
+
     def test_disclosure_cannot_be_backdated_or_counted_twice(self):
         book={}
         row=example("none")
