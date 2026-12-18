@@ -20,7 +20,7 @@
       "exchange": "NASDAQ",
       "transfer_agent": "Transhare Corporation",
       "stage": "PIPELINE",
-      "stage_detail": "Registration filed; proposed terms are not yet disclosed.",
+      "stage_detail": "Registration filed. Proposed terms remain undisclosed.",
       "amendment_count": 0,
       "is_spac": false,
       "facts": {
@@ -66,7 +66,7 @@
       "exchange": "NASDAQ",
       "transfer_agent": "Transhare Corporation",
       "stage": "TERMS FILED",
-      "stage_detail": "Proposed offering range and share count disclosed; launch date unconfirmed.",
+      "stage_detail": "The issuer disclosed the proposed range and share count. Launch date unconfirmed.",
       "amendment_count": 3,
       "is_spac": false,
       "facts": {
@@ -134,7 +134,7 @@
       "exchange": "NASDAQ",
       "transfer_agent": "VStock Transfer",
       "stage": "EFFECTIVE",
-      "stage_detail": "The matching registration has an SEC notice of effectiveness; trading date unconfirmed.",
+      "stage_detail": "The SEC issued a notice of effectiveness for this registration. Trading date unconfirmed.",
       "amendment_count": 2,
       "is_spac": true,
       "facts": {
@@ -262,7 +262,7 @@
       "embeds": [
         {
           "title": "DEMO  ·  Northline Example Holdings Ltd",
-          "description": "**PIPELINE**\nRegistration filed; proposed terms are not yet disclosed.",
+          "description": "**PIPELINE**\nRegistration filed. Proposed terms remain undisclosed.",
           "color": 8098226,
           "fields": [
             {
@@ -316,7 +316,7 @@
       "embeds": [
         {
           "title": "DEMO  ·  Northline Example Holdings Ltd",
-          "description": "**TERMS FILED**\nProposed offering range and share count disclosed; launch date unconfirmed.",
+          "description": "**TERMS FILED**\nThe issuer disclosed the proposed range and share count. Launch date unconfirmed.",
           "color": 5752788,
           "fields": [
             {
@@ -380,7 +380,7 @@
       "embeds": [
         {
           "title": "DEMU  ·  Harbor Example Acquisition Corp",
-          "description": "**EFFECTIVE**\nThe matching registration has an SEC notice of effectiveness; trading date unconfirmed.",
+          "description": "**EFFECTIVE**\nThe SEC issued a notice of effectiveness for this registration. Trading date unconfirmed.",
           "color": 13346666,
           "fields": [
             {
@@ -507,25 +507,25 @@
       },
       "embeds": [
         {
-          "title": "POST-IPO  /  2026-11-30",
-          "description": "1 new 3× volume event · 1 new halt notice\nClosed session vs prior 20. Both directions count. Check current status before any decision.",
-          "color": 14259537,
+          "title": "Quiet volume  /  Through 2027-01-13",
+          "description": "1 new Form 4 match · 1 new halt notice\nRVOL compares each session with its prior 20-session average.\nCode P can include private purchases. Each match shows one transaction. Its contribution to the day's volume is unknown.",
           "fields": [
             {
+              "name": "DEMO  ·  Form 4 match  ·  Session 2027-01-12",
+              "value": "**4.28× RVOL** · ≥112k shares · $300,160 close × volume\nGap +1.21% · Close change +2.00% · Range 6.30%\n[Form 4](https://www.sec.gov/Archives/edgar/data/1/000000000127000005/0000000001-27-000005-index.htm) filed 2027-01-13 · Purchase (P) · 2,500 shares at $2.68\nTranshare at IPO · [Chart](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMO) · [Filings](https://www.sec.gov/edgar/browse/?CIK=1&owner=include) · [IPO](https://www.sec.gov/Archives/edgar/data/1/000000000126000004/fictional-prospectus.htm)"
+            },
+            {
               "name": "HOLD  /  TEST",
-              "value": "T12 · information requested · 2026-11-30"
+              "value": "2027-01-13 · T12 · information requested"
             },
             {
-              "name": "DEMO  ·  4.28×  ·  +8.20%",
-              "value": "Transhare · Close at 87% of range · Up, top quarter · Prior 0.80×\n[Chart](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADEMO) · [Recent filings](https://www.sec.gov/edgar/browse/?CIK=1&owner=exclude) · [IPO](https://www.sec.gov/Archives/edgar/data/1/000000000126000001/fictional-prospectus.htm)"
-            },
-            {
-              "name": "Verify first",
-              "value": "[Nasdaq halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts) · [Research list](https://raw.githubusercontent.com/mathewcoatney/transhare-monitor/main/research/tradingview-listed.txt) · [Full report](https://github.com/mathewcoatney/transhare-monitor/actions/workflows/monitor.yml)"
+              "name": "Check today's gap and current halts",
+              "value": "[Nasdaq halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts) · [Research list](https://raw.githubusercontent.com/mathewcoatney/transhare-monitor/main/research/tradingview-listed.txt) · [Run reports](https://github.com/mathewcoatney/transhare-monitor/actions/workflows/monitor.yml)"
             }
           ],
+          "color": 14259537,
           "footer": {
-            "text": "Paper research only • Halt snapshot 2026-12-01T13:17 UTC"
+            "text": "Paper research only • Halt snapshot 2027-01-14T13:17 UTC"
           }
         }
       ]

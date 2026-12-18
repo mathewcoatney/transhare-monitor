@@ -10,9 +10,10 @@ import re
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
+from . import quiet
+from .quiet_card import digest, selected
 from .analysis import PERIODIC_FORMS, analyze_filing
 from .delivery import DiscordWebhook
 from .forward import observe, scorecard
@@ -110,8 +111,8 @@ def universe(records, pairs, directory):
     return rows
 
 
-def screen(rows, market, today, errors, now, prepared=None):
-    days = sessions(today - timedelta(days=45), today - timedelta(days=1))[-22:]
+def screen(rows, market, today, errors, now, prepared=None, *, sec=None, cutoff=None):
+    days = sessions(today - timedelta(days=60), today - timedelta(days=1))[-28:]
     as_of = days[-1].isoformat()
     # Fetch the halt snapshot AFTER slower price reads. No quotation-only
     # event or scheduled restart is treated as evidence of resumed trading.
@@ -120,7 +121,7 @@ def screen(rows, market, today, errors, now, prepared=None):
             continue
         ticker = row["ticker"]
         try:
-            if row["filed"] > days[0].isoformat():
+            if row["filed"] > days[-22].isoformat():
                 row.update(measure({}, days, row["filed"]))
                 continue
             if prepared is not None:
@@ -132,6 +133,9 @@ def screen(rows, market, today, errors, now, prepared=None):
                 continue
             bars = market.history(ticker, days[0], days[-1])
             row.update(measure(bars, days, row["filed"]))
+            if "rvol" in row:
+                row["review"] = quiet.windows(bars, days, row["filed"])
+                quiet.investigate(row, sec, cutoff or now())
         except (ValueError, OSError) as exc:
             row["status"] = "HOLD • history unavailable"
             errors.append(f"{ticker} · {exc}")
@@ -175,46 +179,7 @@ def new_halts(rows, store):
     return held
 
 
-def digest(rows, session, stamp, partial=False, held=None):
-    fresh = sorted([r for r in rows if r["status"] == "NEW 3×" and r["screenable"]],
-                   key=lambda r: -r["rvol"])
-    if held is None:
-        held = [r for r in rows if r.get("halts")]
-    if not stamp or not (fresh or held):
-        return None
-    fields = []
-    for r in held[:5]:
-        codes = sorted({x["code"] + " · " + x["reason"] + " · " + x["date"] for x in r["halts"]})
-        fields.append({"name": "HOLD  /  " + r["ticker"], "value": md(", ".join(codes), 200)})
-    for r in fresh[:8]:
-        symbol, ex = r["ticker"], r["exchange"]
-        chart = "https://www.tradingview.com/chart/?symbol=" + quote(ex + ":" + symbol, safe="")
-        pos = r["close_location"]
-        location = f"Close at {pos:.0%} of range" if pos is not None else "Flat range"
-        if r.get("up_top", r.get("direction")=="UP" and (pos or 0)>=.75):
-            location += " · Up, top quarter"
-        if "open_close_pct" in r:
-            location += f" · Open to close {r['open_close_pct']:+.2f}%"
-        issuer = f"https://www.sec.gov/edgar/browse/?CIK={int(r['cik'])}&owner=exclude"
-        fields.append({"name": f"{symbol}  ·  {r['rvol']:.2f}×  ·  {r['change_pct']:+.2f}%",
-                       "value": f"{r['agent'].split()[0]} · {location} · Prior {r['previous_rvol']:.2f}×\n"
-                                f"[Chart]({chart}) · [Recent filings]({issuer}) · [IPO]({r['url']})"})
-    count = len(held) + len(fresh) - len(fields)
-    extra = f" · {count} more in report" if count else ""
-    events = "event" if len(fresh) == 1 else "events"
-    notices = "notice" if len(held) == 1 else "notices"
-    description = ("**Partial data • inspect coverage**\n" if partial else "") + (
-        f"{len(fresh)} new 3× volume {events} · {len(held)} newly observed halt {notices}{extra}\n"
-        "Closed session vs prior 20. Both directions count. Check current status before any decision.")
-    fields.append({"name": "Verify first", "value":
-                   f"[Nasdaq halts]({HALT_PAGE}) · [Research list]({RAW_LIST}) · [Full report]({RUNS})"})
-    return {"username": "Transhare • Volume review", "allowed_mentions": {"parse": []},
-            "embeds": [{"title": "POST-IPO  /  " + session, "description": description,
-                        "color": 0xD99551 if held else 0x47B6BC, "fields": fields,
-                        "footer": {"text": f"Paper research only • Halt snapshot {stamp[:16]} UTC"}}]}
-
-
-def deliver_once(store, webhook, session, payload, now, halt_keys=()):
+def deliver_once(store, webhook, session, payload, now, halt_keys=(), quiet_keys=(), halt_only=None):
     """A separate receipt per closed session. Never replay an unconfirmed POST."""
     box = store.data["outbox"]
     key = "volume:" + session
@@ -228,16 +193,31 @@ def deliver_once(store, webhook, session, payload, now, halt_keys=()):
     if old.get("next_attempt_at") and now() < datetime.fromisoformat(old["next_attempt_at"]):
         return "cooldown"
     event = dict(cik="aggregate", filing_key=key, payload=payload, status="sending",
-                 attempted_at=now().isoformat(), halt_keys=list(halt_keys))
+                 attempted_at=now().isoformat(), halt_keys=list(halt_keys), quiet_keys=list(quiet_keys))
     box[key] = event
     store.save()
-    result = webhook.send(payload)
+
+    # A rebase or Discord cooldown can straddle the next opening bell. Check
+    # immediately before every POST. An ambiguous response is never replayed.
+    def timely():
+        return now() < quiet.deadline(session)
+
+    if quiet_keys and not timely():
+        event.update(status="cancelled", error="Opening bell passed before delivery.")
+        store.save()
+        return deliver_once(store, webhook, session, halt_only, now, halt_keys)
+    if quiet_keys and isinstance(webhook, DiscordWebhook):
+        result = webhook.send(payload, before_post=timely)
+    else:
+        result = webhook.send(payload)
     event.update(status=result.status, message_id=result.message_id, error=result.error)
     if result.retry_after is not None:
         event["next_attempt_at"] = (now() + timedelta(seconds=result.retry_after)).isoformat()
     if result.status == "sent":
         event["sent_at"] = now().isoformat()
     store.save()
+    if result.status == "cancelled" and quiet_keys:
+        return deliver_once(store, webhook, session, halt_only, now, halt_keys)
     return result.status
 
 
@@ -250,7 +230,28 @@ def report(rows, summary):
              f"[Current halt notices]({HALT_PAGE}) · [Listed research universe]({RAW_LIST})", ""]
     if summary["errors"]:
         lines += ["**Partial coverage**", ""] + ["- " + md(e) for e in summary["errors"]] + [""]
-    lines += ["| Symbol | Agent at IPO | Final filed | Volume / 20 | Δ close | Close in range | Status |",
+    lines += ["## Quiet relative volume", "",
+              f"{summary['quiet_candidates']} new quiet sessions • {summary['purchase_matches']} eligible Form 4 matches • "
+              f"{summary['late']} late • {summary['disclosure_unavailable']} disclosure checks unavailable", "",
+              "Only qualifying direct Form 4 purchases are matched. Code P includes private purchases. "
+              "The trading tape cannot identify buyers. Current-session gaps must be checked separately.", "",
+              "| Symbol | Event | RVOL | Shares, thousands (floor) | Gap | Close Δ | Range | Routing or exclusion |",
+              "|---|---|---:|---:|---:|---:|---:|---|"]
+    for r in rows:
+        decision = r["quiet"]
+        if r["status"] != "NEW 3×" and not decision.get("session"):
+            continue
+        tape = decision.get("stats") or (r.get("review") or [{}])[-1].get("stats")
+        metrics = (f"{tape['rv']/10000:.2f}× | {tape['volume_k']} | {tape['gap_bp']/100:+.2f}% | "
+                   f"{tape['change_bp']/100:+.2f}% | {tape['range_bp']/100:.2f}%") if tape else "— | — | — | — | —"
+        detail = md(" · ".join([decision["route"], *decision["reasons"]]), 260)
+        evidence = decision.get("filing", {}).get("evidence")
+        if evidence:
+            detail += f" [Form 4 filed {evidence['filed']}]({evidence['url']})"
+        lines.append(f"| {r['ticker']} | {decision.get('session', summary['session'])} | {metrics} | {detail} |")
+    lines += ["", "The quiet TradingView file includes research candidates without filing confirmation. "
+              "The full table also includes extended moves excluded from the quiet screen.", "",
+              "| Symbol | Agent at IPO | Final filed | Volume / 20 | Δ close | Close in range | Status |",
               "| --- | --- | --- | ---: | ---: | ---: | --- |"]
     for row in sorted(rows, key=lambda r: (not bool(r.get("halts")), r["status"] != "NEW 3×", -r.get("rvol", 0))):
         name = row["ticker"] or md(row["issuer"], 40)
@@ -267,7 +268,7 @@ def report(rows, summary):
 
 
 def run(sec, market, store, seed, out, *, webhook=None, now=lambda: datetime.now(timezone.utc),
-        publish=None, packet=None):
+        publish=None, packet=None, cutoff=None):
     today = now().astimezone(ET).date()
     errors = []
     state = store.data if webhook else copy.deepcopy(store.data)
@@ -279,7 +280,8 @@ def run(sec, market, store, seed, out, *, webhook=None, now=lambda: datetime.now
         records = {k: seed[k] for k in packet["seed_keys"]}
         records.update(packet["other_finals"])
         pairs = {tuple(pair) for pair in packet["matched"]}
-        prepared = packet["metrics"]
+        prepared = {k: dict(m, review=packet.get("quiet_reviews", {}).get(k, []))
+                    for k, m in packet["metrics"].items()}
     else:
         records = inventory(sec, today, cache, errors)
         pairs = sec_pairs(sec.json(LISTINGS))
@@ -288,13 +290,26 @@ def run(sec, market, store, seed, out, *, webhook=None, now=lambda: datetime.now
     rows = universe(records, pairs, directory)
     if records and not any(r["listed"] for r in rows):
         raise DataError("No matched securities. Check directory coverage before updating the list.")
-    session, stamp = screen(rows, market, today, errors, now, prepared)
+    session, stamp = screen(rows, market, today, errors, now, prepared, sec=sec, cutoff=cutoff)
+    seen = {event for message in state["outbox"].values() if message["status"] == "sent"
+            for event in message.get("quiet_keys", [])}
+    decision_time = now()
+    for row in rows:
+        row["quiet"] = quiet.decide(row, session, decision_time, seen)
+        if errors and row["quiet"]["route"] in {"matched","watch"}:
+            row["quiet"].update(route="held", reasons=["incomplete scan"])
+    review_rows = [r for r in rows if r["quiet"]["route"] in {"matched","watch","research","late"}]
+    watches = [r for r in review_rows if r["quiet"]["session"] == session]
     text = listed_text(rows)
     held = new_halts(rows, state)
     payload = digest(rows, session, stamp, partial=bool(errors), held=held)
     if state["outbox"].get("volume:" + session, {}).get("status") == "sent":
         payload = None
     summary = dict(session=session, halt_snapshot=stamp, finals=len(records),
+                   quiet_candidates=len(watches),
+                   purchase_matches=sum(r["quiet"]["route"] == "matched" for r in rows),
+                   quiet_eligible=len(selected(rows)), late=sum(r["quiet"]["route"] == "late" for r in rows),
+                   disclosure_unavailable=sum(r["quiet"].get("filing", {}).get("status") == "unavailable" for r in rows),
                    newly_seen_halts=len(held), research_symbols=len(text.strip().split(",")) if text else 0,
                    dispositions=dict(Counter(v["disposition"] for v in records.values())),
                    listed=sum(r["listed"] for r in rows), screened=sum("rvol" in r for r in rows),
@@ -303,6 +318,8 @@ def run(sec, market, store, seed, out, *, webhook=None, now=lambda: datetime.now
                    delivery="preview" if payload else "quiet", errors=errors)
     out.mkdir(parents=True, exist_ok=True)
     (out / "tradingview-listed.txt").write_text(text)
+    study = sorted({r["exchange"] + ":" + r["ticker"] for r in watches})
+    (out / "tradingview-quiet.txt").write_text(",".join(study) + ("\n" if study else ""))
     (out / "volume.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
     (out / "volume-preview.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
     (out / "finals.json").write_text(json.dumps(records, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
@@ -317,7 +334,9 @@ def run(sec, market, store, seed, out, *, webhook=None, now=lambda: datetime.now
         state["last_run"] = summary
         store.save()
         keys = [key for row in held[:5] for key in row["halt_keys"]]
-        summary["delivery"] = deliver_once(store, webhook, session, payload, now, keys)
+        signals = [r["quiet"]["receipt_key"] for r in selected(rows)]
+        halt_only = digest([], session, stamp, partial=bool(errors), held=held)
+        summary["delivery"] = deliver_once(store, webhook, session, payload, now, keys, signals, halt_only)
         if summary["delivery"] in {"failed", "uncertain", "cooldown"}:
             errors.append("Discord volume digest " + summary["delivery"])
     summary["healthy"] = not errors

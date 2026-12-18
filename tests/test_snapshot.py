@@ -31,7 +31,17 @@ class Handoff(unittest.TestCase):
                            session="2026-12-16",seed_keys=[FILING.key],other_finals={},
                            matched=[[FILING.cik,"DEMO","NASDAQ"]],
                            metrics={FILING.key:dict(rvol=4,previous_rvol=1,change_pct=2,close_location=.9,
-                                                    status="NEW 3×",direction="UP",close_times_volume=1000)})
+                                                    status="NEW 3×",direction="UP",close_times_volume=400000,
+                                                    review=[dict(session="2026-12-16", stats=dict(rv=40000,
+                                                        volume_k=100, dollars=400000, gap_bp=0, change_bp=200,
+                                                        range_bp=400, high_bp=240, low_bp=-160, prior_rv=10000,
+                                                        prior_k=25, drift_bp=0, swing_bp=240),
+                                                        filing=dict(status="matched",evidence=dict(
+                                                            ticker="DEMO", transaction_date="2026-12-16", shares=1000,
+                                                            row=1,price=4,accession=FILING.accession, filed="2026-12-16",
+                                                            accepted_at="2026-12-16T21:00:00Z",url=FILING.index_url)))])})
+
+        self.packet["quiet_reviews"] = {FILING.key: self.packet["metrics"][FILING.key].pop("review")}
 
     def test_no_network_for_verified_filing_and_durable_dedupe(self):
         hook = FakeWebhook()

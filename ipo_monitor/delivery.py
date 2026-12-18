@@ -143,7 +143,7 @@ class DiscordWebhook:
             # Exception details and metadata can contain webhook tokens or IDs.
             return WebhookCheck(False, "Discord webhook access could not be verified; no test message was sent.")
 
-    def send(self, payload: dict) -> DeliveryResult:
+    def send(self, payload: dict, *, before_post=None) -> DeliveryResult:
         if not isinstance(payload, dict):
             return DeliveryResult("failed", error="Discord payload must be an object.")
         try:
@@ -153,6 +153,8 @@ class DiscordWebhook:
         except (TypeError, ValueError, UnicodeError):
             return DeliveryResult("failed", error="Discord payload is not valid JSON.")
         for attempt in range(3):
+            if before_post is not None and not before_post():
+                return DeliveryResult("cancelled", error="Delivery window closed before POST.")
             try:
                 status, headers, body = self._request(self._url, safe_payload)
                 if not isinstance(status, int) or not isinstance(headers, dict) or not isinstance(body, (bytes, str)):

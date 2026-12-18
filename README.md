@@ -1,6 +1,6 @@
 # Transhare / VStock — IPO Intelligence
 
-Daily Discord research for **Transhare and VStock**. One card introduces each fresh qualifying IPO. A separate digest follows newly unusual volume and halt records after listing.
+Daily Discord research for **Transhare and VStock**. One card introduces each fresh qualifying IPO. A separate digest covers quiet relative volume with a matching public Form 4 purchase and newly observed halt records.
 
 The collector uses public data and Python. It needs a host with SEC and daily-history access. GitHub Actions validates the result, checks the venue and sends through the existing Discord webhook. No brokerage integration or order routing.
 
@@ -20,6 +20,12 @@ Each qualified new issuer receives a compact card with its company and disclosed
 Five amendments no longer mean “pricing soon.” A 424B4 no longer means “live.” Offered shares are not labeled as verified tradable float. Cayman incorporation and China/Hong Kong operations remain separate facts.
 
 Download [the interactive preview](docs/preview.html) to view four fictional filing cards, a volume digest and their payloads. The static images in the docs folder show an earlier release.
+
+## Quiet volume alerts
+
+[Screening rules, delayed filings and historical results](docs/QUIET_VOLUME.md)
+
+A new 3× crossing enters research. The daily Discord volume alert requires a quieter price path, limited share count and turnover, an uneventful baseline and a direct Form 4 purchase dated to the same session. The volume report separates unconfirmed patterns and excluded large moves. A purchase disclosure cannot identify every buyer or establish how much volume came from insiders.
 
 ## Following listed IPOs
 
@@ -65,7 +71,7 @@ The old `seen_filings.json` seed list is preserved and imported. Do not delete t
 | `health.json` | Coverage, errors, counts and run status. |
 | `delivery-status.json` | Pending, confirmed, failed, cancelled or uncertain delivery records. |
 
-A successful empty scan can be healthy. “Qualified” in a research export does not by itself mean “sent”; freshness, no-repeat and delivery checks apply separately. The volume review adds volume.md, volume.json, volume-health.json, volume-preview.json, forward.json and tradingview-listed.txt. Local files are written to `output/` by default. GitHub preserves the report and recovery state in a run artifact for 30 days.
+A successful empty scan can be healthy. “Qualified” in a research export does not by itself mean “sent”; freshness, no-repeat and delivery checks apply separately. The volume review adds volume.md, volume.json, volume-health.json, volume-preview.json, forward.json, tradingview-quiet.txt and tradingview-listed.txt. Local files are written to `output/` by default. GitHub preserves the report and recovery state in a run artifact for 30 days.
 
 ## Reliability changes
 
