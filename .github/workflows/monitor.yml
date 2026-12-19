@@ -3,7 +3,8 @@ name: Transhare IPO Intelligence
 on:
   schedule:
     # Fallback if the daily publication did not finish.
-    - cron: '17 13 * * *'
+    - cron: '17 7 * * 1-5'
+      timezone: America/Chicago
   workflow_dispatch:
     inputs:
       deliver:
@@ -14,11 +15,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'ipo_monitor/**'
-      - 'main.py'
-      - 'research/finals.json'
       - 'research/ready.json'
-      - '.github/workflows/monitor.yml'
 
 concurrency:
   group: transhare-monitor
@@ -28,8 +25,24 @@ permissions:
   contents: write
 
 jobs:
+  weekday:
+    permissions: {}
+    runs-on: ubuntu-24.04
+    outputs:
+      open: ${{ steps.clock.outputs.open }}
+    steps:
+      - id: clock
+        name: Check Chicago day before checkout or secret access
+        run: |
+          if [ "$(TZ=America/Chicago date +%u)" -le 5 ]; then
+            echo 'open=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Weekend · delivery disabled' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   monitor:
-    if: github.repository == 'mathewcoatney/transhare-monitor' && github.ref == 'refs/heads/main'
+    needs: weekday
+    if: needs.weekday.outputs.open == 'true' && github.repository == 'mathewcoatney/transhare-monitor' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:

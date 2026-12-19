@@ -78,6 +78,17 @@ class DailyPipeline(unittest.TestCase):
     def execute(self, **overrides):
         daily.daily({**self.env, **overrides}, NOW)
 
+    def test_weekends_skip_even_stale_or_missing_packets_and_checked_dispatch(self):
+        snapshot.SNAPSHOT.unlink()
+        for delta in (2, 3):
+            for event in ("schedule", "push", "workflow_dispatch"):
+                daily.daily({**self.env, "GITHUB_EVENT_NAME": event, "DELIVER_INPUT": "true"},
+                            NOW + timedelta(days=delta))
+        self.hook.check.assert_not_called()
+        self.assertFalse(self.sent)
+        self.assertFalse(daily.RECEIPT.exists())
+        self.assertFalse(daily.IPO.exists())
+
     def test_publication_schedule_and_dispatch_form_one_batch(self):
         self.execute()
         receipt_data = json.loads(git(self.remote, "show", "main:research/delivery.json"))
