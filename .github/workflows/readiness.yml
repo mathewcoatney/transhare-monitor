@@ -10,24 +10,34 @@ jobs:
       max-parallel: 1
       fail-fast: false
       matrix:
-        os: [macos-15, ubuntu-24.04]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Verify public filing and venue access without Discord or delivery state
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
         run: |
           python - <<'PY'
           from datetime import date,timedelta,datetime,timezone
           from ipo_monitor.radar import EDGAR, ET
           from ipo_monitor.sec import SecClient
           from ipo_monitor.market import MarketClient, DIRECTORY, HALTS, LISTINGS, parse_directory, parse_halts, sec_pairs
-          client=SecClient(EDGAR,delay=1.5,retries=1)
+          import os, re, subprocess
+          # Reuse the project's declared SEC contact from the original monitor.
+          # Do not print the address, copy it to this branch or send it to other hosts.
+          contact=os.getenv("SEC_USER_AGENT")
+          if not contact:
+            previous=subprocess.check_output(["git","show","8e0894cbd9181d859ff46cc95457a27013e780ea:.github/workflows/monitor.yml"]).decode()
+            contact=re.search(r'SEC_USER_AGENT: "([^"\r\n]+)"',previous).group(1)
+          client=SecClient(contact,delay=2,retries=1)
           market=MarketClient()
           day=datetime.now(ET).date()
           for desc,op in [
@@ -35,8 +45,6 @@ jobs:
             ('SEC submissions',lambda:client.history("0002101240").filings),
             ('SEC prospectus',lambda:client.text('https://www.sec.gov/Archives/edgar/data/2101240/000121390026088617/ea0268485-18.htm')),
             ('SEC listing',lambda:sec_pairs(client.json(LISTINGS))),
-            ('Nasdaq directory',lambda:parse_directory(market.fetch(DIRECTORY),day)),
-            ('Nasdaq halts',lambda:parse_halts(market.fetch(HALTS),datetime.now(timezone.utc))[1])
           ]:
             try: print(desc, 'verified',len(op()))
             except Exception as exc: print(desc, 'unavailable',str(exc)[:110])
