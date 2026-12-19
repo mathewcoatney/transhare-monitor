@@ -12,7 +12,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,15 +37,24 @@ jobs:
           if not contact:
             previous=subprocess.check_output(["git","show","8e0894cbd9181d859ff46cc95457a27013e780ea:.github/workflows/monitor.yml"]).decode()
             contact=re.search(r'SEC_USER_AGENT: "([^"\r\n]+)"',previous).group(1)
-          client=SecClient(contact,delay=2,retries=1)
-          market=MarketClient()
-          day=datetime.now(ET).date()
-          for desc,op in [
-            ('EDGAR search',lambda:client._search_window('VStock',day-timedelta(days=10),day,{'424B4','F-1','S-1'})),
-            ('SEC submissions',lambda:client.history("0002101240").filings),
-            ('SEC prospectus',lambda:client.text('https://www.sec.gov/Archives/edgar/data/2101240/000121390026088617/ea0268485-18.htm')),
-            ('SEC listing',lambda:sec_pairs(client.json(LISTINGS))),
-          ]:
-            try: print(desc, 'verified',len(op()))
-            except Exception as exc: print(desc, 'unavailable',str(exc)[:110])
+          print('Personalized repo variable configured',bool(os.getenv('SEC_USER_AGENT')))
+          from ipo_monitor.engine import Monitor
+          from ipo_monitor.state import StateStore
+          from ipo_monitor.radar import inventory,universe,listed_text
+          from pathlib import Path
+          import json
+          client=SecClient(contact,delay=.75,retries=3)
+          day=date(2026,12,18)
+          run=Monitor(client,StateStore('monitor_state.json','seen_filings.json'),as_of=day).run(out_dir=Path("output"))
+          print('Friday replay', {k:run.get(k) for k in ('as_of','search_start','discovered','assessed','healthy','queued','suppressed','sec_requests')})
+          print('Errors',len(run['errors']),str(run['errors'][:2])[:240])
+          if run['healthy']:
+            print('Eligible',[(x['ticker'], x['filing']['filed']) for x in json.loads(Path('output/candidates.json').read_text()) if x['disposition']=='eligible'])
+            errors=[]
+            records=inventory(client,day,{**json.loads(Path('research/finals.json').read_text()),**StateStore("market_state.json").data.get("recent_finals",{})},errors)
+            print("Finals",len(records),"issues",len(errors),str(errors[:2])[:240])
+            rows=universe(records,sec_pairs(client.json(LISTINGS)),parse_directory(MarketClient().fetch(DIRECTORY),datetime.now(ET).date()))
+            print('Watchlist symbols',len(listed_text(rows).strip().split(',')))
+            print('Friday finals',[(r.get('ticker'),r.get('disposition')) for r in records.values() if r['filed']=='2026-12-18'])
+          if not run['healthy'] or errors: raise SystemExit(1)
           PY
