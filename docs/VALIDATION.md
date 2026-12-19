@@ -1,3 +1,13 @@
+# December 19, 2026 recovery checks
+
+The [declared-contact test](https://github.com/mathewcoatney/transhare-monitor/actions/runs/50490588418) verified SEC search, submissions, the primary prospectus and the current listing map from an Ubuntu runner. The [read-only December 18 replay](https://github.com/mathewcoatney/transhare-monitor/actions/runs/50490718109) used the existing December 17 ledger. It found 10 filing matches, assessed 17 issuers including previously tracked companies, queued one introduction and matched 54 company listings. The replay used records available on December 19. It cannot establish when a Friday filing was first indexed.
+
+The [first hosted integration](https://github.com/mathewcoatney/transhare-monitor/actions/runs/50491251428) checked current public filings and Nasdaq data. The recovery suite simulates a missing collection, a delayed weekend start, missing ledgers, changed packet bytes, an expired artifact, ambiguous Discord replies, definite rejection, an interrupted watchlist update, duplicate triggers and a Monday catch-up. These checks never sent a Discord message.
+
+Earlier reports below describe the versions tested at the time.
+
+---
+
 # December 17, 2026 validation
 
 A read-only test used actual SEC discovery, canonical prospectuses, Nasdaq daily bars, listed symbols and the halt feed. These numbers describe that run only. The [hosted integration preview](https://github.com/mathewcoatney/transhare-monitor/actions/runs/50017281381) validated the handoff without webhook credentials.

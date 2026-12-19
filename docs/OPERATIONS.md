@@ -1,78 +1,35 @@
 # Operations and recovery
 
-This guide explains what the monitor does automatically, how to review a run, and how to recover without losing history or repeating alerts.
+## Completion check
 
-## Where it runs
+Start with [the most recent completion](../research/delivery.json). Verify the date, status, IPO and halt counts, remaining queue and linked run. A green skipped job or preview alone cannot establish delivery. If a date is missing, inspect [workflow runs](../../actions/workflows/monitor.yml) and the two outboxes. A partial run can already have delivered an IPO.
 
-The existing public repository runs Python through GitHub Actions. The monitor uses a Discord incoming webhook; it does not need a Discord Gateway bot or Message Content Intent. SEC submissions and filings are public sources with no paid API key. [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [Discord webhooks](https://docs.discord.com/developers/resources/webhook)
+## Weekday triggers
 
-The daily request starts with a validated publication. The fallback schedule is `17 13 * * *`: 13:17 UTC, 7:17 a.m. CST or 8:17 a.m. CDT. GitHub runs schedules on the default branch and can delay or drop scheduled jobs under load. Minute 17 avoids the start-of-hour concentration. Public-repository schedules may be disabled after 60 days without repository activity; check the workflow's status if runs stop. [Official scheduling behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
-
-Workflow runs are serialized so a manual run and scheduled run cannot send the same issuer concurrently. Delivery requires `contents: write` to save checkpoints. A repository or organization policy that prevents a checkpoint stops outgoing messages.
-
-## Data handoff
-
-Some hosted runners reject EDGAR and Nasdaq history requests. An independent scheduled job on a data-capable host prepares the public facts at 06:15 America/Chicago. It never sees the Discord secret. The delivery runner only needs the public listing directory, halt feed, GitHub and Discord.
-
-1. Check out current main, including both ledgers if present. Use Python 3.11 or later and a clean working directory.
-2. Run **python -m ipo_monitor.snapshot collect**. Allow paced requests to finish. On failure inspect the health files and run **python scripts/check_sources.py** to isolate the source. Do not publish partial output.
-3. Replace only **research/snapshot.json** on the existing **data/ipo-research** branch with the generated **output/snapshot.json**. Use a current blob SHA and compare the resulting blob with **git hash-object output/snapshot.json**. Keep private information and raw price files out of the repository.
-4. With the publisher authenticated as the repository owner, copy only the generated **output/ready.json** to **research/ready.json** on **main** in its own commit. Use the current file SHA. This requests live delivery through the single monitor workflow. Never publish a ready file for an unverified upload. The marker contains the Eastern date, collection timestamp and SHA-256 of the exact snapshot bytes. No webhook credentials are available to the collector.
-5. Actions fetches JSON as data. It never runs code from the data branch. Check the snapshot commit in the artifact. A packet must cover the scan window, match the release and Eastern date, identify the prior session and be at most six hours old. A missed collection needs a fresh run. Never edit the timestamp by hand.
-6. The collector re-queries the rolling window and uses immutable final-prospectus records plus previously saved additions. Reset a bad cached record only after reviewing its SEC accession. Refresh the market holiday table before 2029 or after an exceptional closure.
-
-## Trigger behavior
-
-| Trigger | Default behavior |
+| Central time or trigger | Action |
 | --- | --- |
-| Owner publication of only `research/ready.json` on main | Verify the single non-forced commit, marker and current data. Deliver the daily batch if still outstanding. |
-| Daily schedule | Recover an outstanding daily batch with a fresh, validated snapshot. |
-| Monitor-code or workflow push to `main` | Preview; no webhook messages. |
-| **Run workflow**, deliver unchecked | Preview; no webhook messages. |
-| **Run workflow**, deliver checked | Live delivery with durable Git checkpoints. |
-| Local `python main.py scan` | Preview. |
-| Local `python main.py scan --deliver --git-checkpoint` | Live delivery if configuration and checkpoint requirements are satisfied. |
+| 6:15 and 8:15 a.m. | The owner automation reads GitHub directly. If incomplete, it can request one run per date. It reports unresolved problems privately. |
+| 6:23, 7:17, 8:43 and 11:37 a.m. | Independent GitHub schedule. Every slot can collect a fresh report without an owner request. |
+| Owner changes only `research/ready.json` | One non-forced, single-parent main commit with exactly `{"date":"YYYY-MM-DD"}` for today requests a fresh run. The previous ready marker is obsolete. |
+| Run workflow, deliver unchecked | Preview with no webhook access or history changes. |
+| Run workflow, deliver checked | Use the same weekday, freshness and receipt checks as normal publication. |
+| Saturday, Sunday or conflicting Eastern and Central dates | Production delivery is closed. A delayed job or rate-limit retry cannot post after the cutoff. |
+| Other code pushes | Regression checks only. A same-repository pull request also exercises live public data and the artifact transfer without Discord. |
 
-After both stages finish, **research/delivery.json** links to the completing run and records the date, session, coverage, queue and receipt counts. **confirmed** requires saved message identifiers. **quiet** records a completed day with no new messages. A prior date means today is still outstanding. The receipt contains no webhook or channel identifier. A failed run leaves the prior daily receipt in place.
+GitHub can delay or drop scheduled starts. Every attempt uses the same concurrency group and production state. If a job fails, the next slot starts a fresh collection. For manual recovery use a **new run**, since a partial job rerun cannot consume a different attempt's artifact.
 
-Live runs check the durable ledgers before sending. A late run after daily completion checks the saved totals and exits. A partial failure resumes only missing events, up to five new IPO cards per Eastern day. An unresolved send or inconsistent receipt blocks a retry pending reconciliation. Use the Actions summary and both saved ledgers when investigating a failure.
+## Inputs and isolation
 
-A preview does not update the persistent coverage cursor, pending queue or announced identities. It can show the same potential candidates repeatedly without affecting the next live run. Only the listed paths start a code preview. Mixed code and marker commits cannot request a delivery.
-
-Scheduled snapshot delivery always uses Git checkpoints. A standalone local `--deliver` can use durable local files without Git, but that is not the workflow used by this repository and should not be run from disposable storage.
-
-## Inputs
-
-| Input | Location | Meaning |
-| --- | --- | --- |
-| `DISCORD_WEBHOOK_URL` | GitHub repository **Secret** | Existing webhook for the intended channel. Required for delivery. |
-| `SEC_USER_AGENT` | Collector environment | Optional SEC identity override. The default uses the public project contact. |
-| `seen_filings.json` | Versioned file | Legacy suppression records imported into the current state. Preserve it. |
-| `monitor_state.json` | Versioned file created/updated by live runs | Issuer history, snapshots, coverage and delivery queue. |
-
-The volume ledger **market_state.json** holds delivery receipts, recent final prospectuses and observed events. Preserve it alongside **monitor_state.json**. The research list uses current identity checks and deliberately retains flagged names. A missing or stale halt feed blocks the volume digest. Independently qualified IPO cards may already have been delivered before a venue check fails.
-
-The webhook URL contains a credential. Error messages are designed not to print it. Keep it out of source, issues, PRs and screenshots.
-
-The CLI supports `--state`, `--legacy-state`, `--out-dir`, `--backfill-days`, `--ongoing-days` and `--max-alerts`. `--as-of YYYY-MM-DD` supports reproducible historical previews; historical delivery is disabled. Run `python main.py --help` for the available options in the deployed revision.
-
-`--check-webhook` performs a read-only identity/access check against the configured Discord integration. GitHub preview runs include this check and report `webhook_ready`; they do not post a test message. Webhook credentials and channel identifiers are not copied into reports.
+- The collector has read-only access and uses a full checkout. `SEC_USER_AGENT` can be supplied as an Actions variable with a project name and monitored email. The default reads the previously declared SEC identification from a pinned workflow in this repository's history. It parses one data field and never executes historical code. Do not print the contact or include it in artifacts.
+- The collector uses the primary filings, SEC submission history, two-year final inventory and listing identity file. A filing discovery failure stops the batch. An inventory failure is isolated so independently verified IPOs can still be sent.
+- The data file is valid only for the matching revision, run ID, attempt, trigger and date, with a maximum age of six hours. The sender verifies the bytes against the collector job's checksum. The old data branch and the old volume snapshot commands are outside production.
+- The sender alone has repository write permission. The existing `DISCORD_WEBHOOK_URL` secret is scoped to one step. No webhook is needed by CI or the owner automation.
+- Keep `monitor_state.json`, `market_state.json`, `seen_filings.json` and `research/delivery.json` intact. The first two files hold the IPO and notice receipts. Historical volume receipts remain valid when checking earlier dates.
+- The current watchlist requires both a matching SEC identity and a live Nasdaq directory record. Halt entries are matched separately. Verify current exchange status before relying on a name.
 
 ## Coverage and freshness
 
-Initial discovery looks back 45 days. Normal discovery overlaps seven days. After incomplete processing or an outage, the next scan starts early enough to cover the gap plus the overlap. The coverage cursor advances only after complete discovery and issuer processing. Failed searches are never treated as zero results.
-
-Search results are paginated and deduplicated by accession/issuer. Large search windows are subdivided. The canonical primary document is resolved from issuer submissions, rather than analyzing whichever exhibit matched the search. Older submission archives are read so public-reporting history is not hidden outside the recent array. The SEC explains the additional archive-file list in its [submissions API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
-
-| Limit | Default | Purpose |
-| --- | --- | --- |
-| Initial backfill | 45 days | Establish research context and the current candidate set. |
-| Ongoing overlap | 7 days | Revisit indexing delays and recent filings. |
-| New-alert filing age | At most 7 calendar days | Avoid introducing old filings as current opportunities. |
-| Final-prospectus age | At most 2 calendar days | Exclude stale 424B4 alerts. |
-| New deliveries per run | At most 5 | Keep recovery/backfill from flooding the channel. |
-
-Pending records are checked against current filings before sending. Completed, withdrawn, stale, no-longer-qualified or already-announced offerings are cancelled instead of replayed. A queue entry is not permission to send an obsolete snapshot. Discord rate-limit delays are retained for later retries when applicable.
+The initial research window is 45 days. Afterward the collector starts seven days before the last successful coverage watermark or seven days before today, whichever is earlier. An outage therefore extends coverage. Introductions require a filing within seven calendar days. Finals also require at most two elapsed weekdays, counting Monday through Friday. The daily cap is five IPO cards and one halt digest of up to five new notices. The listing report retains additional notices.
 
 ## Understanding the output
 
@@ -120,7 +77,7 @@ The design prioritizes avoiding duplicates. It does not promise exactly-once del
 
 ## Reconciling an uncertain delivery
 
-For volume delivery, reconcile the session key in market_state.json and preserve its halt fingerprints. Any uncertain volume receipt holds the digest queue. For introductions, use the issuer key in monitor_state.json. Keep the event and attempted timestamp. Search the intended Discord channel for the issuer/ticker around that time. Compare the exact filing accession and card content.
+For halt or historical volume delivery, reconcile the date key in market_state.json and preserve its halt fingerprints. An uncertain receipt stops all automated delivery. For introductions, use the issuer key in monitor_state.json. Keep the event and attempted timestamp. Search the intended Discord channel for the issuer/ticker around that time. Compare the exact filing accession and card content.
 
 - **Present:** preserve the Discord message ID and resolve the existing event as delivered. Keep that issuer suppressed for future introductions.
 - **Absent:** after inspecting the channel, resolve the existing event for retry. The next scan must revalidate freshness and qualification.
@@ -136,7 +93,7 @@ Run the standard-library tests before applying a change:
 python -m unittest discover -s tests -v
 ```
 
-Use a preview for new parsing rules and inspect accepted/rejected examples. Code pushes affecting the monitor preview the scan; the scheduled workflow retains once-daily introductions.
+Use a preview for new parsing rules and inspect accepted/rejected examples. Run live-source integration through a same-repository pull request. Routine code merges do not request delivery.
 
 To roll back code, restore the previous code while preserving the latest delivery state. Rolling state backward can repeat posts. Do not restore the old broken state-saving workflow as a recovery shortcut.
 

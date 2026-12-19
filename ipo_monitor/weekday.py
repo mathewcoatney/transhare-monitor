@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 from . import __version__, daily, radar, snapshot
 from .delivery import DiscordWebhook
 from .engine import Monitor
-from .market import (DIRECTORY, HALTS, LISTINGS, MarketClient, parse_directory,
+from .market import (DIRECTORY, HALTS, LISTINGS, DataError, MarketClient, parse_directory,
                      parse_halts, sec_pairs, sessions)
 from .persistence import GitCheckpoint
 from .sec import SecClient, SecError
@@ -174,6 +174,10 @@ def prepare(env):
         return
     if open_day(now()) != day:
         raise ValueError("Date changed during collection. Do not deliver.")
+    stage(packet, env, source)
+
+
+def stage(packet, env, source):
     packet.update(revision=head(), run=env["GITHUB_RUN_ID"], attempt=env["GITHUB_RUN_ATTEMPT"], trigger=source)
     raw = (json.dumps(packet, ensure_ascii=False, allow_nan=False, sort_keys=True) + "\n").encode()
     PACKET.write_bytes(raw)
@@ -272,14 +276,21 @@ def deliver(env):
                  f"{companies} listed companies · {result['queued']} still queued.")
 
 
-def integration():
+def integration(receive=False):
     """Read-only validation for CI. A weekend test has no path to delivery."""
     if os.getenv("DISCORD_WEBHOOK_URL"):
         raise ValueError("Read-only integration must have no webhook.")
     seed = _read_json(SEED)
     current = now()
-    data = build(SecClient(sec_identity(os.environ)), current.astimezone(radar.ET).date(), seed)
-    snapshot.validate(data, seed, now())
+    today = current.astimezone(radar.ET).date()
+    if receive:
+        data = load(os.environ, seed, today, "integration")
+    else:
+        data = build(SecClient(sec_identity(os.environ)), today, seed)
+        snapshot.validate(data, seed, now())
+        if os.getenv("GITHUB_OUTPUT"):
+            stage(data, os.environ, "integration")
+            return
     rows, text, stamp = venue(data, seed, MarketClient(), now)
     daily.report(f"Live sources verified · {len(text.strip().split(','))} listed companies · Nasdaq {stamp}.")
     daily.report("Read-only integration. The webhook and ledgers were untouched.")
@@ -287,18 +298,18 @@ def integration():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "deliver", "integration"])
+    parser.add_argument("action", choices=["prepare", "deliver", "integration", "receive-preview"])
     args = parser.parse_args()
     try:
-        if args.action == "integration":
-            integration()
+        if args.action in {"integration", "receive-preview"}:
+            integration(receive=args.action == "receive-preview")
         elif args.action == "prepare":
             prepare(os.environ)
         else:
             deliver(os.environ)
         return 0
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as exc:
-        detail = str(exc)[:180] if type(exc) in {ValueError, RuntimeError, SecError} else type(exc).__name__
+        detail = str(exc)[:180] if type(exc) in {ValueError, RuntimeError, SecError, DataError} else type(exc).__name__
         if any(k in detail.lower() for k in ("http", "token", "webhook", "@")) and "SEC HTTP 403" not in detail:
             detail = "Source or destination could not be verified. Check the failing step."
         daily.report(f"**Incomplete** · {detail} No completion recorded.")
