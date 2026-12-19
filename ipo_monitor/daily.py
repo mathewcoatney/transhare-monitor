@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from zoneinfo import ZoneInfo
 
 from . import snapshot
 from .persistence import GitCheckpoint
@@ -113,6 +114,9 @@ def report(text):
 
 
 def daily(env, now, path=snapshot.SNAPSHOT):
+    if now.astimezone(ZoneInfo("America/Chicago")).weekday() >= 5 or now.astimezone(ET).weekday() >= 5:
+        report("Weekend · delivery disabled. No changes to the ledgers.")
+        return
     trigger = mode(env, path)
     live = trigger != "preview"
     today = now.astimezone(ET).date().isoformat()
