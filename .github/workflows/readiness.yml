@@ -1,0 +1,43 @@
+name: Weekday source readiness
+on:
+  push:
+    branches: [diagnostics/weekday-sources]
+permissions:
+  contents: read
+jobs:
+  sources:
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify public filing and venue access without Discord or delivery state
+        run: |
+          python - <<'PY'
+          from datetime import date,timedelta,datetime,timezone
+          from ipo_monitor.radar import EDGAR, ET
+          from ipo_monitor.sec import SecClient
+          from ipo_monitor.market import MarketClient, DIRECTORY, HALTS, LISTINGS, parse_directory, parse_halts, sec_pairs
+          client=SecClient(EDGAR,delay=1.5,retries=1)
+          market=MarketClient()
+          day=datetime.now(ET).date()
+          for desc,op in [
+            ('EDGAR search',lambda:client._search_window('VStock',day-timedelta(days=10),day,{'424B4','F-1','S-1'})),
+            ('SEC submissions',lambda:client.history("0002101240").filings),
+            ('SEC prospectus',lambda:client.text('https://www.sec.gov/Archives/edgar/data/2101240/000121390026088617/ea0268485-18.htm')),
+            ('SEC listing',lambda:sec_pairs(client.json(LISTINGS))),
+            ('Nasdaq directory',lambda:parse_directory(market.fetch(DIRECTORY),day)),
+            ('Nasdaq halts',lambda:parse_halts(market.fetch(HALTS),datetime.now(timezone.utc))[1])
+          ]:
+            try: print(desc, 'verified',len(op()))
+            except Exception as exc: print(desc, 'unavailable',str(exc)[:110])
+          PY
