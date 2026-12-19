@@ -278,9 +278,10 @@ class AnalysisTests(unittest.TestCase):
         self.assertNotIn("LIVE", result.stage)
 
     def test_stale_final_is_suppressed(self):
-        selected = replace(self.filing, form="424B4", filed="2026-11-27")
+        selected = replace(self.filing, form="424B4", filed="2026-11-25")
         self.assertEqual(self.analyze(filing=selected).disposition, "rejected")
-        self.assertTrue(self.analyze(filing=replace(selected, filed="2026-11-28")).eligible)
+        self.assertTrue(self.analyze(filing=replace(selected, filed="2026-11-26")).eligible)
+        self.assertTrue(self.analyze(filing=replace(selected, filed="2026-11-27")).eligible)
 
     def test_offer_price_requires_exact_non_assumed_statement(self):
         doc = BASE.replace("The initial public offering price per share will be between US$4.00 and US$6.00.", "The initial public offering price is $5.25 per share.")

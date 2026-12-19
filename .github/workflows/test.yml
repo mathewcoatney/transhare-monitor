@@ -35,7 +35,7 @@ jobs:
           retention-days: 14
 
   sources:
-    name: Read-only market integration
+    name: Live SEC and Nasdaq preview without Discord
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -43,30 +43,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Validate freshness rejection and live venue feeds without Discord credentials
-        run: |
-          mkdir -p output
-          git fetch --no-tags --depth=1 origin refs/heads/data/ipo-research
-          git show FETCH_HEAD:research/snapshot.json > output/snapshot.json
-          python - <<'PY'
-          import json
-          from ipo_monitor import snapshot
-          from ipo_monitor.market import MarketClient, DIRECTORY, HALTS, parse_directory, parse_halts
-          now = snapshot.now()
-          market = MarketClient()
-          print("Listed instruments", len(parse_directory(market.fetch(DIRECTORY), now.astimezone(snapshot.ET).date())))
-          print("Halt records", len(parse_halts(market.fetch(HALTS), now)[1]))
-          packet = json.loads(snapshot.SNAPSHOT.read_text())
-          seed = json.loads((snapshot.ROOT / 'finals.json').read_text())
-          try:
-              snapshot.validate(packet, seed, now)
-          except ValueError as exc:
-              if not str(exc).startswith("Snapshot is stale"):
-                  raise
-              print("Historical snapshot rejected before delivery as required.")
-          else:
-              snapshot.consume(snapshot.SNAPSHOT, seed)
-          PY
+      - name: Check real issuer discovery, primary filings, listings and halt coverage
+        run: python -m ipo_monitor.weekday integration
+      - name: Ensure ledgers and publication files stayed read-only
+        run: git diff --exit-code -- monitor_state.json market_state.json research/
