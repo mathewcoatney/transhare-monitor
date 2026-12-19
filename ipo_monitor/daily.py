@@ -96,7 +96,7 @@ def already_finished(day, counts):
     # Even tomorrow, a missing ledger must not be treated as a fresh install.
     recorded = counts if prior == day else confirmed(prior)
     if (receipt["status"] != ("confirmed" if sum(recorded) else "quiet")
-            or recorded != (receipt["ipo_receipts"], receipt["volume_receipts"])
+            or recorded != (receipt["ipo_receipts"], receipt.get("halt_receipts", receipt.get("volume_receipts")))
             or not (IPO.is_file() and MARKET.is_file())):
         raise ValueError("The daily receipt and message history disagree. Review before retrying.")
     return prior == day

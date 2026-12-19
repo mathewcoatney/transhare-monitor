@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import __version__
+from .analysis import final_age
 from .quiet import validate_review
 from .delivery import DiscordWebhook
 from .engine import Monitor
@@ -100,7 +101,7 @@ def validate(packet, seed, now):
                 or a.facts["transfer_agent"].value != a.transfer_agent or a.facts["exchange"].value != a.exchange
                 or (a.ticker and ("ticker" not in a.facts or a.facts["ticker"].value != a.ticker))
                 or any(a.facts[k].url != f.url or not a.facts[k].excerpt for k in ("transfer_agent","exchange","ipo"))
-                or (f.form=="424B4" and (today-date.fromisoformat(f.filed)).days>2)):
+                or (f.form=="424B4" and final_age(date.fromisoformat(f.filed), today) > 2)):
             raise ValueError("IPO evidence failed validation.")
     if len(seen) != packet["assessed"] or (packet["discovered"] and not seen):
         raise ValueError("Incomplete assessments.")

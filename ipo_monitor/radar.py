@@ -179,10 +179,10 @@ def new_halts(rows, store):
     return held
 
 
-def deliver_once(store, webhook, session, payload, now, halt_keys=(), quiet_keys=(), halt_only=None):
+def deliver_once(store, webhook, session, payload, now, halt_keys=(), quiet_keys=(), halt_only=None, *, namespace="volume"):
     """A separate receipt per closed session. Never replay an unconfirmed POST."""
     box = store.data["outbox"]
-    key = "volume:" + session
+    key = namespace + ":" + session
     old = box.get(key, {})
     if old.get("status") == "sent":
         return "already sent"

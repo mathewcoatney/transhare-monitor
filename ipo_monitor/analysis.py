@@ -8,7 +8,7 @@ review item, never a fabricated fact.
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import date, timedelta
 from html import unescape
 from html.parser import HTMLParser
 
@@ -385,6 +385,12 @@ def _flags(result: Assessment, cover: str) -> None:
             break
 
 
+def final_age(filed: date, today: date) -> int:
+    """Weekends consume no filing review days. Bound work even for an old final."""
+    weeks, extra = divmod((today - filed).days, 7)
+    return weeks * 5 + sum((today - timedelta(days=i)).weekday() < 5 for i in range(extra))
+
+
 def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_of: date, recent_final_days: int = 2) -> Assessment:
     """Qualify a primary prospectus using facts available on ``as_of``.
 
@@ -429,9 +435,9 @@ def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_
         result.disposition = "rejected"
         result.reasons.append(f"Superseded by later {latest.form} on {latest.filed}; stale pipeline filing suppressed.")
         return result
-    if form == "424B4" and (as_of - filed).days > max(0, recent_final_days):
+    if form == "424B4" and final_age(filed, as_of) > max(0, recent_final_days):
         result.disposition = "rejected"
-        result.reasons.append(f"Final prospectus is more than {max(0, recent_final_days)} calendar days old; stale final alert suppressed.")
+        result.reasons.append(f"Final prospectus is more than {max(0, recent_final_days)} weekdays old. Stale final alert suppressed.")
         return result
     non_ipo = _non_ipo_reason(cover)
     if non_ipo:
