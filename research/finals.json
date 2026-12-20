@@ -1,9 +1,27 @@
 {
+  "0000048287:0001140361-25-040435": {
+    "disposition": "rejected",
+    "filed": "2025-11-05",
+    "reason": "Issuer has periodic-report history (10-Q, 1994-05-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/48287/000114036125040435/ny20053296x5_424b3.htm"
+  },
   "0000802257:0001185185-25-000486": {
     "disposition": "rejected",
     "filed": "2025-05-15",
     "reason": "Issuer has periodic-report history (10-K, 2009-09-28); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/802257/000118518525000486/miti424b4051425.htm"
+  },
+  "0000802257:0001185185-26-000110": {
+    "disposition": "rejected",
+    "filed": "2026-01-12",
+    "reason": "Issuer has periodic-report history (10-K, 2009-09-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/802257/000118518526000110/miti424b3011226.htm"
+  },
+  "0000802257:0001185185-26-000117": {
+    "disposition": "rejected",
+    "filed": "2026-01-13",
+    "reason": "Issuer has periodic-report history (10-K, 2009-09-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/802257/000118518526000117/miti424b3011226.htm"
   },
   "0001066764:0001493152-26-007618": {
     "disposition": "rejected",
@@ -11,17 +29,131 @@
     "reason": "Issuer has periodic-report history (10-Q, 2008-05-20); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1066764/000149315226007618/form424b4.htm"
   },
+  "0001066764:0001493152-26-014991": {
+    "disposition": "rejected",
+    "filed": "2026-04-03",
+    "reason": "Issuer has periodic-report history (10-Q, 2008-05-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1066764/000149315226014991/form424b3.htm"
+  },
+  "0001066764:0001493152-26-014992": {
+    "disposition": "rejected",
+    "filed": "2026-04-03",
+    "reason": "Issuer has periodic-report history (10-Q, 2008-05-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1066764/000149315226014992/form424b3.htm"
+  },
+  "0001066923:0001213900-25-115905": {
+    "disposition": "rejected",
+    "filed": "2025-11-28",
+    "reason": "Issuer has periodic-report history (10-Q, 2008-05-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1066923/000121390025115905/ea0266996-424b3_future.htm"
+  },
+  "0001129928:0001104659-25-119726": {
+    "disposition": "rejected",
+    "filed": "2025-12-09",
+    "reason": "Issuer has periodic-report history (20-F, 2002-06-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1129928/000110465925119726/tm2533062d1_424b3.htm"
+  },
+  "0001139685:0001213900-26-018039": {
+    "disposition": "rejected",
+    "filed": "2026-02-18",
+    "reason": "Direct listing/resale is outside the fresh underwritten IPO scope.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1139685/000121390026018039/ea0277459-424b3_2020bio.htm"
+  },
+  "0001139685:0001213900-26-043007": {
+    "disposition": "rejected",
+    "filed": "2026-04-13",
+    "reason": "Issuer has periodic-report history (10-K, 2026-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1139685/000121390026043007/ea0286101-424b3_2020bio.htm"
+  },
+  "0001139685:0001213900-26-043009": {
+    "disposition": "rejected",
+    "filed": "2026-04-13",
+    "reason": "Issuer has periodic-report history (10-K, 2026-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1139685/000121390026043009/ea0286113-424b3_2020bio.htm"
+  },
+  "0001141284:0001213900-25-064466": {
+    "disposition": "rejected",
+    "filed": "2025-07-16",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141284/000121390025064466/ea0248965-424b3_actelis.htm"
+  },
+  "0001141284:0001213900-25-116117": {
+    "disposition": "rejected",
+    "filed": "2025-11-28",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141284/000121390025116117/ea0267559-424b3_actelis.htm"
+  },
+  "0001141284:0001213900-25-121254": {
+    "disposition": "rejected",
+    "filed": "2025-12-12",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141284/000121390025121254/ea0269268-424b3_actelis.htm"
+  },
   "0001141284:0001213900-25-123588": {
     "disposition": "rejected",
     "filed": "2025-12-19",
     "reason": "Issuer has periodic-report history (10-Q, 2022-06-22); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1141284/000121390025123588/ea0270218-424b4_actelis.htm"
   },
+  "0001141284:0001213900-26-076180": {
+    "disposition": "rejected",
+    "filed": "2026-07-08",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141284/000121390026076180/ea0297126-424b3_actelis.htm"
+  },
+  "0001206264:0001206264-26-000089": {
+    "disposition": "rejected",
+    "filed": "2026-07-09",
+    "reason": "Issuer has periodic-report history (10-K, 2004-03-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1206264/000120626426000089/sgi424b3.htm"
+  },
+  "0001211805:0001493152-26-037383": {
+    "disposition": "rejected",
+    "filed": "2026-08-12",
+    "reason": "Issuer has periodic-report history (10-Q, 2008-05-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226037383/form424b3.htm"
+  },
   "0001263364:0001493152-26-032040": {
     "disposition": "rejected",
     "filed": "2026-07-06",
     "reason": "Issuer has periodic-report history (10-Q, 2008-05-20); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1263364/000149315226032040/form424b4.htm"
+  },
+  "0001263364:0001641172-25-022707": {
+    "disposition": "rejected",
+    "filed": "2025-08-08",
+    "reason": "Issuer has periodic-report history (10-Q, 2008-05-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1263364/000164117225022707/form424b3.htm"
+  },
+  "0001331520:0001331520-26-000045": {
+    "disposition": "rejected",
+    "filed": "2026-01-30",
+    "reason": "Issuer has periodic-report history (10-Q, 2006-08-09); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1331520/000133152026000045/homb424b3.htm"
+  },
+  "0001355848:0001683168-25-009030": {
+    "disposition": "rejected",
+    "filed": "2025-12-10",
+    "reason": "Issuer has periodic-report history (10-Q, 2011-05-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1355848/000168316825009030/kartoon_424b3.htm"
+  },
+  "0001356115:0001437749-25-001494": {
+    "disposition": "rejected",
+    "filed": "2025-01-21",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1356115/000143774925001494/nexsof20250120_424b3.htm"
+  },
+  "0001419275:0001185185-25-000789": {
+    "disposition": "rejected",
+    "filed": "2025-07-16",
+    "reason": "Issuer has periodic-report history (10-Q, 2009-06-05); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1419275/000118518525000789/rvyl424b1071525.htm"
+  },
+  "0001419275:0001185185-26-000560": {
+    "disposition": "rejected",
+    "filed": "2026-02-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2009-06-05); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1419275/000118518526000560/ryvyl424b3021026.htm"
   },
   "0001434524:0001104659-25-081941": {
     "disposition": "rejected",
@@ -35,11 +167,47 @@
     "reason": "Issuer has periodic-report history (10-Q, 2010-11-12); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1477960/000147793225000414/cbbb_424b4.htm"
   },
+  "0001505497:0001021771-25-000152": {
+    "disposition": "rejected",
+    "filed": "2025-12-12",
+    "reason": "Issuer has periodic-report history (10-Q, 2011-08-17); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1505497/000102177125000152/prospectus.htm"
+  },
   "0001505497:0001493152-26-006580": {
     "disposition": "rejected",
     "filed": "2026-02-13",
     "reason": "Issuer has periodic-report history (10-Q, 2011-08-17); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1505497/000149315226006580/form424b4.htm"
+  },
+  "0001506983:0001493152-25-020253": {
+    "disposition": "rejected",
+    "filed": "2025-10-30",
+    "reason": "Issuer has periodic-report history (10-Q, 2011-12-29); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1506983/000149315225020253/form424b3.htm"
+  },
+  "0001506983:0001493152-26-003822": {
+    "disposition": "rejected",
+    "filed": "2026-01-27",
+    "reason": "Issuer has periodic-report history (10-Q, 2011-12-29); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1506983/000149315226003822/form424b3.htm"
+  },
+  "0001513525:0001213900-24-113730": {
+    "disposition": "rejected",
+    "filed": "2024-12-31",
+    "reason": "Issuer has periodic-report history (10-Q, 2018-09-10); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1513525/000121390024113730/ea0226362-424b3_adialpharma.htm"
+  },
+  "0001518461:0001493152-26-000416": {
+    "disposition": "rejected",
+    "filed": "2026-01-05",
+    "reason": "Issuer has periodic-report history (10-Q, 2011-08-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1518461/000149315226000416/form424b3.htm"
+  },
+  "0001518461:0001493152-26-000417": {
+    "disposition": "rejected",
+    "filed": "2026-01-05",
+    "reason": "Issuer has periodic-report history (10-Q, 2011-08-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1518461/000149315226000417/form424b3.htm"
   },
   "0001527613:0001493152-26-029327": {
     "disposition": "rejected",
@@ -53,11 +221,47 @@
     "reason": "Issuer has periodic-report history (10-K, 2013-03-27); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1537435/000153743525000095/prospectus.htm"
   },
+  "0001537435:0001537435-26-000079": {
+    "disposition": "rejected",
+    "filed": "2026-09-04",
+    "reason": "Issuer has periodic-report history (10-K, 2013-03-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1537435/000153743526000079/form424b3resaleregistratio.htm"
+  },
   "0001546296:0001437749-26-027508": {
     "disposition": "rejected",
     "filed": "2026-08-13",
     "reason": "Issuer has periodic-report history (10-K, 2013-04-01); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926027508/ipdn20260812_424b4.htm"
+  },
+  "0001553788:0001731122-26-000006": {
+    "disposition": "rejected",
+    "filed": "2026-01-02",
+    "reason": "Issuer has periodic-report history (10-K, 2013-04-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226000006/e7159_424b3.htm"
+  },
+  "0001553788:0001731122-26-000016": {
+    "disposition": "rejected",
+    "filed": "2026-01-06",
+    "reason": "Issuer has periodic-report history (10-K, 2013-04-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226000016/e7177_424b3.htm"
+  },
+  "0001553788:0001731122-26-000894": {
+    "disposition": "rejected",
+    "filed": "2026-06-26",
+    "reason": "Issuer has periodic-report history (10-K, 2013-04-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226000894/e7743_424b3.htm"
+  },
+  "0001553788:0001731122-26-001169": {
+    "disposition": "rejected",
+    "filed": "2026-08-28",
+    "reason": "Issuer has periodic-report history (10-K, 2013-04-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226001169/e7893_424b3.htm"
+  },
+  "0001553788:0001731122-26-001401": {
+    "disposition": "rejected",
+    "filed": "2026-11-04",
+    "reason": "Issuer has periodic-report history (10-K, 2013-04-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226001401/e8036_424b3.htm"
   },
   "0001554818:0001683168-26-003222": {
     "disposition": "rejected",
@@ -71,11 +275,35 @@
     "reason": "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1554818/000168316826009591/auddia_424b4.htm"
   },
+  "0001560293:0001213900-25-032564": {
+    "disposition": "rejected",
+    "filed": "2025-04-16",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-09); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1560293/000121390025032564/ea0238495-424b3_tenon.htm"
+  },
   "0001560293:0001213900-26-073848": {
     "disposition": "rejected",
     "filed": "2026-06-30",
     "reason": "Issuer has periodic-report history (10-Q, 2022-06-09); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1560293/000121390026073848/ea0296419-424b4_tenon.htm"
+  },
+  "0001560293:0001213900-26-097777": {
+    "disposition": "rejected",
+    "filed": "2026-09-08",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-09); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1560293/000121390026097777/ea0304650-424b3_tenon.htm"
+  },
+  "0001560293:0001213900-26-108484": {
+    "disposition": "rejected",
+    "filed": "2026-10-09",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-09); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1560293/000121390026108484/ea0308193-424b3_tenon.htm"
+  },
+  "0001560293:0001213900-26-130975": {
+    "disposition": "rejected",
+    "filed": "2026-12-18",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-09); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1560293/000121390026130975/ea0316022-424b3_tenon.htm"
   },
   "0001562733:0001213900-25-080764": {
     "disposition": "rejected",
@@ -83,11 +311,185 @@
     "reason": "Issuer has periodic-report history (10-K, 2013-10-28); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1562733/000121390025080764/ea0240711-04.htm"
   },
+  "0001574235:0001140361-25-018196": {
+    "disposition": "rejected",
+    "filed": "2025-05-09",
+    "reason": "Issuer has periodic-report history (10-K, 2014-06-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1574235/000114036125018196/ny20040458x4_424b3.htm"
+  },
+  "0001574235:0001493152-26-044349": {
+    "disposition": "rejected",
+    "filed": "2026-09-25",
+    "reason": "Issuer has periodic-report history (10-K, 2014-06-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1574235/000149315226044349/form424b3.htm"
+  },
+  "0001582554:0001641172-25-006688": {
+    "disposition": "rejected",
+    "filed": "2025-04-29",
+    "reason": "Issuer has periodic-report history (10-Q, 2014-05-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1582554/000164117225006688/form424b3.htm"
+  },
+  "0001584371:0001213900-25-062430": {
+    "disposition": "rejected",
+    "filed": "2025-07-09",
+    "reason": "Issuer has periodic-report history (20-F, 2022-04-01); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1584371/000121390025062430/ea0248113-03.htm"
+  },
+  "0001584371:0001213900-25-064771": {
+    "disposition": "rejected",
+    "filed": "2025-07-16",
+    "reason": "Issuer has periodic-report history (20-F, 2022-04-01); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1584371/000121390025064771/ea0249202-01.htm"
+  },
+  "0001584371:0001213900-25-067893": {
+    "disposition": "rejected",
+    "filed": "2025-07-28",
+    "reason": "Issuer has periodic-report history (20-F, 2022-04-01); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1584371/000121390025067893/ea0249202-02.htm"
+  },
   "0001590418:0001683168-26-004516": {
     "disposition": "rejected",
     "filed": "2026-06-04",
     "reason": "Issuer has periodic-report history (10-K, 2014-06-30); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1590418/000168316826004516/focus_424b4.htm"
+  },
+  "0001590715:0001477932-25-008433": {
+    "disposition": "rejected",
+    "filed": "2025-11-18",
+    "reason": "Issuer has periodic-report history (10-Q, 2014-08-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1590715/000147793225008433/arec_434b3.htm"
+  },
+  "0001595248:0001437749-25-020658": {
+    "disposition": "rejected",
+    "filed": "2025-06-17",
+    "reason": "Issuer has periodic-report history (10-Q, 2017-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1595248/000143774925020658/gnpx20250613_424b3.htm"
+  },
+  "0001595248:0001437749-25-029180": {
+    "disposition": "rejected",
+    "filed": "2025-09-16",
+    "reason": "Issuer has periodic-report history (10-Q, 2017-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1595248/000143774925029180/gnpx20250912_424b3.htm"
+  },
+  "0001595248:0001437749-25-037737": {
+    "disposition": "rejected",
+    "filed": "2025-12-12",
+    "reason": "Issuer has periodic-report history (10-Q, 2017-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1595248/000143774925037737/gnpx20251208_424b3.htm"
+  },
+  "0001595353:0001493152-26-027645": {
+    "disposition": "rejected",
+    "filed": "2026-06-08",
+    "reason": "Issuer has periodic-report history (20-F, 2015-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1595353/000149315226027645/form424b3.htm"
+  },
+  "0001602409:0001520138-26-000247": {
+    "disposition": "rejected",
+    "filed": "2026-06-22",
+    "reason": "Issuer has periodic-report history (10-Q, 2014-07-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1602409/000152013826000247/fngr_424b3.htm"
+  },
+  "0001605331:0001663577-26-000102": {
+    "disposition": "rejected",
+    "filed": "2026-04-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2015-04-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1605331/000166357726000102/aera_424b3.htm"
+  },
+  "0001605888:0001213900-25-121710": {
+    "disposition": "rejected",
+    "filed": "2025-12-15",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1605888/000121390025121710/ea0269445-424b3_atlantic.htm"
+  },
+  "0001605888:0001213900-26-039326": {
+    "disposition": "rejected",
+    "filed": "2026-04-02",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1605888/000121390026039326/ea0284853-424b3_atlantic.htm"
+  },
+  "0001605888:0001213900-26-041282": {
+    "disposition": "rejected",
+    "filed": "2026-04-08",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1605888/000121390026041282/ea0285516-424b3_atlantic.htm"
+  },
+  "0001605888:0001213900-26-061540": {
+    "disposition": "rejected",
+    "filed": "2026-05-27",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1605888/000121390026061540/ea0291626-424b3_atlantic.htm"
+  },
+  "0001605888:0001213900-26-071365": {
+    "disposition": "rejected",
+    "filed": "2026-06-24",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1605888/000121390026071365/ea0295710-424b3_atlantic.htm"
+  },
+  "0001605888:0001213900-26-075040": {
+    "disposition": "rejected",
+    "filed": "2026-07-02",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1605888/000121390026075040/ea0296098-424b3_atlantic.htm"
+  },
+  "0001611746:0001213900-25-066094": {
+    "disposition": "rejected",
+    "filed": "2025-07-21",
+    "reason": "Issuer has periodic-report history (20-F, 2017-05-01); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1611746/000121390025066094/ea0249647-424b3_scisparc.htm"
+  },
+  "0001611747:0001213900-25-023527": {
+    "disposition": "rejected",
+    "filed": "2025-03-13",
+    "reason": "Issuer has periodic-report history (20-F, 2016-04-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1611747/000121390025023527/ea0234270-424b3_scinai.htm"
+  },
+  "0001611747:0001213900-25-096284": {
+    "disposition": "rejected",
+    "filed": "2025-10-06",
+    "reason": "Issuer has periodic-report history (20-F, 2016-04-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1611747/000121390025096284/ea0260364-424b3_scinai.htm"
+  },
+  "0001622345:0001493152-26-036678": {
+    "disposition": "rejected",
+    "filed": "2026-08-07",
+    "reason": "Issuer has periodic-report history (10-K, 2017-03-10); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1622345/000149315226036678/form424b3.htm"
+  },
+  "0001622345:0001493152-26-044404": {
+    "disposition": "rejected",
+    "filed": "2026-09-28",
+    "reason": "Issuer has periodic-report history (10-K, 2017-03-10); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1622345/000149315226044404/form424b3.htm"
+  },
+  "0001624512:0001104659-25-039441": {
+    "disposition": "rejected",
+    "filed": "2025-04-25",
+    "reason": "Issuer has periodic-report history (10-Q, 2017-05-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1624512/000110465925039441/tm2511536d3_424b3.htm"
+  },
+  "0001624512:0001213900-26-122783": {
+    "disposition": "rejected",
+    "filed": "2026-11-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2017-05-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1624512/000121390026122783/ea0313154-424b3_boxlight.htm"
+  },
+  "0001630212:0001213900-26-045689": {
+    "disposition": "rejected",
+    "filed": "2026-04-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2015-05-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1630212/000121390026045689/ea0286899-424b3_avalon.htm"
+  },
+  "0001630212:0001213900-26-101506": {
+    "disposition": "rejected",
+    "filed": "2026-09-18",
+    "reason": "Issuer has periodic-report history (10-Q, 2015-05-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1630212/000121390026101506/ea0305870-424b3_change.htm"
+  },
+  "0001630212:0001213900-26-130183": {
+    "disposition": "rejected",
+    "filed": "2026-12-16",
+    "reason": "Issuer has periodic-report history (10-Q, 2015-05-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1630212/000121390026130183/ea0315443-424b3_change.htm"
   },
   "0001635077:0001683168-25-000389": {
     "disposition": "rejected",
@@ -101,11 +503,35 @@
     "reason": "Issuer has periodic-report history (10-K, 2017-12-26); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1644903/000143774925038711/ycbd20251222_424b4.htm"
   },
+  "0001644903:0001437749-26-001272": {
+    "disposition": "rejected",
+    "filed": "2026-01-14",
+    "reason": "Issuer has periodic-report history (10-K, 2017-12-26); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1644903/000143774926001272/ycbd20260114_424b3.htm"
+  },
   "0001644903:0001437749-26-006933": {
     "disposition": "rejected",
     "filed": "2026-03-04",
     "reason": "Issuer has periodic-report history (10-K, 2017-12-26); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1644903/000143774926006933/ycbd20260303_424b4.htm"
+  },
+  "0001658678:0001213900-26-088766": {
+    "disposition": "rejected",
+    "filed": "2026-08-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2026-08-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1658678/000121390026088766/ea0301957-424b3_biostem.htm"
+  },
+  "0001658678:0001213900-26-104736": {
+    "disposition": "rejected",
+    "filed": "2026-09-29",
+    "reason": "Issuer has periodic-report history (10-Q, 2026-08-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1658678/000121390026104736/ea0306902-424b3_biostem.htm"
+  },
+  "0001658678:0001213900-26-109034": {
+    "disposition": "rejected",
+    "filed": "2026-10-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2026-08-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1658678/000121390026109034/ea0308412-424b3_biostem.htm"
   },
   "0001659617:0001437749-25-020979": {
     "disposition": "rejected",
@@ -118,6 +544,12 @@
     "filed": "2025-02-18",
     "reason": "Issuer has periodic-report history (10-Q, 2021-06-28); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1668010/000149315225007124/form424b4.htm"
+  },
+  "0001680048:0001104659-25-030657": {
+    "disposition": "rejected",
+    "filed": "2025-04-01",
+    "reason": "Issuer has periodic-report history (10-Q, 2016-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1680048/000110465925030657/tm2510938d2_424b3.htm"
   },
   "0001680048:0001410578-25-000085": {
     "disposition": "rejected",
@@ -136,6 +568,30 @@
     "filed": "2026-01-12",
     "reason": "Issuer has periodic-report history (20-F, 2017-05-15); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1684688/000149315226001253/form424b4.htm"
+  },
+  "0001692415:0001493152-26-055164": {
+    "disposition": "rejected",
+    "filed": "2026-12-03",
+    "reason": "Issuer has periodic-report history (10-Q, 2017-08-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1692415/000149315226055164/form424b3.htm"
+  },
+  "0001701478:0001493152-25-002229": {
+    "disposition": "rejected",
+    "filed": "2025-01-14",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-08-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1701478/000149315225002229/form424b3.htm"
+  },
+  "0001701478:0001493152-25-011367": {
+    "disposition": "rejected",
+    "filed": "2025-07-24",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-08-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1701478/000149315225011367/form424b3.htm"
+  },
+  "0001701478:0001493152-25-027900": {
+    "disposition": "rejected",
+    "filed": "2025-12-16",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-08-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1701478/000149315225027900/form424b3.htm"
   },
   "0001705402:0001213900-25-019795": {
     "disposition": "rejected",
@@ -161,11 +617,143 @@
     "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226029206/form424b4.htm"
   },
+  "0001712762:0001493152-26-041786": {
+    "disposition": "rejected",
+    "filed": "2026-09-08",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226041786/form424b3.htm"
+  },
+  "0001712762:0001641172-25-005598": {
+    "disposition": "rejected",
+    "filed": "2025-04-22",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1712762/000164117225005598/form424b3.htm"
+  },
   "0001712762:0001641172-25-008977": {
     "disposition": "rejected",
     "filed": "2025-05-07",
     "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1712762/000164117225008977/form424b4.htm"
+  },
+  "0001713210:0001641172-25-005683": {
+    "disposition": "rejected",
+    "filed": "2025-04-22",
+    "reason": "Issuer has periodic-report history (10-Q, 2017-11-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1713210/000164117225005683/form424b3.htm"
+  },
+  "0001713863:0001213900-25-013577": {
+    "disposition": "rejected",
+    "filed": "2025-02-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2018-03-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1713863/000121390025013577/ea0216930-09.htm"
+  },
+  "0001716166:0001493152-25-004472": {
+    "disposition": "rejected",
+    "filed": "2025-01-31",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315225004472/form424b1.htm"
+  },
+  "0001716166:0001493152-26-002251": {
+    "disposition": "rejected",
+    "filed": "2026-01-14",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226002251/form424b3.htm"
+  },
+  "0001716166:0001493152-26-022022": {
+    "disposition": "rejected",
+    "filed": "2026-05-08",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226022022/form424b3.htm"
+  },
+  "0001727255:0001683168-25-002198": {
+    "disposition": "rejected",
+    "filed": "2025-04-02",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1727255/000168316825002198/chilean_424b3.htm"
+  },
+  "0001727255:0001683168-25-003729": {
+    "disposition": "rejected",
+    "filed": "2025-05-15",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1727255/000168316825003729/chilean_424b3.htm"
+  },
+  "0001727255:0001683168-25-006121": {
+    "disposition": "rejected",
+    "filed": "2025-08-14",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1727255/000168316825006121/chilean_424b3.htm"
+  },
+  "0001727255:0001683168-25-008817": {
+    "disposition": "rejected",
+    "filed": "2025-12-02",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1727255/000168316825008817/chilean_424b3.htm"
+  },
+  "0001727255:0001683168-26-002527": {
+    "disposition": "rejected",
+    "filed": "2026-03-31",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1727255/000168316826002527/chilean_424b3.htm"
+  },
+  "0001727255:0001683168-26-004210": {
+    "disposition": "rejected",
+    "filed": "2026-05-21",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1727255/000168316826004210/chilean_424b3.htm"
+  },
+  "0001727255:0001683168-26-007027": {
+    "disposition": "rejected",
+    "filed": "2026-09-09",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1727255/000168316826007027/chilean_424b3.htm"
+  },
+  "0001729637:0001477932-26-000815": {
+    "disposition": "rejected",
+    "filed": "2026-02-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2019-04-05); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1729637/000147793226000815/karx_424b3.htm"
+  },
+  "0001730773:0001493152-24-052347": {
+    "disposition": "rejected",
+    "filed": "2024-12-30",
+    "reason": "Issuer has periodic-report history (10-Q, 2018-05-01); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730773/000149315224052347/form424b3.htm"
+  },
+  "0001736243:0001104659-25-054303": {
+    "disposition": "rejected",
+    "filed": "2025-05-29",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-08-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736243/000110465925054303/tm2515596-3_424b3.htm"
+  },
+  "0001736243:0001104659-25-109289": {
+    "disposition": "rejected",
+    "filed": "2025-11-10",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-08-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736243/000110465925109289/tm2528937d2_424b3.htm"
+  },
+  "0001736243:0001104659-26-013390": {
+    "disposition": "rejected",
+    "filed": "2026-02-11",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-08-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736243/000110465926013390/tm264593-3_424b3.htm"
+  },
+  "0001736243:0001104659-26-059296": {
+    "disposition": "rejected",
+    "filed": "2026-05-12",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-08-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736243/000110465926059296/tm2611792d6_424b3.htm"
+  },
+  "0001736243:0001104659-26-059298": {
+    "disposition": "rejected",
+    "filed": "2026-05-12",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-08-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736243/000110465926059298/tm2611792d5_424b3.htm"
+  },
+  "0001736243:0001104659-26-108599": {
+    "disposition": "rejected",
+    "filed": "2026-09-17",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-08-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736243/000110465926108599/tm2624622-3_424b3.htm"
   },
   "0001737995:0001493152-25-004100": {
     "disposition": "rejected",
@@ -173,11 +761,29 @@
     "reason": "Issuer has periodic-report history (10-Q, 2022-05-25); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1737995/000149315225004100/form424b4.htm"
   },
+  "0001737995:0001493152-26-002046": {
+    "disposition": "rejected",
+    "filed": "2026-01-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1737995/000149315226002046/form424b3.htm"
+  },
   "0001741534:0001104659-26-012910": {
     "disposition": "rejected",
     "filed": "2026-02-11",
     "reason": "Issuer has periodic-report history (20-F, 2019-04-26); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1741534/000110465926012910/mdjh-20250630x424b4.htm"
+  },
+  "0001747777:0001628280-25-001841": {
+    "disposition": "rejected",
+    "filed": "2025-01-17",
+    "reason": "Issuer has periodic-report history (10-Q, 2018-11-07); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1747777/000162828025001841/otf-424b3.htm"
+  },
+  "0001755058:0001213900-25-051560": {
+    "disposition": "rejected",
+    "filed": "2025-06-05",
+    "reason": "Issuer has periodic-report history (20-F, 2019-12-02); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1755058/000121390025051560/ea0244868-424b3_atifhold.htm"
   },
   "0001756064:0001493152-26-004930": {
     "disposition": "rejected",
@@ -197,11 +803,71 @@
     "reason": "Issuer has periodic-report history (10-K, 2026-03-31); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226055572/form424b4.htm"
   },
+  "0001757499:0001493152-25-003508": {
+    "disposition": "rejected",
+    "filed": "2025-01-24",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1757499/000149315225003508/form424b3.htm"
+  },
+  "0001757499:0001493152-25-010109": {
+    "disposition": "rejected",
+    "filed": "2025-03-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1757499/000149315225010109/form424b3.htm"
+  },
+  "0001757499:0001493152-26-009302": {
+    "disposition": "rejected",
+    "filed": "2026-03-09",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1757499/000149315226009302/form424b3.htm"
+  },
   "0001759136:0001731122-26-000275": {
     "disposition": "rejected",
     "filed": "2026-02-23",
     "reason": "Issuer has periodic-report history (20-F, 2020-05-11); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1759136/000173112226000275/e7353_424b4.htm"
+  },
+  "0001775194:0001477932-25-007992": {
+    "disposition": "rejected",
+    "filed": "2025-11-10",
+    "reason": "Issuer has periodic-report history (10-K, 2021-09-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793225007992/upxi_424b3.htm"
+  },
+  "0001775194:0001477932-25-007993": {
+    "disposition": "rejected",
+    "filed": "2025-11-10",
+    "reason": "Issuer has periodic-report history (10-K, 2021-09-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793225007993/upxi_424b3.htm"
+  },
+  "0001775194:0001477932-25-008833": {
+    "disposition": "rejected",
+    "filed": "2025-12-08",
+    "reason": "Issuer has periodic-report history (10-K, 2021-09-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793225008833/upxi_424b3.htm"
+  },
+  "0001775194:0001477932-26-004358": {
+    "disposition": "rejected",
+    "filed": "2026-07-16",
+    "reason": "Issuer has periodic-report history (10-K, 2021-09-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226004358/upxi_424b3.htm"
+  },
+  "0001781397:0001213900-25-114196": {
+    "disposition": "rejected",
+    "filed": "2025-11-24",
+    "reason": "Issuer has periodic-report history (20-F, 2021-12-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1781397/000121390025114196/ea0266876-424b3_epicquest.htm"
+  },
+  "0001781397:0001213900-26-068356": {
+    "disposition": "rejected",
+    "filed": "2026-06-12",
+    "reason": "Issuer has periodic-report history (20-F, 2021-12-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1781397/000121390026068356/ea0293865-424b3_epicquest.htm"
+  },
+  "0001783036:0001213900-25-086600": {
+    "disposition": "rejected",
+    "filed": "2025-09-10",
+    "reason": "Issuer has periodic-report history (20-F, 2021-05-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783036/000121390025086600/ea0226019-15.htm"
   },
   "0001785566:0001213900-26-063256": {
     "disposition": "rejected",
@@ -209,11 +875,41 @@
     "reason": "Issuer has periodic-report history (20-F, 2020-05-08); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1785566/000121390026063256/ea0292844-424b4_zhongchao.htm"
   },
+  "0001786318:0001493152-26-004764": {
+    "disposition": "rejected",
+    "filed": "2026-02-02",
+    "reason": "Resale prospectus for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1786318/000149315226004764/form424b3.htm"
+  },
+  "0001786318:0001493152-26-006610": {
+    "disposition": "rejected",
+    "filed": "2026-02-13",
+    "reason": "Resale prospectus for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1786318/000149315226006610/form424b3.htm"
+  },
+  "0001787297:0001140361-26-039280": {
+    "disposition": "rejected",
+    "filed": "2026-10-09",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-05-11); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126039280/ny20077915x14_424b3.htm"
+  },
+  "0001787297:0001193125-26-482852": {
+    "disposition": "rejected",
+    "filed": "2026-12-01",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-05-11); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526482852/d191677d424b3.htm"
+  },
   "0001787803:0001493152-26-003788": {
     "disposition": "rejected",
     "filed": "2026-01-27",
     "reason": "Issuer has periodic-report history (20-F, 2021-06-30); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1787803/000149315226003788/form424b4.htm"
+  },
+  "0001793895:0001731122-26-000591": {
+    "disposition": "rejected",
+    "filed": "2026-04-17",
+    "reason": "Issuer has periodic-report history (20-F, 2024-05-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1793895/000173112226000591/e7431_424b3.htm"
   },
   "0001794546:0000950170-25-098125": {
     "disposition": "review",
@@ -221,11 +917,95 @@
     "reason": "A current or appointed Transhare/VStock transfer-agent role was not confirmed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1794546/000095017025098125/carl_-_424b4_-_july_2025.htm"
   },
+  "0001795091:0001213900-25-080378": {
+    "disposition": "rejected",
+    "filed": "2025-08-25",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-05-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1795091/000121390025080378/ea0254074-424b3_ostherap.htm"
+  },
   "0001796949:0001683168-26-000711": {
     "disposition": "rejected",
     "filed": "2026-02-03",
     "reason": "Issuer has periodic-report history (10-Q, 2020-10-16); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1796949/000168316826000711/genflat_424b4.htm"
+  },
+  "0001802450:0000950170-25-075160": {
+    "disposition": "rejected",
+    "filed": "2025-05-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000095017025075160/333-279958_424b3_no.15.htm"
+  },
+  "0001802450:0000950170-25-075161": {
+    "disposition": "rejected",
+    "filed": "2025-05-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000095017025075161/333-268616_424b3_no.26.htm"
+  },
+  "0001802450:0000950170-25-075162": {
+    "disposition": "rejected",
+    "filed": "2025-05-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000095017025075162/333-269346_424b3_no.28.htm"
+  },
+  "0001802450:0000950170-25-075163": {
+    "disposition": "rejected",
+    "filed": "2025-05-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000095017025075163/333-265953_424b3_no.33.htm"
+  },
+  "0001802450:0001193125-25-288187": {
+    "disposition": "rejected",
+    "filed": "2025-11-19",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000119312525288187/333-269346_424b3_no.47.htm"
+  },
+  "0001802450:0001193125-25-288193": {
+    "disposition": "rejected",
+    "filed": "2025-11-19",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000119312525288193/333-279958_424b3_no.34.htm"
+  },
+  "0001802450:0001193125-25-288199": {
+    "disposition": "rejected",
+    "filed": "2025-11-19",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000119312525288199/333-268616_424b3_no.45.htm"
+  },
+  "0001802450:0001193125-25-288204": {
+    "disposition": "rejected",
+    "filed": "2025-11-19",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000119312525288204/333-265953_424b3_no.52.htm"
+  },
+  "0001802450:0001802450-25-000018": {
+    "disposition": "rejected",
+    "filed": "2025-08-14",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000180245025000018/333-265953_424b3_no.40.htm"
+  },
+  "0001802450:0001802450-25-000019": {
+    "disposition": "rejected",
+    "filed": "2025-08-14",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000180245025000019/333-279958_424b3_no.22.htm"
+  },
+  "0001802450:0001802450-25-000020": {
+    "disposition": "rejected",
+    "filed": "2025-08-14",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000180245025000020/333-268616_424b3_no.33.htm"
+  },
+  "0001802450:0001802450-25-000021": {
+    "disposition": "rejected",
+    "filed": "2025-08-14",
+    "reason": "Issuer has periodic-report history (10-Q, 2020-09-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802450/000180245025000021/333-269346_424b3_no.35.htm"
+  },
+  "0001812727:0001493152-25-012695": {
+    "disposition": "rejected",
+    "filed": "2025-09-05",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315225012695/form424b3.htm"
   },
   "0001812727:0001493152-26-004162": {
     "disposition": "rejected",
@@ -233,11 +1013,35 @@
     "reason": "Issuer has periodic-report history (10-K, 2021-03-24); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315226004162/form424b4.htm"
   },
+  "0001812727:0001493152-26-019587": {
+    "disposition": "rejected",
+    "filed": "2026-04-29",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315226019587/form424b3.htm"
+  },
+  "0001812727:0001493152-26-044088": {
+    "disposition": "rejected",
+    "filed": "2026-09-24",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315226044088/form424b3.htm"
+  },
+  "0001812727:0001641172-25-017847": {
+    "disposition": "rejected",
+    "filed": "2025-07-03",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1812727/000164117225017847/form424b3.htm"
+  },
   "0001814215:0001193125-25-204920": {
     "disposition": "rejected",
     "filed": "2025-09-16",
     "reason": "Issuer has periodic-report history (10-Q, 2020-10-16); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1814215/000119312525204920/buru_s-1_primary_-_sept2.htm"
+  },
+  "0001816319:0001213900-25-023079": {
+    "disposition": "rejected",
+    "filed": "2025-03-12",
+    "reason": "Issuer has periodic-report history (20-F, 2022-09-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816319/000121390025023079/ea0234031-424b3_lytustech.htm"
   },
   "0001816815:0001493152-25-010708": {
     "disposition": "rejected",
@@ -257,6 +1061,30 @@
     "reason": "Issuer has periodic-report history (10-Q, 2021-12-09); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1817511/000149315226006529/form424b4.htm"
   },
+  "0001817511:0001641172-25-026385": {
+    "disposition": "rejected",
+    "filed": "2025-09-03",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-12-09); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1817511/000164117225026385/form424b3.htm"
+  },
+  "0001820190:0001193125-25-221018": {
+    "disposition": "rejected",
+    "filed": "2025-09-29",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820190/000119312525221018/d53261d424b3.htm"
+  },
+  "0001820190:0001193125-25-221020": {
+    "disposition": "rejected",
+    "filed": "2025-09-29",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820190/000119312525221020/d53261d424b3.htm"
+  },
+  "0001820190:0001193125-25-221022": {
+    "disposition": "rejected",
+    "filed": "2025-09-29",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1820190/000119312525221022/d53261d424b3.htm"
+  },
   "0001825349:0001213900-25-054515": {
     "disposition": "rejected",
     "filed": "2025-06-16",
@@ -269,17 +1097,125 @@
     "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1825452/000165495425010231/onfo_424b4.htm"
   },
+  "0001825452:0001654954-26-004162": {
+    "disposition": "rejected",
+    "filed": "2026-04-30",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1825452/000165495426004162/onfo_424b3.htm"
+  },
   "0001828805:0001013762-25-003468": {
     "disposition": "rejected",
     "filed": "2025-03-27",
     "reason": "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1828805/000101376225003468/ea0235782-424b4_aeluma.htm"
   },
+  "0001828805:0001213900-25-114797": {
+    "disposition": "rejected",
+    "filed": "2025-11-25",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1828805/000121390025114797/ea0267065-424b3_aeluma.htm"
+  },
+  "0001829247:0001493152-25-025570": {
+    "disposition": "rejected",
+    "filed": "2025-12-01",
+    "reason": "Issuer has periodic-report history (10-K, 2023-04-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1829247/000149315225025570/form424b3.htm"
+  },
+  "0001829247:0001493152-26-032150": {
+    "disposition": "rejected",
+    "filed": "2026-07-06",
+    "reason": "Issuer has periodic-report history (10-K, 2023-04-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1829247/000149315226032150/form424b3.htm"
+  },
+  "0001829635:0001104659-26-085105": {
+    "disposition": "rejected",
+    "filed": "2026-07-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-08-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1829635/000110465926085105/tm2620891-1_424b3.htm"
+  },
+  "0001829635:0001104659-26-085107": {
+    "disposition": "rejected",
+    "filed": "2026-07-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-08-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1829635/000110465926085107/tm2620891d2_424b3.htm"
+  },
+  "0001831868:0001213900-25-048983": {
+    "disposition": "rejected",
+    "filed": "2025-05-29",
+    "reason": "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1831868/000121390025048983/ea0243562-424b3_seastar.htm"
+  },
   "0001831868:0001213900-25-056444": {
     "disposition": "rejected",
     "filed": "2025-06-23",
     "reason": "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1831868/000121390025056444/ea0246488-424b4_seastar.htm"
+  },
+  "0001832483:0001213900-25-001710": {
+    "disposition": "rejected",
+    "filed": "2025-01-07",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832483/000121390025001710/ea022707801-424b3_serve.htm"
+  },
+  "0001832483:0001213900-25-001712": {
+    "disposition": "rejected",
+    "filed": "2025-01-07",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832483/000121390025001712/ea022707802-424b3_serve.htm"
+  },
+  "0001832483:0001213900-25-001716": {
+    "disposition": "rejected",
+    "filed": "2025-01-07",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832483/000121390025001716/ea022707803-424b3_serve.htm"
+  },
+  "0001832487:0001437749-25-013063": {
+    "disposition": "rejected",
+    "filed": "2025-04-25",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774925013063/guer20250424e_424b3.htm"
+  },
+  "0001832487:0001437749-25-013065": {
+    "disposition": "rejected",
+    "filed": "2025-04-25",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774925013065/guer20250424d_424b3.htm"
+  },
+  "0001832487:0001437749-25-013068": {
+    "disposition": "rejected",
+    "filed": "2025-04-25",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774925013068/guer20250424c_424b3.htm"
+  },
+  "0001832487:0001437749-25-013078": {
+    "disposition": "rejected",
+    "filed": "2025-04-25",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774925013078/guer20250424_424b3.htm"
+  },
+  "0001832487:0001437749-26-015874": {
+    "disposition": "rejected",
+    "filed": "2026-05-08",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926015874/guer20260507e_424b3.htm"
+  },
+  "0001832487:0001437749-26-015876": {
+    "disposition": "rejected",
+    "filed": "2026-05-08",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926015876/guer20260507d_424b3.htm"
+  },
+  "0001832487:0001437749-26-015878": {
+    "disposition": "rejected",
+    "filed": "2026-05-08",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926015878/guer20260507c_424b3.htm"
+  },
+  "0001832487:0001437749-26-015880": {
+    "disposition": "rejected",
+    "filed": "2026-05-08",
+    "reason": "Issuer has periodic-report history (10-K, 2021-04-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926015880/guer20260507_424b3.htm"
   },
   "0001832487:0001437749-26-038931": {
     "disposition": "rejected",
@@ -293,6 +1229,36 @@
     "reason": "Issuer has periodic-report history (10-Q, 2021-11-23); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025044095/ea0242427-424b4_health.htm"
   },
+  "0001839285:0001213900-25-114840": {
+    "disposition": "rejected",
+    "filed": "2025-11-25",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025114840/ea0267287-424b3_healthcare.htm"
+  },
+  "0001839285:0001213900-26-078700": {
+    "disposition": "rejected",
+    "filed": "2026-07-16",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390026078700/ea0298207-424b3_healthcare.htm"
+  },
+  "0001840425:0001213900-25-008874": {
+    "disposition": "rejected",
+    "filed": "2025-01-31",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1840425/000121390025008874/ea0228119-05.htm"
+  },
+  "0001840563:0001213900-25-117403": {
+    "disposition": "rejected",
+    "filed": "2025-12-03",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-12-11); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1840563/000121390025117403/ea026825002-424b3_pmgchold.htm"
+  },
+  "0001840563:0001213900-25-117405": {
+    "disposition": "rejected",
+    "filed": "2025-12-03",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-12-11); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1840563/000121390025117405/ea026825001-424b3_pmgchold.htm"
+  },
   "0001841330:0001213900-25-040438": {
     "disposition": "rejected",
     "filed": "2025-05-07",
@@ -305,11 +1271,53 @@
     "reason": "Issuer has periodic-report history (10-Q, 2021-11-18); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1841330/000121390025116286/ea0267809-424b4_pasithea.htm"
   },
+  "0001842566:0001654954-25-003986": {
+    "disposition": "rejected",
+    "filed": "2025-04-08",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-05-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842566/000165495425003986/airsp_424b3.htm"
+  },
+  "0001844417:0001213900-26-016605": {
+    "disposition": "rejected",
+    "filed": "2026-02-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-11-10); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1844417/000121390026016605/ea0269161-04.htm"
+  },
+  "0001847345:0001493152-25-002163": {
+    "disposition": "rejected",
+    "filed": "2025-01-14",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1847345/000149315225002163/form424b3.htm"
+  },
+  "0001849221:0001493152-25-013910": {
+    "disposition": "rejected",
+    "filed": "2025-09-17",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-03-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849221/000149315225013910/form424b3.htm"
+  },
   "0001852551:0001493152-25-011243": {
     "disposition": "rejected",
     "filed": "2025-07-15",
     "reason": "Issuer has periodic-report history (20-F, 2024-10-29); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1852551/000149315225011243/form424b4.htm"
+  },
+  "0001855557:0001213900-25-010694": {
+    "disposition": "rejected",
+    "filed": "2025-02-06",
+    "reason": "Issuer has periodic-report history (20-F, 2023-05-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1855557/000121390025010694/ea0229416-424b3_hongli.htm"
+  },
+  "0001857044:0001493152-26-040246": {
+    "disposition": "rejected",
+    "filed": "2026-08-26",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-06-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226040246/form424b3.htm"
+  },
+  "0001859199:0001213900-25-045993": {
+    "disposition": "rejected",
+    "filed": "2025-05-20",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-12-18); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1859199/000121390025045993/ea0242654-424b3_realpha.htm"
   },
   "0001859199:0001213900-25-065312": {
     "disposition": "rejected",
@@ -323,11 +1331,47 @@
     "reason": "Issuer has periodic-report history (10-Q, 2023-12-18); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1859199/000121390026115755/ea0306283-04.htm"
   },
+  "0001866226:0001213900-25-045271": {
+    "disposition": "rejected",
+    "filed": "2025-05-19",
+    "reason": "Issuer has periodic-report history (10-K, 2022-03-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1866226/000121390025045271/ea0218637-10.htm"
+  },
+  "0001867066:0001104659-25-084876": {
+    "disposition": "rejected",
+    "filed": "2025-08-28",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-12-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1867066/000110465925084876/tm2524202d1_424b3.htm"
+  },
+  "0001867066:0001104659-26-006235": {
+    "disposition": "rejected",
+    "filed": "2026-01-23",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-12-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1867066/000110465926006235/tm2534369d5_424b3.htm"
+  },
+  "0001867066:0001104659-26-006239": {
+    "disposition": "rejected",
+    "filed": "2026-01-23",
+    "reason": "Issuer has periodic-report history (10-Q, 2021-12-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1867066/000110465926006239/tm2534369d4_424b3.htm"
+  },
+  "0001869105:0001193125-26-221560": {
+    "disposition": "rejected",
+    "filed": "2026-05-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-05-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1869105/000119312526221560/d931875d424b3.htm"
+  },
   "0001869105:0001213900-25-062864": {
     "disposition": "rejected",
     "filed": "2025-07-10",
     "reason": "Issuer has periodic-report history (10-Q, 2024-05-15); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1869105/000121390025062864/ea0237401-11.htm"
+  },
+  "0001872302:0001213900-25-062203": {
+    "disposition": "rejected",
+    "filed": "2025-07-09",
+    "reason": "Issuer has periodic-report history (20-F, 2023-04-18); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1872302/000121390025062203/ea0248417-424b3_nano.htm"
   },
   "0001873454:0001731122-25-000554": {
     "agent": "Transhare Corporation",
@@ -340,6 +1384,48 @@
     "spac": false,
     "ticker": "RYET",
     "url": "https://www.sec.gov/Archives/edgar/data/1873454/000173112225000554/e6507_424b4.htm"
+  },
+  "0001873454:0001731122-26-000884": {
+    "disposition": "rejected",
+    "filed": "2026-06-24",
+    "reason": "Issuer has periodic-report history (20-F, 2025-07-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1873454/000173112226000884/e7737_424b3.htm"
+  },
+  "0001874252:0001213900-25-046199": {
+    "disposition": "rejected",
+    "filed": "2025-05-21",
+    "reason": "Issuer has periodic-report history (20-F, 2022-05-03); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1874252/000121390025046199/ea0242940-424b3_mainzbiomed.htm"
+  },
+  "0001874252:0001213900-25-071863": {
+    "disposition": "rejected",
+    "filed": "2025-08-05",
+    "reason": "Issuer has periodic-report history (20-F, 2022-05-03); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1874252/000121390025071863/ea0251748-424b3_mainz.htm"
+  },
+  "0001879403:0001213900-25-065175": {
+    "disposition": "rejected",
+    "filed": "2025-07-17",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1879403/000121390025065175/ea0249437-424b3_larosa.htm"
+  },
+  "0001879403:0001213900-25-079984": {
+    "disposition": "rejected",
+    "filed": "2025-08-22",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1879403/000121390025079984/ea0254189-424b3_larosa.htm"
+  },
+  "0001879403:0001213900-25-093998": {
+    "disposition": "rejected",
+    "filed": "2025-09-30",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1879403/000121390025093998/ea0259518-424b3_larosa.htm"
+  },
+  "0001881487:0000950170-25-038713": {
+    "disposition": "rejected",
+    "filed": "2025-03-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-06-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1881487/000095017025038713/form_424b3_pro._supp._no.htm"
   },
   "0001883437:0001013762-25-002304": {
     "agent": "Transhare Corporation",
@@ -358,11 +1444,47 @@
     "reason": "Superseded by later 424B4 on 2025-03-26; stale pipeline filing suppressed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1883437/000101376225002307/ea023300702-424b4_epsium.htm"
   },
+  "0001886362:0001213900-26-019014": {
+    "disposition": "rejected",
+    "filed": "2026-02-23",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-09-19); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1886362/000121390026019014/ea0277927-424b3_mobile.htm"
+  },
+  "0001888014:0001213900-25-094370": {
+    "disposition": "rejected",
+    "filed": "2025-10-01",
+    "reason": "Issuer has periodic-report history (20-F, 2022-05-02); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1888014/000121390025094370/ea0259531-424b3_akanda.htm"
+  },
+  "0001888014:0001213900-26-004092": {
+    "disposition": "rejected",
+    "filed": "2026-01-14",
+    "reason": "Issuer has periodic-report history (20-F, 2022-05-02); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1888014/000121390026004092/ea0272835-424b3_akanda.htm"
+  },
   "0001888014:0001213900-26-127410": {
     "disposition": "rejected",
     "filed": "2026-12-08",
     "reason": "Issuer has periodic-report history (20-F, 2022-05-02); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1888014/000121390026127410/ea0314639-424b4_akanda.htm"
+  },
+  "0001889123:0001213900-25-006075": {
+    "disposition": "rejected",
+    "filed": "2025-01-24",
+    "reason": "Issuer has periodic-report history (10-K, 2022-03-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1889123/000121390025006075/ea0212543-10.htm"
+  },
+  "0001891944:0001213900-25-000135": {
+    "disposition": "rejected",
+    "filed": "2025-01-02",
+    "reason": "Issuer has periodic-report history (20-F, 2024-07-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1891944/000121390025000135/ea0226580-424b3_primech.htm"
+  },
+  "0001892322:0001493152-25-013662": {
+    "disposition": "rejected",
+    "filed": "2025-09-16",
+    "reason": "Issuer has periodic-report history (10-K, 2022-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1892322/000149315225013662/form424b1.htm"
   },
   "0001892704:0001493152-26-039415": {
     "disposition": "rejected",
@@ -375,6 +1497,18 @@
     "filed": "2025-05-09",
     "reason": "Issuer has periodic-report history (10-K, 2025-04-15); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1894525/000121390025041193/ea0201124-22.htm"
+  },
+  "0001896212:0001493152-25-006960": {
+    "disposition": "rejected",
+    "filed": "2025-02-14",
+    "reason": "Issuer has periodic-report history (10-K, 2022-03-29); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000149315225006960/form424b3.htm"
+  },
+  "0001896212:0001641172-25-023191": {
+    "disposition": "rejected",
+    "filed": "2025-08-12",
+    "reason": "Issuer has periodic-report history (10-K, 2022-03-29); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1896212/000164117225023191/form424b3.htm"
   },
   "0001897245:0001493152-25-000413": {
     "disposition": "rejected",
@@ -436,6 +1570,18 @@
     "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
     "url": "https://www.sec.gov/Archives/edgar/data/1903595/000121390025021501/ea0204930-13.htm"
   },
+  "0001903595:0001213900-25-092472": {
+    "disposition": "rejected",
+    "filed": "2025-09-26",
+    "reason": "Issuer has periodic-report history (10-K, 2025-05-07); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1903595/000121390025092472/ea0258822-424b3_brag.htm"
+  },
+  "0001903595:0001213900-26-111040": {
+    "disposition": "rejected",
+    "filed": "2026-10-20",
+    "reason": "Issuer has periodic-report history (10-K, 2025-05-07); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1903595/000121390026111040/ea0308936-424b3_house.htm"
+  },
   "0001903784:0001185185-26-003448": {
     "agent": "VStock Transfer",
     "disposition": "eligible",
@@ -447,6 +1593,18 @@
     "spac": false,
     "ticker": "VOGX",
     "url": "https://www.sec.gov/Archives/edgar/data/1903784/000118518526003448/vogenx424b4081126.htm"
+  },
+  "0001903870:0001493152-26-057218": {
+    "disposition": "rejected",
+    "filed": "2026-12-17",
+    "reason": "Issuer has periodic-report history (20-F, 2023-05-01); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226057218/form424b3.htm"
+  },
+  "0001905956:0001213900-25-056759": {
+    "disposition": "rejected",
+    "filed": "2025-06-23",
+    "reason": "Issuer has periodic-report history (10-K, 2022-12-05); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1905956/000121390025056759/ea0246330-424b3_treasure.htm"
   },
   "0001912884:0001213900-25-098768": {
     "disposition": "review",
@@ -478,29 +1636,159 @@
     "reason": "Issuer has periodic-report history (20-F, 2025-12-15); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1912884/000121390026094237/ea0303554-424b4_republic.htm"
   },
+  "0001912966:0001213900-25-118362": {
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "AMEX",
+    "filed": "2025-12-04",
+    "issuer": "REGENTIS BIOMATERIALS LTD.",
+    "offer_price": "$8.00 stated IPO price",
+    "offered_shares": "1,250,000 Ordinary Shares offered (not public float)",
+    "spac": false,
+    "ticker": "RGNT",
+    "url": "https://www.sec.gov/Archives/edgar/data/1912966/000121390025118362/ea0268488-424b3_regentisbio.htm"
+  },
+  "0001912966:0001213900-26-077637": {
+    "disposition": "rejected",
+    "filed": "2026-07-13",
+    "reason": "Issuer has periodic-report history (20-F, 2026-02-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1912966/000121390026077637/ea0297809-424b3_regentis.htm"
+  },
+  "0001913577:0001193125-25-179226": {
+    "disposition": "rejected",
+    "filed": "2025-08-13",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1913577/000119312525179226/d887184d424b3.htm"
+  },
+  "0001913577:0001193125-25-335407": {
+    "disposition": "rejected",
+    "filed": "2025-12-29",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1913577/000119312525335407/d63562d424b3.htm"
+  },
+  "0001913577:0001193125-26-270270": {
+    "disposition": "rejected",
+    "filed": "2026-06-15",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1913577/000119312526270270/d131125d424b3.htm"
+  },
+  "0001913577:0001193125-26-271242": {
+    "disposition": "rejected",
+    "filed": "2026-06-15",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1913577/000119312526271242/semnur_424b3_6.15.2026.htm"
+  },
+  "0001913577:0001193125-26-291407": {
+    "disposition": "rejected",
+    "filed": "2026-07-01",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1913577/000119312526291407/semnur_s-1_prospectus_7.htm"
+  },
+  "0001913577:0001193125-26-297098": {
+    "disposition": "rejected",
+    "filed": "2026-07-07",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1913577/000119312526297098/semnur_s-1_pros_7.7.2026.htm"
+  },
+  "0001913749:0001213900-26-014890": {
+    "disposition": "rejected",
+    "filed": "2026-02-11",
+    "reason": "Issuer has periodic-report history (20-F, 2024-01-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1913749/000121390026014890/ea0275927-424b3_global.htm"
+  },
+  "0001914805:0001493152-25-004244": {
+    "disposition": "rejected",
+    "filed": "2025-01-30",
+    "reason": "Issuer has periodic-report history (20-F, 2023-04-26); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1914805/000149315225004244/form424b3.htm"
+  },
+  "0001916331:0001185185-26-005498": {
+    "disposition": "rejected",
+    "filed": "2026-11-17",
+    "reason": "Issuer has periodic-report history (20-F, 2024-05-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1916331/000118518526005498/nci424b3111526.htm"
+  },
   "0001916331:0001213900-26-014624": {
     "disposition": "rejected",
     "filed": "2026-02-11",
     "reason": "Issuer has periodic-report history (20-F, 2024-05-14); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1916331/000121390026014624/ea0244201-10.htm"
   },
-  "0001918102:0001104659-26-075763": {
+  "0001918102:0001104659-26-054157": {
     "disposition": "rejected",
-    "filed": "2026-06-18",
+    "filed": "2026-05-01",
     "reason": "Issuer has periodic-report history (10-Q, 2022-05-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1918102/000110465926054157/tmb-20251231x424b3.htm"
+  },
+  "0001918102:0001104659-26-054168": {
+    "disposition": "rejected",
+    "filed": "2026-05-01",
+    "reason": "Issuer has periodic-report history (10-Q, 2022-05-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1918102/000110465926054168/tmb-20251231x424b3.htm"
+  },
+  "0001918102:0001104659-26-075763": {
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "NASDAQ",
+    "filed": "2026-06-18",
+    "issuer": "DEEP FISSION, INC.",
+    "offering_type": "First listed public offering",
+    "spac": false,
+    "ticker": "FISN",
     "url": "https://www.sec.gov/Archives/edgar/data/1918102/000110465926075763/tm2612179-14_424b4.htm"
   },
   "0001918414:0001213900-26-010179": {
-    "disposition": "rejected",
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "NASDAQ",
     "filed": "2026-01-30",
-    "reason": "Issuer has periodic-report history (10-Q, 2025-11-14); excluded from the fresh-IPO feed.",
+    "issuer": "Newbridge Acquisition Ltd",
+    "offered_shares": "5,000,000 units offered (not public float)",
+    "spac": true,
+    "ticker": "NBRGU",
     "url": "https://www.sec.gov/Archives/edgar/data/1918414/000121390026010179/ea0238745-13.htm"
+  },
+  "0001920406:0001140361-25-044540": {
+    "disposition": "rejected",
+    "filed": "2025-12-05",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1920406/000114036125044540/ny20056505x4_424b3.htm"
+  },
+  "0001920406:0001213900-25-079987": {
+    "disposition": "rejected",
+    "filed": "2025-08-22",
+    "reason": "Issuer has periodic-report history (10-K, 2023-03-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1920406/000121390025079987/ea0247055-04.htm"
+  },
+  "0001923780:0001575872-25-000134": {
+    "disposition": "rejected",
+    "filed": "2025-02-07",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1923780/000157587225000134/or067_424b3.htm"
+  },
+  "0001923780:0001575872-25-000688": {
+    "disposition": "rejected",
+    "filed": "2025-11-14",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1923780/000157587225000688/ncl099_424b3.htm"
+  },
+  "0001923891:0001493152-25-003609": {
+    "disposition": "rejected",
+    "filed": "2025-01-24",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-20); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315225003609/form424b3.htm"
   },
   "0001924482:0001731122-26-000399": {
     "disposition": "rejected",
     "filed": "2026-03-16",
     "reason": "Issuer has periodic-report history (20-F, 2025-05-15); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1924482/000173112226000399/e7437_424b4.htm"
+  },
+  "0001927578:0001104659-26-053179": {
+    "disposition": "rejected",
+    "filed": "2026-04-30",
+    "reason": "Issuer has periodic-report history (20-F, 2025-02-18); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1927578/000110465926053179/tm2611887d2_424b3.htm"
   },
   "0001929783:0001213900-25-046583": {
     "disposition": "rejected",
@@ -514,6 +1802,12 @@
     "reason": "Issuer has periodic-report history (20-F, 2024-07-22); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1931717/000121390025094861/ea0259688-424b4_ccsctech.htm"
   },
+  "0001932072:0001493152-25-003727": {
+    "disposition": "rejected",
+    "filed": "2025-01-27",
+    "reason": "Issuer has periodic-report history (20-F, 2024-04-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1932072/000149315225003727/form424b3.htm"
+  },
   "0001932072:0001493152-26-012602": {
     "disposition": "rejected",
     "filed": "2026-03-25",
@@ -526,6 +1820,12 @@
     "reason": "Superseded by later 424B4 on 2025-02-06; stale pipeline filing suppressed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1933021/000149315225005069/form424b4.htm"
   },
+  "0001933567:0001493152-25-006043": {
+    "disposition": "rejected",
+    "filed": "2025-02-12",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-09-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1933567/000149315225006043/form424b3.htm"
+  },
   "0001936817:0001213900-25-032325": {
     "agent": "VStock Transfer",
     "disposition": "eligible",
@@ -536,17 +1836,65 @@
     "ticker": "HXHX",
     "url": "https://www.sec.gov/Archives/edgar/data/1936817/000121390025032325/ea0238263-424b4_haoxin.htm"
   },
+  "0001936817:0001213900-26-097801": {
+    "disposition": "rejected",
+    "filed": "2026-09-08",
+    "reason": "Issuer has periodic-report history (20-F, 2025-04-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1936817/000121390026097801/ea0304693-424b3_haoxin.htm"
+  },
   "0001938534:0001493152-25-005122": {
     "disposition": "rejected",
     "filed": "2025-02-06",
     "reason": "Issuer has periodic-report history (20-F, 2024-06-28); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1938534/000149315225005122/form424b4.htm"
   },
+  "0001938571:0001213900-25-071970": {
+    "disposition": "rejected",
+    "filed": "2025-08-05",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1938571/000121390025071970/ea0251458-424b3_adaptin.htm"
+  },
+  "0001938571:0001213900-26-058479": {
+    "disposition": "rejected",
+    "filed": "2026-05-18",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1938571/000121390026058479/ea0290429-424b3_adaptin.htm"
+  },
+  "0001938571:0001213900-26-098801": {
+    "disposition": "rejected",
+    "filed": "2026-09-10",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1938571/000121390026098801/ea0304516-424b3_adaptin.htm"
+  },
+  "0001939365:0001213900-25-096093": {
+    "disposition": "rejected",
+    "filed": "2025-10-03",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1939365/000121390025096093/ea0259818-424b3_inspire.htm"
+  },
+  "0001939365:0001213900-25-119723": {
+    "disposition": "rejected",
+    "filed": "2025-12-09",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1939365/000121390025119723/ea0268918-424b3_inspire.htm"
+  },
+  "0001939365:0001213900-26-010238": {
+    "disposition": "rejected",
+    "filed": "2026-01-30",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1939365/000121390026010238/ea0274765-424b3_inspire.htm"
+  },
   "0001939780:0001213900-26-032141": {
     "disposition": "rejected",
     "filed": "2026-03-20",
     "reason": "Issuer has periodic-report history (20-F, 2023-08-22); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1939780/000121390026032141/ea0282627-424b4_upower.htm"
+  },
+  "0001940177:0001213900-25-008907": {
+    "disposition": "rejected",
+    "filed": "2025-01-31",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-08-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1940177/000121390025008907/ea0229038-424b3_podcastone.htm"
   },
   "0001941029:0001575872-25-000219": {
     "disposition": "rejected",
@@ -560,11 +1908,23 @@
     "reason": "Superseded by later 424B3 on 2025-03-06; stale pipeline filing suppressed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1941029/000157587225000222/advb039_424b4.htm"
   },
+  "0001941029:0001575872-25-000223": {
+    "disposition": "rejected",
+    "filed": "2025-03-06",
+    "reason": "Resale prospectus for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1941029/000157587225000223/advb038_424b3.htm"
+  },
   "0001941500:0001493152-25-013418": {
     "disposition": "rejected",
     "filed": "2025-09-15",
     "reason": "Issuer has periodic-report history (20-F, 2023-05-15); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1941500/000149315225013418/form424b4.htm"
+  },
+  "0001944712:0001013762-25-001236": {
+    "disposition": "rejected",
+    "filed": "2025-03-24",
+    "reason": "Superseded by later 424B4 on 2025-03-24; stale pipeline filing suppressed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1944712/000101376225001236/ea0234922-424b3_baiyainter.htm"
   },
   "0001944712:0001013762-25-001683": {
     "disposition": "review",
@@ -572,17 +1932,101 @@
     "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
     "url": "https://www.sec.gov/Archives/edgar/data/1944712/000101376225001683/ea0200053-11.htm"
   },
+  "0001944712:0001213900-26-011517": {
+    "disposition": "rejected",
+    "filed": "2026-02-03",
+    "reason": "Issuer has periodic-report history (20-F, 2025-05-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1944712/000121390026011517/ea0275377-424b3_baiyainter.htm"
+  },
+  "0001944712:0001213900-26-038595": {
+    "disposition": "rejected",
+    "filed": "2026-04-01",
+    "reason": "Issuer has periodic-report history (20-F, 2025-05-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1944712/000121390026038595/ea0284668-424b3_baiyainter.htm"
+  },
+  "0001945240:0001641172-25-002269": {
+    "disposition": "rejected",
+    "filed": "2025-04-02",
+    "reason": "Issuer has periodic-report history (20-F, 2024-08-01); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1945240/000164117225002269/form424b3.htm"
+  },
+  "0001946573:0001213900-25-067409": {
+    "disposition": "rejected",
+    "filed": "2025-07-24",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000121390025067409/ea0250197-01.htm"
+  },
+  "0001946573:0001493152-26-007180": {
+    "disposition": "rejected",
+    "filed": "2026-02-17",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000149315226007180/form424b3.htm"
+  },
+  "0001946573:0001493152-26-008200": {
+    "disposition": "rejected",
+    "filed": "2026-02-26",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000149315226008200/form424b3.htm"
+  },
+  "0001946573:0001493152-26-013799": {
+    "disposition": "rejected",
+    "filed": "2026-03-31",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000149315226013799/form424b3.htm"
+  },
+  "0001946573:0001493152-26-018978": {
+    "disposition": "rejected",
+    "filed": "2026-04-24",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000149315226018978/form424b3.htm"
+  },
+  "0001946573:0001493152-26-018983": {
+    "disposition": "rejected",
+    "filed": "2026-04-24",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000149315226018983/form424b3.htm"
+  },
+  "0001946573:0001641172-25-008899": {
+    "disposition": "rejected",
+    "filed": "2025-05-07",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000164117225008899/form424b3.htm"
+  },
   "0001946573:0001641172-25-008901": {
     "disposition": "rejected",
     "filed": "2025-05-07",
     "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1946573/000164117225008901/form424b4.htm"
   },
+  "0001946573:0001641172-25-009356": {
+    "disposition": "rejected",
+    "filed": "2025-05-09",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000164117225009356/form424b3.htm"
+  },
+  "0001946573:0001641172-25-022330": {
+    "disposition": "rejected",
+    "filed": "2025-08-06",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-06-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000164117225022330/form424b3.htm"
+  },
   "0001946703:0001213900-25-070089": {
     "disposition": "rejected",
     "filed": "2025-07-31",
     "reason": "Issuer has periodic-report history (20-F, 2024-04-15); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1946703/000121390025070089/ea0251040-424b4_webuy.htm"
+  },
+  "0001947210:0001753926-26-000541": {
+    "disposition": "rejected",
+    "filed": "2026-03-25",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-12-04); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1947210/000175392626000541/MainDocument.htm"
+  },
+  "0001948099:0001213900-26-092130": {
+    "disposition": "rejected",
+    "filed": "2026-08-20",
+    "reason": "Issuer has periodic-report history (20-F, 2024-05-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1948099/000121390026092130/ea0302610-424b3_mingteng.htm"
   },
   "0001948443:0001213900-25-060056": {
     "disposition": "rejected",
@@ -614,6 +2058,7 @@
     "exchange": "NASDAQ",
     "filed": "2025-06-18",
     "issuer": "Jyong Biotech Ltd.",
+    "offer_price": "$7.50 stated IPO price",
     "offered_shares": "2,666,667 ordinary shares offered (not public float)",
     "spac": false,
     "ticker": "MENS",
@@ -624,6 +2069,12 @@
     "filed": "2025-06-20",
     "reason": "Issuer has periodic-report history (20-F, 2024-04-29); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1954694/000164117225015842/form424b4.htm"
+  },
+  "0001956439:0001628280-26-024742": {
+    "disposition": "rejected",
+    "filed": "2026-04-10",
+    "reason": "Issuer has periodic-report history (10-Q, 2025-09-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1956439/000162828026024742/aparadiseacquisitioncorp-4.htm"
   },
   "0001958133:0001185185-25-001659": {
     "disposition": "rejected",
@@ -667,11 +2118,23 @@
     "reason": "Issuer has periodic-report history (10-K, 2024-02-29); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1958777/000119312526137949/april_hcw_prospectus.htm"
   },
+  "0001958777:0001193125-26-306114": {
+    "disposition": "rejected",
+    "filed": "2026-07-16",
+    "reason": "Issuer has periodic-report history (10-K, 2024-02-29); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1958777/000119312526306114/july_2026_prospectus.htm"
+  },
   "0001958777:0001493152-25-002162": {
     "disposition": "rejected",
     "filed": "2025-01-14",
     "reason": "Issuer has periodic-report history (10-K, 2024-02-29); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1958777/000149315225002162/form424b4.htm"
+  },
+  "0001958777:0001493152-25-029628": {
+    "disposition": "rejected",
+    "filed": "2025-12-30",
+    "reason": "Issuer has periodic-report history (10-K, 2024-02-29); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1958777/000149315225029628/form424b3.htm"
   },
   "0001960847:0001213900-25-005515": {
     "agent": "VStock Transfer",
@@ -685,6 +2148,18 @@
     "ticker": "TOPP",
     "underwriter": "Alliance Global Partners, the Representative",
     "url": "https://www.sec.gov/Archives/edgar/data/1960847/000121390025005515/ea0228298-424b4_toppoint.htm"
+  },
+  "0001962011:0001493152-25-004882": {
+    "disposition": "rejected",
+    "filed": "2025-02-05",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1962011/000149315225004882/form424b3.htm"
+  },
+  "0001962011:0001641172-25-006278": {
+    "disposition": "rejected",
+    "filed": "2025-04-25",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-11-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1962011/000164117225006278/form424b3.htm"
   },
   "0001964664:0001213900-25-066812": {
     "disposition": "rejected",
@@ -710,11 +2185,41 @@
     "reason": "Issuer has periodic-report history (20-F, 2025-01-30); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1964946/000164117225026816/form424b4.htm"
   },
+  "0001966678:0001493152-26-005031": {
+    "disposition": "rejected",
+    "filed": "2026-02-04",
+    "reason": "Issuer has periodic-report history (20-F, 2024-08-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1966678/000149315226005031/form424b3.htm"
+  },
+  "0001966678:0001641172-25-000820": {
+    "disposition": "rejected",
+    "filed": "2025-03-27",
+    "reason": "Issuer has periodic-report history (20-F, 2024-08-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1966678/000164117225000820/form424b3.htm"
+  },
   "0001967397:0001213900-25-017977": {
     "disposition": "rejected",
     "filed": "2025-02-27",
     "reason": "Superseded by later 424B3 on 2025-02-27; stale pipeline filing suppressed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1967397/000121390025017977/ea023188301-424b4_lztech.htm"
+  },
+  "0001967397:0001213900-25-017982": {
+    "disposition": "rejected",
+    "filed": "2025-02-27",
+    "reason": "Issuer's securities are already trading or quoted.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1967397/000121390025017982/ea023188302-424b3_lztech.htm"
+  },
+  "0001967822:0001213900-25-023851": {
+    "disposition": "rejected",
+    "filed": "2025-03-14",
+    "reason": "Issuer has periodic-report history (20-F, 2025-01-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1967822/000121390025023851/ea023435601-424b3_creative.htm"
+  },
+  "0001967822:0001213900-25-023852": {
+    "disposition": "rejected",
+    "filed": "2025-03-14",
+    "reason": "Issuer has periodic-report history (20-F, 2025-01-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1967822/000121390025023852/ea023435602-424b3_creative.htm"
   },
   "0001968043:0001493152-24-050584": {
     "agent": "VStock Transfer",
@@ -746,6 +2251,24 @@
     "reason": "Issuer has periodic-report history (20-F, 2024-04-12); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1969401/000121390025000513/ea0222497-04.htm"
   },
+  "0001969401:0001213900-25-126603": {
+    "disposition": "rejected",
+    "filed": "2025-12-30",
+    "reason": "Issuer has periodic-report history (20-F, 2024-04-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969401/000121390025126603/ea0271279-424b3_linkage.htm"
+  },
+  "0001969863:0001753926-26-000819": {
+    "disposition": "rejected",
+    "filed": "2026-05-12",
+    "reason": "Issuer has periodic-report history (20-F, 2024-01-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969863/000175392626000819/g085728_424b3.htm"
+  },
+  "0001969863:0001753926-26-001031": {
+    "disposition": "rejected",
+    "filed": "2026-06-22",
+    "reason": "Issuer has periodic-report history (20-F, 2024-01-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969863/000175392626001031/g085773_424.htm"
+  },
   "0001969928:0001213900-25-005354": {
     "disposition": "review",
     "filed": "2025-01-22",
@@ -757,6 +2280,18 @@
     "filed": "2026-04-16",
     "reason": "Issuer has periodic-report history (20-F, 2025-08-15); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1969928/000121390026044373/ea0284010-424b4_tjgc.htm"
+  },
+  "0001970622:0001213900-25-014537": {
+    "disposition": "rejected",
+    "filed": "2025-02-18",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-07-10); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1970622/000121390025014537/ea0220524-07.htm"
+  },
+  "0001970743:0001213900-26-046145": {
+    "disposition": "rejected",
+    "filed": "2026-04-21",
+    "reason": "Resale prospectus for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1970743/000121390026046145/ea0287088-424b3_rmx.htm"
   },
   "0001971542:0001641172-25-015771": {
     "disposition": "rejected",
@@ -782,6 +2317,30 @@
     "reason": "Issuer has periodic-report history (20-F, 2024-10-31); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1972074/000121390026033163/ea0282913-424b4_linkers.htm"
   },
+  "0001972234:0001213900-26-077266": {
+    "disposition": "rejected",
+    "filed": "2026-07-10",
+    "reason": "Issuer has periodic-report history (10-Q, 2025-11-18); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1972234/000121390026077266/ea0297452-424b3_venhub.htm"
+  },
+  "0001972234:0001213900-26-099773": {
+    "disposition": "rejected",
+    "filed": "2026-09-14",
+    "reason": "Issuer has periodic-report history (10-Q, 2025-11-18); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1972234/000121390026099773/ea0305462-424b3_venhub.htm"
+  },
+  "0001973276:0001493152-26-057152": {
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "NASDAQ",
+    "filed": "2026-12-17",
+    "issuer": "LIS Technologies Inc",
+    "offer_price": "$6.00 stated IPO price",
+    "offered_shares": "3,100,000 shares offered (not public float)",
+    "spac": false,
+    "ticker": "LIS",
+    "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm"
+  },
   "0001975641:0001213900-25-001670": {
     "disposition": "review",
     "filed": "2025-01-07",
@@ -793,6 +2352,18 @@
     "filed": "2025-06-02",
     "reason": "Issuer has periodic-report history (10-K, 2024-06-28); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1975940/000121390025050035/ea0244160-01.htm"
+  },
+  "0001976695:0001493152-25-012947": {
+    "disposition": "rejected",
+    "filed": "2025-09-10",
+    "reason": "Issuer has periodic-report history (20-F, 2024-10-23); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976695/000149315225012947/form424b3.htm"
+  },
+  "0001976908:0001104659-25-089538": {
+    "disposition": "rejected",
+    "filed": "2025-09-12",
+    "reason": "Issuer has periodic-report history (20-F, 2025-04-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1976908/000110465925089538/tm2519332-4_424b1.htm"
   },
   "0001978057:0001213900-25-119930": {
     "disposition": "rejected",
@@ -832,9 +2403,9 @@
     "url": "https://www.sec.gov/Archives/edgar/data/1979610/000173112225000084/e6288_424b4.htm"
   },
   "0001979610:0001731122-25-000505": {
-    "disposition": "rejected",
+    "disposition": "review",
     "filed": "2025-04-01",
-    "reason": "Issuer has periodic-report history (20-F, 2025-02-18); excluded from the fresh-IPO feed.",
+    "reason": "Earlier final prospectus exists; fresh IPO status requires review.",
     "url": "https://www.sec.gov/Archives/edgar/data/1979610/000173112225000505/e6474_424b4.htm"
   },
   "0001979610:0001731122-25-001482": {
@@ -849,11 +2420,29 @@
     "reason": "Superseded by later 424B3 on 2025-03-28; stale pipeline filing suppressed.",
     "url": "https://www.sec.gov/Archives/edgar/data/1980210/000101376225003577/ea0235917-424b4_wfholding.htm"
   },
-  "0001982012:0001641172-25-018088": {
+  "0001980210:0001013762-25-003900": {
+    "disposition": "review",
+    "filed": "2025-03-28",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1980210/000101376225003900/ea0236086-424b3_wfholding.htm"
+  },
+  "0001981519:0001493152-26-009195": {
     "disposition": "rejected",
+    "filed": "2026-03-06",
+    "reason": "Issuer has periodic-report history (20-F, 2024-10-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1981519/000149315226009195/form424b3.htm"
+  },
+  "0001982012:0001641172-25-018088": {
+    "disposition": "review",
     "filed": "2025-07-08",
-    "reason": "Issuer has periodic-report history (20-F, 2025-04-30); excluded from the fresh-IPO feed.",
+    "reason": "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO.",
     "url": "https://www.sec.gov/Archives/edgar/data/1982012/000164117225018088/form424b4.htm"
+  },
+  "0001982448:0001493152-26-009713": {
+    "disposition": "rejected",
+    "filed": "2026-03-12",
+    "reason": "Issuer has periodic-report history (20-F, 2025-05-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1982448/000149315226009713/form424b3.htm"
   },
   "0001982448:0001641172-25-002909": {
     "disposition": "rejected",
@@ -885,6 +2474,12 @@
     "ticker": "EGG",
     "underwriter": "Prime Number Capital LLC",
     "url": "https://www.sec.gov/Archives/edgar/data/1982961/000164117225015535/form424b4.htm"
+  },
+  "0001983736:0001493152-26-048735": {
+    "disposition": "rejected",
+    "filed": "2026-10-27",
+    "reason": "Issuer has periodic-report history (10-Q, 2023-11-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1983736/000149315226048735/form424b3.htm"
   },
   "0001984124:0001213900-25-017858": {
     "agent": "VStock Transfer",
@@ -922,6 +2517,7 @@
     "exchange": "NASDAQ",
     "filed": "2025-10-15",
     "issuer": "Smart Logistics Global Ltd",
+    "offer_price": "$5 stated IPO price",
     "operations": "China",
     "spac": false,
     "ticker": "SLGB",
@@ -939,11 +2535,35 @@
     "ticker": "WTF",
     "url": "https://www.sec.gov/Archives/edgar/data/1987363/000114036125011710/ny20017183x17_424b4.htm"
   },
+  "0001989930:0001213900-25-047759": {
+    "disposition": "rejected",
+    "filed": "2025-05-27",
+    "reason": "Issuer has periodic-report history (20-F, 2025-04-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1989930/000121390025047759/ea0243035-424b1_founder.htm"
+  },
+  "0001989930:0001213900-26-026684": {
+    "disposition": "rejected",
+    "filed": "2026-03-12",
+    "reason": "Issuer has periodic-report history (20-F, 2025-04-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1989930/000121390026026684/ea0281343-424b3_founder.htm"
+  },
+  "0001989930:0001213900-26-061723": {
+    "disposition": "rejected",
+    "filed": "2026-05-28",
+    "reason": "Issuer has periodic-report history (20-F, 2025-04-25); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1989930/000121390026061723/ea0292480-424b3_founder.htm"
+  },
   "0001990251:0001213900-25-004093": {
     "disposition": "rejected",
     "filed": "2025-01-16",
     "reason": "Issuer's securities are already trading or quoted.",
     "url": "https://www.sec.gov/Archives/edgar/data/1990251/000121390025004093/ea0225030-04.htm"
+  },
+  "0001990251:0001213900-25-118563": {
+    "disposition": "rejected",
+    "filed": "2025-12-05",
+    "reason": "Issuer has periodic-report history (20-F, 2025-05-16); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1990251/000121390025118563/ea0268472-424b3_wellchange.htm"
   },
   "0001990251:0001213900-26-094944": {
     "disposition": "rejected",
@@ -978,6 +2598,12 @@
     "filed": "2025-03-10",
     "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
     "url": "https://www.sec.gov/Archives/edgar/data/1993431/000121390025022083/ea0212238-11.htm"
+  },
+  "0001993431:0001213900-26-004869": {
+    "disposition": "rejected",
+    "filed": "2026-01-16",
+    "reason": "Issuer has periodic-report history (20-F, 2025-05-08); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1993431/000121390026004869/ea027316201-424b3_micropolis.htm"
   },
   "0001993463:0001104659-24-129824": {
     "disposition": "review",
@@ -1028,11 +2654,47 @@
     "ticker": "CUPR",
     "url": "https://www.sec.gov/Archives/edgar/data/1995704/000164117225003511/form424b4.htm"
   },
+  "0001996192:0001213900-25-033931": {
+    "disposition": "rejected",
+    "filed": "2025-04-22",
+    "reason": "Issuer has periodic-report history (10-K, 2024-09-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996192/000121390025033931/ea0239022-424b3_lakeside.htm"
+  },
+  "0001997799:0001213900-25-020998": {
+    "disposition": "review",
+    "filed": "2025-03-06",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1997799/000121390025020998/ea0205647-12.htm"
+  },
+  "0001998056:0001493152-25-006896": {
+    "disposition": "rejected",
+    "filed": "2025-02-14",
+    "reason": "Issuer has periodic-report history (20-F, 2024-11-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1998056/000149315225006896/form424b3.htm"
+  },
   "0001998560:0001213900-25-002315": {
     "disposition": "review",
     "filed": "2025-01-10",
     "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
     "url": "https://www.sec.gov/Archives/edgar/data/1998560/000121390025002315/ea0201201-11.htm"
+  },
+  "0001998560:0001213900-26-129252": {
+    "disposition": "rejected",
+    "filed": "2026-12-14",
+    "reason": "Issuer has periodic-report history (20-F, 2025-07-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1998560/000121390026129252/ea0315368-424b3_axonex.htm"
+  },
+  "0002000230:0001213900-25-080076": {
+    "disposition": "rejected",
+    "filed": "2025-08-25",
+    "reason": "Issuer has periodic-report history (20-F, 2025-07-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2000230/000121390025080076/ea0254164-424b3_brilliainc.htm"
+  },
+  "0002000530:0001829126-24-008536": {
+    "disposition": "review",
+    "filed": "2024-12-26",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2000530/000182912624008536/gameholding_424b3.htm"
   },
   "0002000775:0001829126-26-010292": {
     "disposition": "rejected",
@@ -1094,9 +2756,14 @@
     "url": "https://www.sec.gov/Archives/edgar/data/2003061/000121390025061646/ea0247720-424b4_starfashion.htm"
   },
   "0002003977:0001213900-25-066853": {
-    "disposition": "rejected",
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "NASDAQ",
     "filed": "2025-07-23",
-    "reason": "Issuer has periodic-report history (20-F, 2025-05-19); excluded from the fresh-IPO feed.",
+    "issuer": "Cre8 Enterprise Ltd",
+    "offered_shares": "1,450,000 Class A ordinary shares offered (not public float)",
+    "spac": false,
+    "ticker": "CRE",
     "url": "https://www.sec.gov/Archives/edgar/data/2003977/000121390025066853/ea0201513-23.htm"
   },
   "0002004024:0001213900-25-028729": {
@@ -1122,6 +2789,7 @@
     "exchange": "NASDAQ",
     "filed": "2025-02-25",
     "issuer": "Basel Medical Group Ltd",
+    "offer_price": "$4.00 stated IPO price",
     "offered_shares": "2,205,000 ordinary shares offered (not public float)",
     "spac": false,
     "ticker": "BMGL",
@@ -1168,6 +2836,12 @@
     "ticker": "MAMK",
     "url": "https://www.sec.gov/Archives/edgar/data/2008007/000121390025061892/ea0209662-13.htm"
   },
+  "0002009233:0001213900-25-095198": {
+    "disposition": "rejected",
+    "filed": "2025-10-02",
+    "reason": "Issuer has periodic-report history (20-F, 2025-05-22); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2009233/000121390025095198/ea0259873-424b3_agroz.htm"
+  },
   "0002009312:0001493152-25-006199": {
     "disposition": "rejected",
     "filed": "2025-02-13",
@@ -1180,6 +2854,12 @@
     "reason": "Issuer has periodic-report history (10-Q, 2024-12-13); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/2009312/000149315225013875/form424b4.htm"
   },
+  "0002009312:0001493152-26-041764": {
+    "disposition": "rejected",
+    "filed": "2026-09-08",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-12-13); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2009312/000149315226041764/form424b3.htm"
+  },
   "0002009714:0001641172-25-005493": {
     "agent": "VStock Transfer",
     "disposition": "eligible",
@@ -1190,6 +2870,24 @@
     "spac": false,
     "ticker": "TMDE",
     "url": "https://www.sec.gov/Archives/edgar/data/2009714/000164117225005493/form424b4.htm"
+  },
+  "0002010653:0001829126-26-006996": {
+    "disposition": "rejected",
+    "filed": "2026-06-29",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-10-18); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2010653/000182912626006996/futurevision2_424b3.htm"
+  },
+  "0002010653:0001829126-26-007011": {
+    "disposition": "rejected",
+    "filed": "2026-06-30",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-10-18); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2010653/000182912626007011/futurevision2_424b3.htm"
+  },
+  "0002010788:0001641172-25-002126": {
+    "disposition": "rejected",
+    "filed": "2025-04-01",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-11-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2010788/000164117225002126/form424b3.htm"
   },
   "0002010959:0001213900-25-100561": {
     "disposition": "review",
@@ -1203,11 +2901,18 @@
     "exchange": "NASDAQ",
     "filed": "2025-09-09",
     "issuer": "Zenta Group Co Ltd",
+    "offer_price": "$4 stated IPO price",
     "offered_shares": "1,500,000 Ordinary Shares offered (not public float)",
     "spac": false,
     "ticker": "ZGM",
     "underwriter": "Cathay Securities, Inc.",
     "url": "https://www.sec.gov/Archives/edgar/data/2011458/000149315225012859/form424b4.htm"
+  },
+  "0002011954:0001493152-25-022384": {
+    "disposition": "rejected",
+    "filed": "2025-11-13",
+    "reason": "Issuer has periodic-report history (10-K, 2025-02-28); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2011954/000149315225022384/form424b3.htm"
   },
   "0002012219:0001213900-25-042797": {
     "agent": "VStock Transfer",
@@ -1238,6 +2943,12 @@
     "spac": false,
     "ticker": "ELOG",
     "url": "https://www.sec.gov/Archives/edgar/data/2013320/000164117225025815/form424b4.htm"
+  },
+  "0002013807:0001213900-25-006111": {
+    "disposition": "rejected",
+    "filed": "2025-01-24",
+    "reason": "Issuer has periodic-report history (10-K, 2024-10-24); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2013807/000121390025006111/ea0225172-02.htm"
   },
   "0002014337:0001213900-25-101321": {
     "agent": "Transhare Corporation",
@@ -1296,6 +3007,42 @@
     "reason": "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226035945/form424b4.htm"
   },
+  "0002015691:0001493152-26-042212": {
+    "disposition": "rejected",
+    "filed": "2026-09-10",
+    "reason": "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226042212/form424b3.htm"
+  },
+  "0002015691:0001493152-26-050381": {
+    "disposition": "rejected",
+    "filed": "2026-11-06",
+    "reason": "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226050381/form424b3.htm"
+  },
+  "0002015691:0001493152-26-050382": {
+    "disposition": "rejected",
+    "filed": "2026-11-06",
+    "reason": "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226050382/form424b3.htm"
+  },
+  "0002015691:0001493152-26-050383": {
+    "disposition": "rejected",
+    "filed": "2026-11-06",
+    "reason": "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226050383/form424b3.htm"
+  },
+  "0002015691:0001493152-26-050384": {
+    "disposition": "rejected",
+    "filed": "2026-11-06",
+    "reason": "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226050384/form424b3.htm"
+  },
+  "0002015691:0001493152-26-056690": {
+    "disposition": "rejected",
+    "filed": "2026-12-14",
+    "reason": "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226056690/form424b3.htm"
+  },
   "0002016337:0001213900-25-030554": {
     "disposition": "rejected",
     "filed": "2025-04-10",
@@ -1303,9 +3050,14 @@
     "url": "https://www.sec.gov/Archives/edgar/data/2016337/000121390025030554/ea0237745-424b4_ptlltd.htm"
   },
   "0002017758:0001213900-25-067578": {
-    "disposition": "rejected",
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "NASDAQ",
     "filed": "2025-07-25",
-    "reason": "Issuer has periodic-report history (10-Q, 2025-01-17); excluded from the fresh-IPO feed.",
+    "issuer": "Linkhome Holdings Inc.",
+    "offered_shares": "1,500,000 shares offered (not public float)",
+    "spac": false,
+    "ticker": "LHAI",
     "url": "https://www.sec.gov/Archives/edgar/data/2017758/000121390025067578/ea0203553-24.htm"
   },
   "0002018222:0001493152-26-051641": {
@@ -1344,6 +3096,12 @@
     "reason": "Issuer has periodic-report history (20-F, 2025-10-30); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/2018529/000121390026075881/ea0291199-05.htm"
   },
+  "0002019505:0001213900-24-111551": {
+    "disposition": "rejected",
+    "filed": "2024-12-23",
+    "reason": "Superseded by later 424B4 on 2024-12-23; stale pipeline filing suppressed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2019505/000121390024111551/ea0200040-20.htm"
+  },
   "0002019505:0001213900-24-111564": {
     "agent": "Transhare Corporation",
     "disposition": "eligible",
@@ -1351,10 +3109,17 @@
     "exchange": "NASDAQ",
     "filed": "2024-12-23",
     "issuer": "Health In Tech, Inc.",
+    "offer_price": "$4.00 stated IPO price",
     "offered_shares": "2,300,000 shares offered (not public float)",
     "spac": false,
     "ticker": "HIT",
     "url": "https://www.sec.gov/Archives/edgar/data/2019505/000121390024111564/ea0200040-19.htm"
+  },
+  "0002019505:0001213900-26-071505": {
+    "disposition": "rejected",
+    "filed": "2026-06-24",
+    "reason": "Issuer has periodic-report history (10-K, 2025-03-17); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2019505/000121390026071505/ea0294767-424b3_health.htm"
   },
   "0002020027:0001213900-25-027705": {
     "disposition": "rejected",
@@ -1362,11 +3127,29 @@
     "reason": "Issuer has periodic-report history (20-F, 2025-02-19); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/2020027/000121390025027705/ea0233706-05.htm"
   },
+  "0002020027:0001493152-25-028640": {
+    "disposition": "rejected",
+    "filed": "2025-12-22",
+    "reason": "Issuer has periodic-report history (20-F, 2025-02-19); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2020027/000149315225028640/form424b3.htm"
+  },
+  "0002020027:0001493152-26-034010": {
+    "disposition": "rejected",
+    "filed": "2026-07-21",
+    "reason": "Issuer has periodic-report history (20-F, 2025-02-19); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2020027/000149315226034010/form424b3.htm"
+  },
   "0002020228:0001213900-25-062117": {
     "disposition": "rejected",
     "filed": "2025-07-08",
     "reason": "Superseded by later 424B3 on 2025-07-08; stale pipeline filing suppressed.",
     "url": "https://www.sec.gov/Archives/edgar/data/2020228/000121390025062117/ea0207245-17.htm"
+  },
+  "0002020228:0001213900-25-062121": {
+    "disposition": "rejected",
+    "filed": "2025-07-08",
+    "reason": "Resale prospectus for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2020228/000121390025062121/ea0207245-18.htm"
   },
   "0002021688:0001493152-25-002060": {
     "agent": "VStock Transfer",
@@ -1398,15 +3181,15 @@
     "url": "https://www.sec.gov/Archives/edgar/data/2023796/000149315226053458/form424b4.htm"
   },
   "0002023796:0001641172-25-026583": {
-    "disposition": "rejected",
+    "disposition": "review",
     "filed": "2025-09-04",
-    "reason": "Issuer has periodic-report history (20-F, 2025-05-14); excluded from the fresh-IPO feed.",
+    "reason": "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO.",
     "url": "https://www.sec.gov/Archives/edgar/data/2023796/000164117225026583/form424b4.htm"
   },
   "0002024258:0001493152-25-022234": {
-    "disposition": "rejected",
+    "disposition": "review",
     "filed": "2025-11-13",
-    "reason": "Issuer has periodic-report history (20-F, 2025-09-18); excluded from the fresh-IPO feed.",
+    "reason": "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO.",
     "url": "https://www.sec.gov/Archives/edgar/data/2024258/000149315225022234/form424b4.htm"
   },
   "0002024656:0001213900-25-057878": {
@@ -1420,6 +3203,12 @@
     "ticker": "FMFC",
     "underwriter": "Dominari Securities LLC",
     "url": "https://www.sec.gov/Archives/edgar/data/2024656/000121390025057878/ea0205535-19.htm"
+  },
+  "0002024656:0001213900-26-091048": {
+    "disposition": "rejected",
+    "filed": "2026-08-18",
+    "reason": "Issuer has periodic-report history (20-F, 2025-07-30); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2024656/000121390026091048/ea0302163-424b3_kandal.htm"
   },
   "0002024876:0001213900-25-032897": {
     "agent": "VStock Transfer",
@@ -1440,10 +3229,16 @@
     "url": "https://www.sec.gov/Archives/edgar/data/2024876/000121390026081939/ea0299288-424b4_everbright.htm"
   },
   "0002025218:0001213900-25-062254": {
-    "disposition": "rejected",
+    "disposition": "review",
     "filed": "2025-07-09",
-    "reason": "Issuer has periodic-report history (20-F, 2025-05-13); excluded from the fresh-IPO feed.",
+    "reason": "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO.",
     "url": "https://www.sec.gov/Archives/edgar/data/2025218/000121390025062254/ea0207238-23.htm"
+  },
+  "0002025416:0001193125-26-265909": {
+    "disposition": "rejected",
+    "filed": "2026-06-10",
+    "reason": "Issuer has periodic-report history (20-F, 2026-04-29); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2025416/000119312526265909/lind_424b3_prospectus.htm"
   },
   "0002025942:0001493152-25-012350": {
     "disposition": "rejected",
@@ -1476,6 +3271,7 @@
     "exchange": "NASDAQ",
     "filed": "2025-05-23",
     "issuer": "Fast Track Group",
+    "offer_price": "$4.00 stated IPO price",
     "spac": false,
     "ticker": "FTRK",
     "underwriter": "Alexander Capital, L.P.",
@@ -1532,6 +3328,12 @@
     "ticker": "DMAAU",
     "url": "https://www.sec.gov/Archives/edgar/data/2028614/000121390025007724/ea0209546-15.htm"
   },
+  "0002028707:0001213900-26-015629": {
+    "disposition": "rejected",
+    "filed": "2026-02-12",
+    "reason": "Issuer has periodic-report history (10-Q, 2024-12-09); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2028707/000121390026015629/ea0258163-09.htm"
+  },
   "0002029138:0001213900-25-021563": {
     "agent": "VStock Transfer",
     "disposition": "eligible",
@@ -1543,6 +3345,18 @@
     "ticker": "SAGT",
     "url": "https://www.sec.gov/Archives/edgar/data/2029138/000121390025021563/ea0211571-11.htm"
   },
+  "0002029471:0001193125-25-020631": {
+    "disposition": "review",
+    "filed": "2025-02-05",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2029471/000119312525020631/d829471d424b3.htm"
+  },
+  "0002030617:0001829126-26-001209": {
+    "disposition": "rejected",
+    "filed": "2026-02-10",
+    "reason": "Issuer has periodic-report history (10-Q, 2025-09-12); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2030617/000182912626001209/picardmedical_424b3.htm"
+  },
   "0002030834:0001213900-24-114194": {
     "agent": "VStock Transfer",
     "disposition": "eligible",
@@ -1550,11 +3364,18 @@
     "exchange": "NASDAQ",
     "filed": "2025-01-02",
     "issuer": "OneConstruction Group Ltd",
+    "offer_price": "$4.00 stated IPO price",
     "offered_shares": "1,750,000 ordinary shares offered (not public float)",
     "spac": false,
     "ticker": "ONEG",
     "underwriter": "American Trust Investment Services, Inc., and WestPark Capital, Inc.",
     "url": "https://www.sec.gov/Archives/edgar/data/2030834/000121390024114194/ea0210012-11.htm"
+  },
+  "0002030834:0001213900-25-031280": {
+    "disposition": "rejected",
+    "filed": "2025-04-14",
+    "reason": "Resale prospectus for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2030834/000121390025031280/ea0237870-424b3_onecons.htm"
   },
   "0002031009:0001213900-25-006549": {
     "agent": "VStock Transfer",
@@ -1568,6 +3389,12 @@
     "ticker": "SKBL",
     "url": "https://www.sec.gov/Archives/edgar/data/2031009/000121390025006549/ea0209851-11.htm"
   },
+  "0002031009:0001213900-25-020346": {
+    "disposition": "rejected",
+    "filed": "2025-03-05",
+    "reason": "Resale prospectus for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2031009/000121390025020346/ea0209851-13.htm"
+  },
   "0002031688:0001213900-25-062147": {
     "agent": "VStock Transfer",
     "disposition": "eligible",
@@ -1578,6 +3405,12 @@
     "spac": false,
     "ticker": "ANPA",
     "url": "https://www.sec.gov/Archives/edgar/data/2031688/000121390025062147/ea0212005-11.htm"
+  },
+  "0002031688:0001213900-26-036876": {
+    "disposition": "rejected",
+    "filed": "2026-03-31",
+    "reason": "Issuer has periodic-report history (20-F, 2026-02-06); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2031688/000121390026036876/ea0284283-424b3_richsparkle.htm"
   },
   "0002032755:0001213900-25-033838": {
     "agent": "Transhare Corporation",
@@ -1614,6 +3447,12 @@
     "reason": "Issuer's securities are already trading or quoted.",
     "url": "https://www.sec.gov/Archives/edgar/data/2033515/000121390025028008/ea0210397-14.htm"
   },
+  "0002033522:0001104659-25-109540": {
+    "disposition": "review",
+    "filed": "2025-11-12",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2033522/000110465925109540/tm258012-13_424b3.htm"
+  },
   "0002034723:0001213900-25-097758": {
     "disposition": "review",
     "filed": "2025-10-09",
@@ -1642,6 +3481,18 @@
     "spac": false,
     "ticker": "ACCL",
     "url": "https://www.sec.gov/Archives/edgar/data/2038378/000121390025099963/ea0214214-19.htm"
+  },
+  "0002038688:0001493152-26-026300": {
+    "disposition": "review",
+    "filed": "2026-05-29",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2038688/000149315226026300/form424b3.htm"
+  },
+  "0002038688:0001641172-25-002688": {
+    "disposition": "review",
+    "filed": "2025-04-04",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2038688/000164117225002688/form424b3.htm"
   },
   "0002039079:0001753926-25-001066": {
     "disposition": "rejected",
@@ -1688,6 +3539,12 @@
     "spac": false,
     "ticker": "THH",
     "url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315225012451/form424b4.htm"
+  },
+  "0002044241:0001493152-26-057514": {
+    "disposition": "rejected",
+    "filed": "2026-12-18",
+    "reason": "Issuer has periodic-report history (20-F, 2025-10-31); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226057514/form424b4.htm"
   },
   "0002046117:0001641172-25-023166": {
     "agent": "Transhare Corporation",
@@ -1746,6 +3603,12 @@
     "ticker": "HCHL",
     "url": "https://www.sec.gov/Archives/edgar/data/2046656/000121390025056693/ea0220645-12.htm"
   },
+  "0002046656:0001213900-25-108609": {
+    "disposition": "rejected",
+    "filed": "2025-11-12",
+    "reason": "Resale prospectus for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2046656/000121390025108609/ea0252074-04.htm"
+  },
   "0002047148:0001213900-25-072850": {
     "agent": "Transhare Corporation",
     "disposition": "eligible",
@@ -1781,6 +3644,12 @@
     "ticker": "BUUU",
     "url": "https://www.sec.gov/Archives/edgar/data/2047273/000121390025076323/ea0221100-09.htm"
   },
+  "0002048951:0001193125-26-240661": {
+    "disposition": "rejected",
+    "filed": "2026-05-27",
+    "reason": "Issuer has periodic-report history (10-Q, 2025-05-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2048951/000119312526240661/d82890d424b3.htm"
+  },
   "0002049187:0001213900-25-064537": {
     "agent": "VStock Transfer",
     "disposition": "eligible",
@@ -1791,6 +3660,12 @@
     "spac": false,
     "ticker": "KMRK",
     "url": "https://www.sec.gov/Archives/edgar/data/2049187/000121390025064537/ea0223235-17.htm"
+  },
+  "0002049187:0001213900-25-091102": {
+    "disposition": "rejected",
+    "filed": "2025-09-24",
+    "reason": "Issuer has periodic-report history (20-F, 2025-08-15); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2049187/000121390025091102/ea0258208-424b3_ktech.htm"
   },
   "0002049248:0001929980-25-000348": {
     "agent": "VStock Transfer",
@@ -1837,6 +3712,7 @@
     "exchange": "NASDAQ",
     "filed": "2025-08-22",
     "issuer": "Elite Express Holding Inc.",
+    "offer_price": "$4.00 stated IPO price",
     "spac": false,
     "ticker": "ETS",
     "url": "https://www.sec.gov/Archives/edgar/data/2053641/000110465925081662/tm2524072d1_424b4.htm"
@@ -1861,6 +3737,12 @@
     "ticker": "EFTY",
     "url": "https://www.sec.gov/Archives/edgar/data/2058349/000121390025073244/ea0227995-11.htm"
   },
+  "0002058349:0001213900-26-101734": {
+    "disposition": "rejected",
+    "filed": "2026-09-21",
+    "reason": "Issuer has periodic-report history (20-F, 2026-05-14); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2058349/000121390026101734/ea0305667-424b3_etoiles.htm"
+  },
   "0002058584:0001493152-26-046431": {
     "disposition": "rejected",
     "filed": "2026-10-09",
@@ -1879,6 +3761,7 @@
     "exchange": "NASDAQ",
     "filed": "2025-08-11",
     "issuer": "DarkIris Inc.",
+    "offer_price": "$4 stated IPO price",
     "operations": "Hong Kong",
     "spac": false,
     "ticker": "DKI",
@@ -1902,6 +3785,7 @@
     "exchange": "NASDAQ",
     "filed": "2025-10-22",
     "issuer": "Agencia Comercial Spirits Ltd.",
+    "offer_price": "$4.00 stated IPO price",
     "offered_shares": "1,750,000 Class A Ordinary Shares offered (not public float)",
     "spac": false,
     "ticker": "AGCC",
@@ -1922,6 +3806,30 @@
     "spac": true,
     "ticker": "BPACU",
     "url": "https://www.sec.gov/Archives/edgar/data/2064177/000118518525001681/bpac424b4110625.htm"
+  },
+  "0002064307:0001140361-25-020639": {
+    "disposition": "review",
+    "filed": "2025-05-28",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2064307/000114036125020639/ny20047161x3_424b3.htm"
+  },
+  "0002064307:0001140361-25-022988": {
+    "disposition": "review",
+    "filed": "2025-06-18",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2064307/000114036125022988/ny20050206x2_424b3.htm"
+  },
+  "0002070534:0001104659-26-096560": {
+    "disposition": "rejected",
+    "filed": "2026-08-14",
+    "reason": "Issuer has periodic-report history (20-F, 2026-06-18); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2070534/000110465926096560/tmb-20260331x424b3.htm"
+  },
+  "0002070534:0001213900-26-003756": {
+    "disposition": "review",
+    "filed": "2026-01-13",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2070534/000121390026003756/ea0242738-11.htm"
   },
   "0002070887:0001213900-25-107267": {
     "agent": "VStock Transfer",
@@ -1951,6 +3859,12 @@
     "ticker": "CCHH",
     "url": "https://www.sec.gov/Archives/edgar/data/2074123/000121390025096312/ea0245520-08.htm"
   },
+  "0002074973:0001213900-26-109058": {
+    "disposition": "rejected",
+    "filed": "2026-10-13",
+    "reason": "Issuer has periodic-report history (10-K, 2026-03-26); excluded from the fresh-IPO feed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026109058/ea0297114-07.htm"
+  },
   "0002075816:0001213900-25-091808": {
     "agent": "VStock Transfer",
     "disposition": "eligible",
@@ -1963,9 +3877,9 @@
     "url": "https://www.sec.gov/Archives/edgar/data/2075816/000121390025091808/ea0258800-424b4_emmis.htm"
   },
   "0002076739:0001213900-25-115025": {
-    "disposition": "rejected",
+    "disposition": "review",
     "filed": "2025-11-26",
-    "reason": "Issuer's securities are already trading or quoted.",
+    "reason": "A current or appointed Transhare/VStock transfer-agent role was not confirmed.",
     "url": "https://www.sec.gov/Archives/edgar/data/2076739/000121390025115025/ea0250841-06.htm"
   },
   "0002077709:0001213900-26-018551": {
@@ -1996,16 +3910,51 @@
     "reason": "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO.",
     "url": "https://www.sec.gov/Archives/edgar/data/2078037/000149315226031463/form424b4.htm"
   },
+  "0002078148:0001493152-26-048567": {
+    "disposition": "review",
+    "filed": "2026-10-26",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2078148/000149315226048567/form424b3.htm"
+  },
+  "0002081043:0001140361-25-036020": {
+    "disposition": "rejected",
+    "filed": "2025-09-24",
+    "reason": "Issuer's securities are already trading or quoted.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2081043/000114036125036020/ny20050228x5_424b3.htm"
+  },
+  "0002083125:0001213900-26-010276": {
+    "disposition": "review",
+    "filed": "2026-01-30",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2083125/000121390026010276/ea0254828-12.htm"
+  },
   "0002084227:0001493152-26-037407": {
     "disposition": "rejected",
     "filed": "2026-08-12",
     "reason": "Issuer has periodic-report history (10-Q, 2026-08-12); excluded from the fresh-IPO feed.",
     "url": "https://www.sec.gov/Archives/edgar/data/2084227/000149315226037407/form424b4.htm"
   },
-  "0002086524:0001213900-26-009810": {
+  "0002084698:0001683168-25-009192": {
     "disposition": "rejected",
-    "filed": "2026-01-30",
+    "filed": "2025-12-16",
     "reason": "Issuer's securities are already trading or quoted.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2084698/000168316825009192/kheoba_424b3.htm"
+  },
+  "0002086412:0001213900-26-092781": {
+    "disposition": "review",
+    "filed": "2026-08-24",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2086412/000121390026092781/ea0254217-25.htm"
+  },
+  "0002086524:0001213900-26-009810": {
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "NYSE",
+    "filed": "2026-01-30",
+    "issuer": "K2 Capital Acquisition Corp",
+    "offer_price": "$10.00 stated IPO price per unit",
+    "spac": true,
+    "ticker": "KTWOU",
     "url": "https://www.sec.gov/Archives/edgar/data/2086524/000121390026009810/ea0256352-12.htm"
   },
   "0002089447:0001493152-26-040933": {
@@ -2014,10 +3963,21 @@
     "reason": "Proposed OTC trading is outside the NASDAQ/NYSE IPO scope.",
     "url": "https://www.sec.gov/Archives/edgar/data/2089447/000149315226040933/form424b4.htm"
   },
+  "0002093507:0001829126-26-001442": {
+    "disposition": "review",
+    "filed": "2026-02-18",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626001442/pelicanholdco_424b3.htm"
+  },
   "0002094073:0001493152-26-007998": {
-    "disposition": "rejected",
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "NASDAQ",
     "filed": "2026-02-25",
-    "reason": "Issuer's securities are already trading or quoted.",
+    "issuer": "Clearthink 1 Acquisition Corp.",
+    "offer_price": "$10.00 stated IPO price per unit",
+    "spac": true,
+    "ticker": "CTAAU",
     "url": "https://www.sec.gov/Archives/edgar/data/2094073/000149315226007998/form424b4.htm"
   },
   "0002094989:0001185185-26-004253": {
@@ -2049,10 +4009,28 @@
     "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226035717/form424b4.htm"
   },
   "0002101240:0001213900-26-088617": {
-    "disposition": "review",
+    "agent": "Transhare Corporation",
+    "disposition": "eligible",
+    "domicile": "Cayman Islands",
+    "exchange": "AMEX",
     "filed": "2026-08-13",
-    "reason": "Issuer's own proposed or approved NASDAQ/NYSE listing was not confirmed.",
+    "issuer": "SunScout Holding Ltd",
+    "offer_price": "$5.00 stated IPO price",
+    "spac": false,
+    "ticker": "SNSC",
     "url": "https://www.sec.gov/Archives/edgar/data/2101240/000121390026088617/ea0268485-18.htm"
+  },
+  "0002103884:0001140361-26-020044": {
+    "disposition": "review",
+    "filed": "2026-05-08",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2103884/000114036126020044/ny20062675x8_424b3.htm"
+  },
+  "0002109817:0002109817-26-000012": {
+    "disposition": "rejected",
+    "filed": "2026-08-20",
+    "reason": "Resale registration for selling securityholders.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2109817/000210981726000012/mobq_424b3.htm"
   },
   "0002125551:0001213900-26-072089": {
     "agent": "VStock Transfer",
@@ -2071,10 +4049,21 @@
     "url": "https://www.sec.gov/Archives/edgar/data/2129056/000121390026078062/ea0285792-06.htm"
   },
   "0002129056:0001213900-26-078066": {
-    "disposition": "rejected",
+    "agent": "VStock Transfer",
+    "disposition": "eligible",
+    "exchange": "NASDAQ",
     "filed": "2026-07-15",
-    "reason": "Issuer's securities are already trading or quoted.",
+    "issuer": "Jones Ventures INTL Acquisition1 Corp",
+    "offer_price": "$10.00 stated IPO price per unit",
+    "spac": true,
+    "ticker": "JONEU",
     "url": "https://www.sec.gov/Archives/edgar/data/2129056/000121390026078066/ea0285792-05.htm"
+  },
+  "0002129192:0001193125-26-279613": {
+    "disposition": "review",
+    "filed": "2026-06-23",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2129192/000119312526279613/d115497d424b3.htm"
   },
   "0002131303:0001185185-26-005030": {
     "agent": "VStock Transfer",
@@ -2086,6 +4075,12 @@
     "spac": true,
     "ticker": "SCQCU",
     "url": "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005030/spac424b4102626.htm"
+  },
+  "0002131882:0001683168-26-006208": {
+    "disposition": "review",
+    "filed": "2026-08-11",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2131882/000168316826006208/mccarthy_424b3.htm"
   },
   "0002133239:0001929980-26-000507": {
     "agent": "VStock Transfer",
@@ -2102,6 +4097,30 @@
     "filed": "2026-08-19",
     "reason": "Issuer's own proposed or approved NASDAQ/NYSE listing was not confirmed.",
     "url": "https://www.sec.gov/Archives/edgar/data/2133719/000121390026091457/ea0298151-04.htm"
+  },
+  "0002134863:0001185185-26-005944": {
+    "disposition": "review",
+    "filed": "2026-12-10",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2134863/000118518526005944/neocryo424b3121026.htm"
+  },
+  "0002134863:0001185185-26-005991": {
+    "disposition": "review",
+    "filed": "2026-12-14",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2134863/000118518526005991/neocryo424b3121126.htm"
+  },
+  "0002136853:0001628280-26-066492": {
+    "disposition": "review",
+    "filed": "2026-10-20",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2136853/000162828026066492/mn8energy424b3.htm"
+  },
+  "0002144230:0001628280-26-070662": {
+    "disposition": "review",
+    "filed": "2026-11-05",
+    "reason": "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.",
+    "url": "https://www.sec.gov/Archives/edgar/data/2144230/000162828026070662/criteo-424b3.htm"
   },
   "0002160422:0001104659-26-137940": {
     "agent": "VStock Transfer",

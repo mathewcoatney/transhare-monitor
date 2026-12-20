@@ -189,6 +189,15 @@ class Weekdays(unittest.TestCase):
             self.prepare()
         self.assertEqual(1,self.hook.send.call_count)
 
+    def test_incomplete_secondary_check_cannot_mark_day_quiet(self):
+        self.sec.search.side_effect = lambda start,end,**kw: [FILING] if kw else []
+        self.sec.coverage_errors = ["An independent primary document could not be checked."]
+        self.prepare()
+        with self.assertRaisesRegex(ValueError, "inventory incomplete"):
+            wd.deliver(self.env)
+        self.assertEqual(self.previous, json.loads(daily.RECEIPT.read_text()))
+        self.hook.send.assert_not_called()
+
     def test_quiet_day_requires_checked_sources(self):
         self.sec.search.side_effect = lambda start,end,**kw: [FILING] if kw else []
         self.prepare()

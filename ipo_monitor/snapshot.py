@@ -24,7 +24,7 @@ from .market import MarketClient, sessions
 from .models import Assessment
 from .persistence import GitCheckpoint
 from .radar import EDGAR, ET, LIST_PATH, ROOT, run
-from .sec import ACCESSION, FORMS, SecClient, valid_document
+from .sec import ACCESSION, FINALS, FORMS, SecClient, valid_document
 from .state import StateStore, _check_no_credentials, _unique_object
 
 METRICS = {"status", "rvol", "previous_rvol", "change_pct", "close_location", "direction", "close_times_volume"}
@@ -83,6 +83,12 @@ def validate(packet, seed, now):
         raise ValueError("Unexpected session in daily snapshot.")
     if type(packet["discovered"]) is not int or packet["discovered"] < 0:
         raise ValueError("Invalid discovery count.")
+    if "discovered_by_form" in packet:
+        counts = packet["discovered_by_form"]
+        if (not isinstance(counts, dict) or not counts.keys() <= FORMS
+                or any(type(n) is not int or n < 0 for n in counts.values())
+                or sum(counts.values()) != packet["discovered"]):
+            raise ValueError("Inconsistent SEC filing counts.")
     if date.fromisoformat(packet["start"]) > today:
         raise ValueError("Invalid start of coverage.")
     seen = set()
@@ -101,7 +107,7 @@ def validate(packet, seed, now):
                 or a.facts["transfer_agent"].value != a.transfer_agent or a.facts["exchange"].value != a.exchange
                 or (a.ticker and ("ticker" not in a.facts or a.facts["ticker"].value != a.ticker))
                 or any(a.facts[k].url != f.url or not a.facts[k].excerpt for k in ("transfer_agent","exchange","ipo"))
-                or (f.form=="424B4" and final_age(date.fromisoformat(f.filed), today) > 2)):
+                or (f.form in FINALS and final_age(date.fromisoformat(f.filed), today) > 2)):
             raise ValueError("IPO evidence failed validation.")
     if len(seen) != packet["assessed"] or (packet["discovered"] and not seen):
         raise ValueError("Incomplete assessments.")

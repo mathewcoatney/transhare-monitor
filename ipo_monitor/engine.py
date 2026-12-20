@@ -12,7 +12,7 @@ from . import __version__
 from .analysis import PERIODIC_FORMS, analyze_filing
 from .models import Assessment, Filing
 from .presentation import export_watchlist, render_alert, render_report
-from .sec import FORMS, SecError
+from .sec import FINALS, FORMS, SecError
 
 log = logging.getLogger(__name__)
 
@@ -65,6 +65,9 @@ class Monitor:
             if (packet["as_of"] != self.as_of.isoformat() or packet["start"] > start.isoformat()):
                 raise ValueError("Snapshot does not cover this filing window.")
             summary.update(discovered=packet["discovered"], collected_at=packet["collected_at"])
+            if "discovered_by_form" in packet:
+                summary["discovered_by_form"] = packet["discovered_by_form"]
+                summary["inventory_ready"] = packet["inventory_ready"]
             assessments = [Assessment.from_dict(record) for record in packet["assessments"]]
             current_by_cik = {a.filing.cik: a for a in assessments}
             for cik, a in current_by_cik.items():
@@ -87,6 +90,7 @@ class Monitor:
                 self._reports(out_dir, assessments, summary, state)
                 return summary
             summary["discovered"] = len(discovered)
+            summary["discovered_by_form"] = dict(Counter(f.form for f in discovered))
             log.info("Discovery complete: %s unique filings, %s through %s", len(discovered), start, self.as_of)
             grouped = defaultdict(dict)
             for filing in discovered:
@@ -115,7 +119,7 @@ class Monitor:
                     if newer:
                         candidate = max(newer, key=lambda f: (f.filed, f.accepted_at, f.accession))
                     reporting_issuer = any(f.form in PERIODIC_FORMS and f.filed <= self.as_of.isoformat() for f in history.filings)
-                    document = "" if reporting_issuer else self.sec.document(candidate)
+                    document = "" if reporting_issuer and candidate.form not in FINALS else self.sec.document(candidate)
                     assessment = analyze_filing(candidate, document, history,
                                                 as_of=self.as_of, recent_final_days=self.recent_final_days)
                     assessments.append(assessment)

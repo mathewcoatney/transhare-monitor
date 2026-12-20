@@ -108,12 +108,15 @@ def build(sec, today, seed):
                 inventory_ready=False)
     daily.report(f"SEC review through {today} · {health['discovered']} filings · "
                  f"{health['assessed']} issuers · {health['queued']} queued.")
+    data["discovered_by_form"] = health["discovered_by_form"]
     recent = StateStore(daily.MARKET).data.get("recent_finals", {})
     try:
         errors = []
         records = radar.inventory(sec, today, {**recent, **seed}, errors)
         if errors or not records:
-            raise ValueError("Incomplete final prospectus inventory.")
+            raise ValueError(errors[0] if errors else "Incomplete final prospectus inventory.")
+        if isinstance(getattr(sec, "coverage_errors", None), list) and sec.coverage_errors:
+            raise ValueError(sec.coverage_errors[0])
         pairs = sec_pairs(sec.json(LISTINGS))
         matched = []
         for key, row in records.items():
@@ -127,14 +130,19 @@ def build(sec, today, seed):
         data.update(seed_keys=sorted(k for k in records if k in seed),
                     other_finals={k:v for k,v in records.items() if k not in seed},
                     matched=matched, inventory_ready=True)
-    except (SecError, ValueError, OSError, KeyError, TypeError):
+    except (SecError, ValueError, OSError, KeyError, TypeError) as exc:
+        data["inventory_error"] = str(exc)[:240] if isinstance(exc, (SecError, ValueError)) else type(exc).__name__
         daily.report("Listing inventory incomplete. Retain the last list and retry after IPO delivery.")
+    if isinstance(getattr(sec, "coverage", None), list):
+        data["sec_coverage"] = sec.coverage
+        data["coverage_errors"] = sec.coverage_errors
+        daily.report("SEC filing counts · " + json.dumps(data["discovered_by_form"], sort_keys=True))
     return data
 
 
 def venue(packet, seed, market, clock):
     """Use live Nasdaq symbols and notices. No bar or volume inputs."""
-    if packet["inventory_ready"] is not True:
+    if packet["inventory_ready"] is not True or packet.get("coverage_errors"):
         raise ValueError("Watchlist inventory incomplete. The prior list remains in place.")
     records = {k:seed[k] for k in packet["seed_keys"]}
     records.update(packet["other_finals"])
@@ -166,7 +174,7 @@ def prepare(env):
         return
     day, source = allowed
     seed = _read_json(SEED)
-    packet = build(SecClient(sec_identity(env)), day, seed)
+    packet = build(SecClient(sec_identity(env), check_finals=True), day, seed)
     snapshot.validate(packet, seed, now())
     if source == "preview":
         rows, text, stamp = venue(packet, seed, MarketClient(), now)
@@ -268,7 +276,7 @@ def deliver(env):
                    completed_at=now().isoformat(), collected_at=packet["collected_at"],
                    search_start=packet["start"], filings=packet["discovered"], issuers=packet["assessed"],
                    ipo_receipts=counts[0], halt_receipts=counts[1], queued=result["queued"],
-                   listed_companies=companies, halt_snapshot=stamp)
+                   filings_by_form=packet["discovered_by_form"], listed_companies=companies, halt_snapshot=stamp)
     checkpoint = GitCheckpoint(Path.cwd(), daily.RECEIPT)
     daily.RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     checkpoint()
@@ -286,7 +294,7 @@ def integration(receive=False):
     if receive:
         data = load(os.environ, seed, today, "integration")
     else:
-        data = build(SecClient(sec_identity(os.environ)), today, seed)
+        data = build(SecClient(sec_identity(os.environ), check_finals=True), today, seed)
         snapshot.validate(data, seed, now())
         if os.getenv("GITHUB_OUTPUT"):
             stage(data, os.environ, "integration")
