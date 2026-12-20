@@ -245,3 +245,18 @@ class FilingLanguage(unittest.TestCase):
              'or in U.S. over-the-counter markets. '+BASE)
         d=l.read_document(filing(5,'424B3'),doc)
         self.assertEqual("",d["route"])
+
+    def test_possible_trading_ban_is_not_an_uplisting(self):
+        doc = ("Our Class A Ordinary Shares are listed on Nasdaq. Our Class A Ordinary Shares "
+               "may be prohibited from trading on a national exchange or in the over-the-counter "
+               "trading market under the Holding Foreign Companies Accountable Act. " + BASE)
+        result = l.read_document(filing(4, "F-1"), doc)
+        self.assertTrue(result["verified"])
+        self.assertEqual("", result["route"])
+        self.assertEqual("", l.read_document(filing(5, "F-1"), doc.replace(
+            "a national exchange or in", ""))["route"])
+
+    def test_move_from_existing_otc_quotation(self):
+        doc = ("Our common stock was approved for listing on the Nasdaq Capital Market. "
+               "Trading in the company's common stock transitioned from the OTCID to Nasdaq. " + BASE)
+        self.assertEqual("Uplisting", l.read_document(filing(6, "8-K"), doc)["route"])

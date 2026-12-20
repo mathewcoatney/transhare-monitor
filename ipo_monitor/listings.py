@@ -63,10 +63,14 @@ def read_document(f, raw):
     direct, up, otc = DIRECT.search(cover), UPLIST.search(cover), OTC.search(cover)
     # Issuer-specific quotation language matters. Many foreign-company
     # risk factors mention OTC and Nasdaq together without an exchange move.
-    quoted = any(re.search(r"\b(?:our (?:class [a-z] )?(?:common stock|ordinary shares|shares|stock)|"
-                           r"quoted|traded|trading|trades|price of our)\b[^.;]{0,90}$",
-                           cover[max(0,m.start()-115):m.start()],re.I)
-                 for m in OTC.finditer(cover))
+    quoted = any(re.search(
+        r"\b(?:(?:quoted(?: for trading)?|traded|trades|trading|reported) (?:on|in)|"
+        r"(?:transitioned|transferred|moved) from|price (?:of|for) our "
+        r"(?:class [a-z] )?(?:common stock|ordinary shares|shares|stock) on) (?:the )?$",
+        cover[max(0, m.start()-125):m.start()], re.I)
+        and not re.search(r"\b(?:prohibited|prohibit|restrictions? on|unable to|may not|not be)\b[^.;]{0,75}$",
+                          cover[max(0, m.start()-110):m.start()], re.I)
+        for m in OTC.finditer(cover))
     venue = MARKET.search(cover)
     if venue:
         if MERGER.search(cover) and f.form in {"S-4", "S-4/A", "F-4", "F-4/A", "424B3", "425"}:
