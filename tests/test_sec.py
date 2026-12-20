@@ -76,6 +76,12 @@ class SecTests(unittest.TestCase):
         self.assertEqual([hit(1),hit(2)], matches)
         self.assertEqual(["0","1","1","1"], calls)
 
+    def test_transient_non_json_success_does_not_lose_the_page(self):
+        replies = iter([(200, {}, b"<html>temporary failure</html>"), response(page([hit(1)]))])
+        s = client(lambda *_: next(replies))
+        self.assertEqual([hit(1)], s._search_window("VStock", date(2026,11,30), date(2026,11,30)))
+        self.assertEqual(2,s.requests)
+
     def test_persistent_bad_search_must_not_record_coverage(self):
         s = client(lambda *_: response({"error":"unavailable", **page([])}))
         with self.assertRaisesRegex(SecError, "No coverage recorded"):

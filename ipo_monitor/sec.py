@@ -288,7 +288,12 @@ class SecClient:
         """
         url = "https://efts.sec.gov/LATEST/search-index?" + urlencode(params)
         for attempt in range(3):
-            data = self.json(url)
+            try:
+                data = self.json(url)
+            except SecError as exc:
+                if not str(exc).startswith(("SEC returned invalid JSON", "Unexpected SEC JSON structure")):
+                    raise
+                data = {}
             shards = data.get("_shards", {})
             envelope = data.get("hits")
             if data.get("timed_out") or not isinstance(shards, dict) or shards.get("failed", 0):
@@ -299,7 +304,9 @@ class SecClient:
                 return envelope
             if attempt < 2:
                 self.sleep(2 ** (attempt + 1))
-        raise SecError(f"SEC search {problem} at offset {params['from']} after three attempts. No coverage recorded.")
+        scope = params["forms"] or "all forms"
+        raise SecError(f"SEC search {problem} for {scope} at offset {params['from']} "
+                       "after three attempts. No coverage recorded.")
 
     def _search_window(self, agent: str, start: date, end: date, forms=FORMS, *, ciks=()) -> list[dict]:
         offset, total, result, fingerprints = 0, None, [], set()

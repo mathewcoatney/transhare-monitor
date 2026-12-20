@@ -134,6 +134,16 @@ class Weekdays(unittest.TestCase):
             wd.prepare({**self.env,**edits})
         self.sec.search.assert_not_called()
 
+    def test_initial_discovery_reports_safe_error_without_exposing_credentials(self):
+        self.sec.search.side_effect = SecError("SEC returned invalid JSON at offset 100.")
+        with self.assertRaisesRegex(ValueError, "invalid JSON at offset 100"):
+            self.prepare()
+        self.sec.search.side_effect = SecError("SEC contact is private@example.com")
+        with self.assertRaisesRegex(ValueError, "Inspect health.json") as failure:
+            self.prepare()
+        self.assertNotIn("private@", str(failure.exception))
+        self.hooks.assert_not_called()
+
     def test_sec_failure_never_advances_or_reports_quiet(self):
         self.sec.search.side_effect = SecError("SEC HTTP 403")
         with self.assertRaisesRegex(ValueError,"403"):

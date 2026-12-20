@@ -100,7 +100,13 @@ def build(sec, today, seed):
         errors = health["errors"]
         if errors and "SEC HTTP 403" in errors[0]:
             raise ValueError("SEC HTTP 403. Check SEC contact and runner eligibility. No coverage recorded.")
-        raise ValueError("SEC filing coverage incomplete. See health.json. Waiting for a fresh attempt.")
+        reason = str(errors[0]) if errors else ""
+        # Only disclose client-generated summaries. Keep raw input, URLs,
+        # response bodies and runner contact details out of the build log.
+        if not re.fullmatch(r"(?:CIK [0-9]+: )?(?:SEC |Unexpected SEC |Search hit |Invalid |Issuer |Missing )"
+                            r"[A-Za-z0-9 .,()/;:-]{1,190}", reason):
+            reason = "Inspect health.json for the failing issuer or source."
+        raise ValueError(f"SEC filing coverage incomplete after {health.get('sec_requests', 0)} requests. {reason}")
     session = sessions(today - timedelta(days=10), today - timedelta(days=1))[-1].isoformat()
     data = dict(version=__version__, as_of=today.isoformat(), collected_at=health["started_at"],
                 start=health["search_start"], discovered=health["discovered"], assessed=health["assessed"],
