@@ -35,6 +35,10 @@ class SecError(RuntimeError):
     """The SEC result could not be verified completely."""
 
 
+class SearchPageError(SecError):
+    """A transient search response failed validation after same-page retries."""
+
+
 def valid_document(name: str) -> bool:
     return bool(name and re.fullmatch(r"[A-Za-z0-9_./-]+", name)
                 and not name.startswith("/") and ".." not in name.split("/"))
@@ -294,6 +298,10 @@ class SecClient:
                 if not str(exc).startswith(("SEC returned invalid JSON", "Unexpected SEC JSON structure")):
                     raise
                 data = {}
+            notice = str(data.get("message") or data.get("error") or "")[:500].lower()
+            if any(k in notice for k in ("forbidden", "access denied", "too many requests", "rate limit",
+                                          "unauthorized", "throttl")):
+                raise SecError("SEC reported an access limit. Wait for the next scheduled attempt.")
             shards = data.get("_shards", {})
             envelope = data.get("hits")
             if data.get("timed_out") or not isinstance(shards, dict) or shards.get("failed", 0):
@@ -305,10 +313,37 @@ class SecClient:
             if attempt < 2:
                 self.sleep(2 ** (attempt + 1))
         scope = params["forms"] or "all forms"
-        raise SecError(f"SEC search {problem} for {scope} at offset {params['from']} "
+        raise SearchPageError(f"SEC search {problem} for {scope} at offset {params['from']} "
                        "after three attempts. No coverage recorded.")
 
     def _search_window(self, agent: str, start: date, end: date, forms=FORMS, *, ciks=()) -> list[dict]:
+        try:
+            return self._exact_window(agent, start, end, forms, ciks=ciks)
+        except SearchPageError:
+            # Retry a failed batch once as two independently complete queries.
+            # Do not retain partial pages or split on access/cooldown errors.
+            if len(ciks) > 1:
+                pivot = len(ciks) // 2
+                parts = [(start, end, ciks[:pivot]), (start, end, ciks[pivot:])]
+            elif start < end:
+                pivot = start + (end - start) // 2
+                parts = [(start, pivot, ciks), (pivot + timedelta(days=1), end, ciks)]
+            else:
+                raise
+            self.sleep(10)
+            result = []
+            for first, last, group in parts:
+                subset = self._exact_window(agent, first, last, forms, ciks=group)
+                for hit in subset:
+                    source = hit.get("_source", {})
+                    subjects = {str(c).zfill(10) for c in source.get("ciks", [])}
+                    if (not first.isoformat() <= str(source.get("file_date","")) <= last.isoformat()
+                            or (group and not subjects.intersection(group))):
+                        raise SecError("SEC returned a result outside a recovery query.")
+                result.extend(subset)
+            return result
+
+    def _exact_window(self, agent, start, end, forms, *, ciks):
         offset, total, result, fingerprints = 0, None, [], set()
         while total is None or offset < total:
             params = {"q": f'"{agent}"', "dateRange": "custom", "startdt": start.isoformat(),

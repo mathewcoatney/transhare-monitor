@@ -82,10 +82,40 @@ class SecTests(unittest.TestCase):
         self.assertEqual([hit(1)], s._search_window("VStock", date(2026,11,30), date(2026,11,30)))
         self.assertEqual(2,s.requests)
 
+    def test_split_recovery_must_cover_every_issuer_and_both_dates(self):
+        ciks = ["0001234567","0007654321"]
+        other = hit(2)
+        other["_source"]["ciks"] = ciks[1:]
+        for args, second in [({"ciks":ciks}, other), ({}, hit(2))]:
+            first = hit(1)
+            first["_source"]["file_date"] = "2026-11-29"
+            responses = iter([{}, {}, {}, page([first]), page([second])])
+            calls = []
+            def get(url, *_):
+                calls.append(parse_qs(urlparse(url).query))
+                return response(next(responses))
+            result = client(get).listing_hits(date(2026,11,29), date(2026,11,30), name="VStock", **args)
+            self.assertEqual(2, len(result))
+            if args:
+                self.assertEqual([[x] for x in ciks], [c["ciks"] for c in calls[-2:]])
+            else:
+                self.assertEqual(["2026-11-29","2026-11-30"], [c["enddt"][0] for c in calls[-2:]])
+        responses = iter([{}, {}, {}, page([first]), {}, {}, {}])
+        s = client(lambda *_: response(next(responses)))
+        with self.assertRaises(SecError):
+            s.listing_hits(date(2026,11,29),date(2026,11,30),name="VStock",ciks=ciks)
+        self.assertEqual([],s.coverage)
+
+    def test_recovery_does_not_split_on_an_access_notice(self):
+        s = client(lambda *_: response({"message":"Too many requests"}))
+        with self.assertRaisesRegex(SecError, "access limit"):
+            s.listing_hits(date(2026,12,1),date(2026,12,20),name="VStock")
+        self.assertEqual(1, s.requests)
+
     def test_persistent_bad_search_must_not_record_coverage(self):
         s = client(lambda *_: response({"error":"unavailable", **page([])}))
         with self.assertRaisesRegex(SecError, "No coverage recorded"):
-            s.listing_hits(date(2026,12,1), date(2026,12,20), name="Transhare")
+            s.listing_hits(date(2026,12,20), date(2026,12,20), name="Transhare")
         self.assertEqual(3, s.requests)
         self.assertEqual([], s.coverage)
         denied = client(lambda *_: response({}, 403))
