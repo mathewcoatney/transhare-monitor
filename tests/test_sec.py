@@ -64,6 +64,29 @@ class SecTests(unittest.TestCase):
             with self.assertRaises(SecError):
                 client(lambda *_, r=result: r).search(date(2026, 11, 30), date(2026, 11, 30))
 
+    def test_invalid_http_200_retries_same_offset_before_advancing(self):
+        calls = []
+        results = iter([page([hit(1)], 2), {"error":"temporarily unavailable"},
+                        page([], timed_out=True), page([hit(2)], 2)])
+        def get(url, *_):
+            calls.append(parse_qs(urlparse(url).query)["from"][0])
+            return response(next(results))
+        s = client(get)
+        matches = s._search_window("VStock", date(2024,12,21), date(2026,12,20))
+        self.assertEqual([hit(1),hit(2)], matches)
+        self.assertEqual(["0","1","1","1"], calls)
+
+    def test_persistent_bad_search_must_not_record_coverage(self):
+        s = client(lambda *_: response({"error":"unavailable", **page([])}))
+        with self.assertRaisesRegex(SecError, "No coverage recorded"):
+            s.listing_hits(date(2026,12,1), date(2026,12,20), name="Transhare")
+        self.assertEqual(3, s.requests)
+        self.assertEqual([], s.coverage)
+        denied = client(lambda *_: response({}, 403))
+        with self.assertRaisesRegex(SecError, "403"):
+            denied.listing_hits(date(2026,12,1), date(2026,12,20), name="VStock")
+        self.assertEqual(1, denied.requests)
+
     def test_retry_after_is_respected(self):
         waits = []
         results = iter([response({}, 429, {"Retry-After": "4.5"}), response({"ok": True})])

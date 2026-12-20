@@ -279,6 +279,28 @@ class SecClient:
         self.coverage[-1]["additional_matches"] = sorted(found)
         return found
 
+    def _search_page(self, params):
+        """Retry only malformed or incomplete search envelopes on the same page.
+
+        EDGAR sometimes returns a JSON error with HTTP 200 in the middle of
+        pagination. Never advance an offset or treat that as an empty result.
+        The transport handles HTTP status codes, access notices and cooldowns.
+        """
+        url = "https://efts.sec.gov/LATEST/search-index?" + urlencode(params)
+        for attempt in range(3):
+            data = self.json(url)
+            shards = data.get("_shards", {})
+            envelope = data.get("hits")
+            if data.get("timed_out") or not isinstance(shards, dict) or shards.get("failed", 0):
+                problem = "timed out or reported failed shards"
+            elif data.get("error") or not isinstance(envelope, dict) or not isinstance(envelope.get("hits"), list):
+                problem = "returned an invalid search response"
+            else:
+                return envelope
+            if attempt < 2:
+                self.sleep(2 ** (attempt + 1))
+        raise SecError(f"SEC search {problem} at offset {params['from']} after three attempts. No coverage recorded.")
+
     def _search_window(self, agent: str, start: date, end: date, forms=FORMS, *, ciks=()) -> list[dict]:
         offset, total, result, fingerprints = 0, None, [], set()
         while total is None or offset < total:
@@ -286,12 +308,7 @@ class SecClient:
                       "enddt": end.isoformat(), "forms": ",".join(sorted(forms)), "from": offset, "size": 100}
             if ciks:
                 params["ciks"] = ",".join(ciks)
-            data = self.json("https://efts.sec.gov/LATEST/search-index?" + urlencode(params))
-            if data.get("timed_out") or data.get("_shards", {}).get("failed", 0):
-                raise SecError("SEC full-text search timed out or reported failed shards.")
-            envelope = data.get("hits")
-            if not isinstance(envelope, dict) or not isinstance(envelope.get("hits"), list):
-                raise SecError("SEC search result schema changed; no coverage was recorded.")
+            envelope = self._search_page(params)
             count = envelope.get("total")
             relation = count.get("relation", "eq") if isinstance(count, dict) else "eq"
             prior_total = total

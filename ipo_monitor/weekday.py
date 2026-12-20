@@ -134,7 +134,7 @@ def build(sec, today, seed):
                     matched=matched, inventory_ready=True)
     except (SecError, ValueError, OSError, KeyError, TypeError) as exc:
         data["inventory_error"] = str(exc)[:240] if isinstance(exc, (SecError, ValueError)) else type(exc).__name__
-        daily.report("Listing inventory incomplete. Retain the last list and retry after IPO delivery.")
+        daily.report("Listing inventory incomplete. Keep the last list and retry. " + data["inventory_error"])
     if data["inventory_ready"]:
         try:
             previous = _read_json(daily.RECEIPT)
