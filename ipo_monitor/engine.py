@@ -12,7 +12,7 @@ from . import __version__
 from .analysis import PERIODIC_FORMS, analyze_filing
 from .models import Assessment, Filing
 from .presentation import export_watchlist, render_alert, render_report
-from .sec import FINALS, FORMS, SecError
+from .sec import FINALS, FORMS, SecError, correct_primary
 
 log = logging.getLogger(__name__)
 
@@ -117,7 +117,9 @@ class Monitor:
                     # agent mention left behind by an already completed IPO.
                     newer = [f for f in history.filings if f.form in FORMS and candidate.filed <= f.filed <= self.as_of.isoformat()]
                     if newer:
-                        candidate = max(newer, key=lambda f: (f.filed, f.accepted_at, f.accession))
+                        latest = max(newer, key=lambda f: (f.filed, f.accepted_at, f.accession))
+                        if latest.accession != candidate.accession:
+                            candidate = correct_primary(self.sec, latest)
                     reporting_issuer = any(f.form in PERIODIC_FORMS and f.filed <= self.as_of.isoformat() for f in history.filings)
                     document = "" if reporting_issuer and candidate.form not in FINALS else self.sec.document(candidate)
                     assessment = analyze_filing(candidate, document, history,

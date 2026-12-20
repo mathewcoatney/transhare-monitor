@@ -1,6 +1,6 @@
 # Transhare / VStock — IPO Intelligence
 
-Weekday Discord alerts for **Transhare and VStock**. Each qualifying IPO receives one introduction. New Nasdaq halt records for matched listings can receive a separate notice. The [TradingView company list](research/tradingview-listed.txt) is refreshed directly from verified filings and listings.
+Weekday Discord alerts for **Transhare and VStock**. Each qualifying IPO receives one introduction. The monitor separately follows direct listings, OTC uplistings and other exchange registrations, including late transfer-agent disclosures. New Nasdaq halt records for matched listings can receive a separate notice. The [TradingView company list](research/tradingview-listed.txt) is refreshed directly from verified filings and listings.
 
 The scheduled workflow uses public SEC and Nasdaq data and the existing Discord webhook. It has no price-history, volume-scanning or brokerage dependency. A dated owner request can start it early. GitHub also starts independent recovery attempts.
 
@@ -19,9 +19,21 @@ Each qualified new issuer receives a compact card with its company and disclosed
 
 Five amendments no longer mean “pricing soon.” A final prospectus does not prove live trading. Offered shares are not labeled as verified tradable float. Cayman incorporation and China/Hong Kong operations remain separate facts.
 
-## Following listed IPOs
+## Exchange alerts
 
-The rolling list starts with 730 calendar days of final prospectuses. For each qualified final, the issuer identifier, original ticker and exchange must match current SEC and Nasdaq records. The list can include names under review or subject to a halt. Check current status at [Nasdaq](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts). A scheduled resumption does not establish that trading restarted.
+The monitor checks exchange certificates and registrations across issuers, then looks for earlier VStock and Transhare evidence. It also starts from newly indexed agent disclosures and looks back for exchange activity. Earlier IPO alerts do not permanently silence later exchange moves.
+
+| Discord label | Evidence |
+| --- | --- |
+| **Role to verify** | A filing names the agent. The common-share transfer role needs review. |
+| **On watch** | The filing supports the transfer role. The listing, symbol or venue remains unconfirmed. |
+| **Listing matched** | An exchange registration or certificate and a supported transfer role match one common-share symbol in SEC and exchange directory records. Check trading and halt status separately. |
+
+A later disclosure does not establish who handled the shares at the debut. The card links to the filing dates and flags that timing. One card per stage and exchange event can progress from review to a match. Existing [historical entries](research/listing-history.json) are for chart coverage only.
+
+## Following listed companies
+
+The rolling list combines 730 days of IPO finals with separately matched exchange events. For each qualified final, the issuer identifier, original ticker and exchange must match current SEC and Nasdaq records. The list can include names under review or subject to a halt. Check current status at [Nasdaq](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts). A scheduled resumption does not establish that trading restarted.
 
 Keep proposed symbols separate from verified listings. The common-share list excludes SPACs, units, warrants and similar instruments. Qualifying SPAC filings can still receive an introduction. Earlier [volume research](docs/QUIET_VOLUME.md) and the [historical preview](docs/preview.html) remain available for offline reference only.
 
@@ -29,7 +41,7 @@ Keep proposed symbols separate from verified listings. The common-share list exc
 
 The monitor searches SEC full-text filings for Transhare and VStock, then reads the issuer's primary prospectus and submission history. It checks registrations (`S-1`, `F-1`), amendments (`S-1/A`, `F-1/A`) and prospectuses (`424B1`, `424B3`, `424B4`) in independent queries. SEC full-text search can silently return only amendments when these families are combined. Duplicate filings across results count once. The weekday collector also checks the last 14 calendar days of B1/B4 filings across all issuers for transfer-agent names missing from keyword results.
 
-A candidate must establish its own initial or first listed public offering, a current or appointed target transfer-agent role, and its own proposed or approved NASDAQ/NYSE listing. SPACs are included. Resales, secondary offerings, shelves, already-public issuers, OTC-only names and stale final prospectuses are excluded or held for review. A previously reporting issuer requires explicit first-market evidence in a final prospectus. Ambiguous evidence does not produce an alert. The listed research file includes verified first listed offerings, identified separately in the filing record. Direct listings, OTC intentions and uplistings are distinct from these primary offerings.
+An IPO introduction must establish the issuer’s own initial or first listed public offering, a current or appointed target transfer-agent role, and its own proposed or approved NASDAQ/NYSE listing. SPACs are included. Resales, secondary offerings, shelves, already-public issuers, OTC-only names and stale final prospectuses are excluded or held for review. A previously reporting issuer requires explicit first-market evidence in a final prospectus. Ambiguous IPO evidence does not produce an IPO introduction. The listed research file includes verified first listed offerings, identified separately in the filing record. Direct listings, OTC intentions and uplistings are distinct from these primary offerings.
 
 The first scan looks back 45 days to establish context. Later scans overlap the previous seven days and recover missed coverage after an outage. Introductions require a filing no more than seven calendar days old. A final prospectus must also be within two weekdays, so a Friday filing can be reviewed on Monday. Older research candidates can appear in the scan report without being sent to Discord.
 
@@ -39,8 +51,8 @@ All times are US Central, Monday through Friday. The owner automation checks at 
 
 1. Check the receipt and saved message history first. A completed day requires no further source requests or posts.
 2. A read-only job retrieves SEC filings, primary documents and issuer histories. It packages the results for this run. No previous data branch, chat terminal or quote API is required.
-3. The sender checks the date, exact revision, run, attempt, checksum, coverage window, evidence and Discord destination. Each IPO has a durable intent and a verified receipt. The limit is five new issuer cards per day. Remaining candidates need fresh verification on the next run.
-4. The watchlist and new halt notices are processed after IPO delivery. A feed outage can leave the run incomplete while preserving delivered cards. A fresh retry checks receipts before posting.
+3. The sender checks the date, exact revision, run, attempt, checksum, coverage window, evidence and Discord destination. Each IPO has a durable intent and a verified receipt. The limit is five IPO introductions per day. Exchange alerts have separate receipts and do not count against that limit. Remaining candidates need fresh verification on the next run.
+4. The watchlist, new halt notices and exchange cards are processed after IPO delivery. A feed outage can leave the run incomplete while preserving delivered cards. A fresh retry checks receipts before posting.
 5. Open [delivery.json](research/delivery.json). A current **confirmed** record counts acknowledged messages. A current **quiet** record means the checks completed with no new messages. An older date means completion is unverified. Check [operations and recovery](docs/OPERATIONS.md).
 
 ## Research files from each run

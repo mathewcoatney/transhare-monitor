@@ -13,9 +13,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
 from zoneinfo import ZoneInfo
 
-from . import __version__, daily, radar, snapshot
+from . import __version__, daily, listings, radar, snapshot
 from .delivery import DiscordWebhook
 from .engine import Monitor
 from .market import (DIRECTORY, HALTS, LISTINGS, DataError, MarketClient, parse_directory,
@@ -85,7 +86,7 @@ def gate(env, clock):
     if source != "preview":
         if not all(p.is_file() and not p.is_symlink() for p in (daily.IPO, daily.MARKET, daily.RECEIPT)):
             raise ValueError("Missing production ledger or receipt. Restore history before continuing.")
-        if daily.already_finished(day, daily.confirmed(day)):
+        if daily.already_finished(day, daily.confirmed(day, details=True)):
             daily.report(f"{day} already complete. Verified stored Discord receipts. No repeat delivery.")
             return None
     return today, source
@@ -99,7 +100,13 @@ def build(sec, today, seed):
         errors = health["errors"]
         if errors and "SEC HTTP 403" in errors[0]:
             raise ValueError("SEC HTTP 403. Check SEC contact and runner eligibility. No coverage recorded.")
-        raise ValueError("SEC filing coverage incomplete. See health.json. Waiting for a fresh attempt.")
+        reason = str(errors[0]) if errors else ""
+        # Only disclose client-generated summaries. Keep raw input, URLs,
+        # response bodies and runner contact details out of the build log.
+        if not re.fullmatch(r"(?:CIK [0-9]+: )?(?:SEC |Unexpected SEC |Search hit |Invalid |Issuer |Missing )"
+                            r"[A-Za-z0-9 .,()/;:-]{1,190}", reason):
+            reason = "Inspect health.json for the failing issuer or source."
+        raise ValueError(f"SEC filing coverage incomplete after {health.get('sec_requests', 0)} requests. {reason}")
     session = sessions(today - timedelta(days=10), today - timedelta(days=1))[-1].isoformat()
     data = dict(version=__version__, as_of=today.isoformat(), collected_at=health["started_at"],
                 start=health["search_start"], discovered=health["discovered"], assessed=health["assessed"],
@@ -109,7 +116,8 @@ def build(sec, today, seed):
     daily.report(f"SEC review through {today} · {health['discovered']} filings · "
                  f"{health['assessed']} issuers · {health['queued']} queued.")
     data["discovered_by_form"] = health["discovered_by_form"]
-    recent = StateStore(daily.MARKET).data.get("recent_finals", {})
+    market_state = StateStore(daily.MARKET).data
+    recent = market_state.get("recent_finals", {})
     try:
         errors = []
         records = radar.inventory(sec, today, {**recent, **seed}, errors)
@@ -132,7 +140,26 @@ def build(sec, today, seed):
                     matched=matched, inventory_ready=True)
     except (SecError, ValueError, OSError, KeyError, TypeError) as exc:
         data["inventory_error"] = str(exc)[:240] if isinstance(exc, (SecError, ValueError)) else type(exc).__name__
-        daily.report("Listing inventory incomplete. Retain the last list and retry after IPO delivery.")
+        daily.report("Listing inventory incomplete. Keep the last list and retry. " + data["inventory_error"])
+    if data["inventory_ready"]:
+        try:
+            previous = _read_json(daily.RECEIPT)
+            start = min(date.fromisoformat(data["start"]),
+                        date.fromisoformat(previous["as_of"]) - timedelta(days=7))
+            ipos = [(k.split(":")[0], v["filed"]) for k,v in records.items() if v.get("disposition") == "eligible"]
+            ipos.extend((r["filing"]["cik"], r["filing"]["filed"]) for r in data["assessments"]
+                        if r["disposition"] == "eligible")
+            extra = listings.collect(sec, start, today, market_state, _read_json(listings.SEED), ipos)
+            listings.validate(extra, today)
+            identities = set(extra["book"])
+            extra["pairs"] = [list(x) for x in sorted(pairs) if x[0] in identities]
+            data["exchange_review"] = extra
+            daily.report(f"Exchange review · {extra['exchange_issuers']} issuers with registrations or certificates · "
+                         f"{extra['name_issuers']} agent search candidates · {len(identities)} tracked.")
+        except (SecError, ValueError, OSError, KeyError, TypeError) as exc:
+            data["inventory_ready"] = False
+            data["inventory_error"] = str(exc)[:180] if isinstance(exc,(SecError, ValueError)) else type(exc).__name__
+            daily.report("Exchange review incomplete. The prior watchlist stays in place. " + data["inventory_error"])
     if isinstance(getattr(sec, "coverage", None), list):
         data["sec_coverage"] = sec.coverage
         data["coverage_errors"] = sec.coverage_errors
@@ -140,28 +167,59 @@ def build(sec, today, seed):
     return data
 
 
-def venue(packet, seed, market, clock):
+def verified_halts(market, clock):
+    # Nasdaq occasionally returns an HTML error with HTTP 200. Retry invalid
+    # content only. The HTTP client already handles transport errors and 429s.
+    for attempt in range(3):
+        raw = market.fetch(HALTS)
+        try:
+            return parse_halts(raw, clock())
+        except (ValueError, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** (attempt + 1))
+
+
+def venue(packet, seed, market, clock, *, allow_partial=False):
     """Use live Nasdaq symbols and notices. No bar or volume inputs."""
-    if packet["inventory_ready"] is not True or packet.get("coverage_errors"):
+    if packet["inventory_ready"] is not True or packet.get("coverage_errors") or "exchange_review" not in packet:
         raise ValueError("Watchlist inventory incomplete. The prior list remains in place.")
     records = {k:seed[k] for k in packet["seed_keys"]}
     records.update(packet["other_finals"])
     directory = parse_directory(market.fetch(DIRECTORY), date.fromisoformat(packet["as_of"]))
     rows = radar.universe(records, {tuple(t) for t in packet["matched"]}, directory)
+    extra = packet["exchange_review"]
+    additions, cards = listings.match(extra, {tuple(t) for t in extra["pairs"]}, directory)
+    outbox = StateStore(daily.MARKET).data["outbox"]
+    cards = [(identity, row) for identity, row in cards
+             if outbox.get("listing:" + identity, {}).get("status") != "sent"]
+    known = {(r["cik"],r["ticker"]) for r in rows if r["listed"]}
+    rows.extend(r for r in additions if (r["cik"],r["ticker"]) not in known)
+    (OUT / "listing-review.json").write_text(json.dumps(extra, ensure_ascii=False, indent=2)+"\n")
+    daily.report(f"Exchange directory matches · {len(additions)} · {len(cards)} listing cards pending.")
     text = radar.listed_text(rows)
     if not text:
         raise ValueError("No matched company listings. Keeping the prior watchlist.")
-    raw = market.fetch(HALTS)
-    stamp, halts = parse_halts(raw, clock())
+    try:
+        stamp, halts = verified_halts(market, clock)
+    except (ValueError, OSError):
+        if not allow_partial:
+            raise
+        stamp, halts = "", {}
+        daily.report("Halt status unavailable. Save independent listing alerts and retry the halt check.")
+    preview = [listings.card(row, halt_unknown=not stamp) for _, row in cards]
+    (OUT / "listing-preview.json").write_text(json.dumps(preview, ensure_ascii=False, indent=2)+"\n")
     for row in rows:
         if row["listed"] and row["ticker"] in halts:
             row["halts"] = halts[row["ticker"]]
+        if not stamp:
+            row["halt_status"] = "Unavailable"
         row.pop("screenable", None)
         if row["status"].startswith("WAIT"):
             row["status"] = "LISTED"
     (OUT / "listings.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
     (OUT / "tradingview-listed.txt").write_text(text)
-    return rows, text, stamp
+    return rows, text, stamp, cards
 
 
 def head():
@@ -177,7 +235,7 @@ def prepare(env):
     packet = build(SecClient(sec_identity(env), check_finals=True), day, seed)
     snapshot.validate(packet, seed, now())
     if source == "preview":
-        rows, text, stamp = venue(packet, seed, MarketClient(), now)
+        rows, text, stamp, cards = venue(packet, seed, MarketClient(), now)
         daily.report(f"Preview · {len(text.strip().split(','))} listed companies. No Discord access.")
         return
     if open_day(now()) != day:
@@ -220,25 +278,39 @@ def ledger(path):
 
 
 def refresh(packet, seed, hook):
-    rows, text, stamp = venue(packet, seed, MarketClient(), now)
+    rows, text, stamp, cards = venue(packet, seed, MarketClient(), now, allow_partial=True)
     store = ledger(daily.MARKET)
-    held = radar.new_halts(rows, store.data)
+    held = radar.new_halts(rows, store.data) if stamp else []
     if not radar.LIST_PATH.exists() or radar.LIST_PATH.read_text() != text:
         checkpoint = GitCheckpoint(Path.cwd(), radar.LIST_PATH)
         radar.LIST_PATH.write_text(text)
         checkpoint()
     store.data["recent_finals"] = packet["other_finals"]
+    store.data["listing_book"] = {k:r for k,r in packet["exchange_review"]["book"].items()
+                                  if not r["historical"]}
     store.save()
-    payload = radar.digest([], packet["as_of"], stamp, held=held)
-    if payload:
-        payload["username"] = "Transhare • Halt review"
-        payload["embeds"][0]["description"] = f"{len(held)} new halt notice(s). Verify current status at Nasdaq."
-        payload["embeds"][0]["fields"][-1]["name"] = "Verify current halt status"
-    keys = [k for row in held[:5] for k in row["halt_keys"]]
-    outcome = radar.deliver_once(store, hook, packet["as_of"], payload, now, keys, namespace="halts")
-    if outcome not in {"quiet", "sent", "already sent"}:
-        raise ValueError("Halt delivery incomplete. Inspect the ledger before retrying.")
-    return len(text.strip().split(",")), int(outcome == "sent"), stamp
+    halt_sent = 0
+    if stamp:
+        payload = radar.digest([], packet["as_of"], stamp, held=held)
+        if payload:
+            payload["username"] = "Transhare • Halt review"
+            payload["embeds"][0]["description"] = f"{len(held)} new halt notice(s). Verify current status at Nasdaq."
+            payload["embeds"][0]["fields"][-1]["name"] = "Verify current halt status"
+        keys = [k for row in held[:5] for k in row["halt_keys"]]
+        outcome = radar.deliver_once(store, hook, packet["as_of"], payload, now, keys, namespace="halts")
+        if outcome not in {"quiet", "sent", "already sent"}:
+            raise ValueError("Halt delivery incomplete. Inspect the ledger before retrying.")
+        halt_sent = int(outcome == "sent")
+    delivered = 0
+    for identity, row in cards:
+        payload = listings.card(row, halt_unknown=not stamp)
+        outcome = radar.deliver_once(store, hook, identity, payload, now, namespace="listing")
+        if outcome not in {"sent", "already sent"}:
+            raise ValueError("Exchange alert unconfirmed. Inspect the saved listing receipt.")
+        delivered += int(outcome == "sent")
+    if not stamp:
+        raise DataError("Nasdaq halt feed incomplete. Saved listing alerts will not repeat on recovery.")
+    return len(text.strip().split(",")), halt_sent, stamp, delivered
 
 
 def deliver(env):
@@ -252,7 +324,7 @@ def deliver(env):
     seed = _read_json(SEED)
     packet = load(env, seed, day, source)
     today = day.isoformat()
-    before = daily.confirmed(today)
+    before = daily.confirmed(today, details=True)
     hook = WeekdayHook(day)
     checked = hook.client.check()
     if not checked.ready:
@@ -265,9 +337,9 @@ def deliver(env):
     daily.report(f"IPO cards confirmed today · {daily.confirmed(today)[0]}. Checking the watchlist.")
     # A venue failure leaves the saved IPO receipts intact. The next run can
     # finish the list and halt notices without resending a single IPO.
-    companies, notices, stamp = refresh(packet, seed, hook)
-    counts = daily.confirmed(today)
-    if counts != (before[0] + result["sent"], before[1] + notices) or open_day(now()) != day:
+    companies, notices, stamp, listings_sent = refresh(packet, seed, hook)
+    counts = daily.confirmed(today, details=True)
+    if counts != (before[0] + result["sent"], before[1] + notices, before[2] + listings_sent) or open_day(now()) != day:
         raise ValueError("Receipt count or date changed. Review history before retrying.")
     status = "confirmed" if sum(counts) else "quiet"
     if result["queued"] and not sum(counts):
@@ -275,12 +347,13 @@ def deliver(env):
     receipt = dict(as_of=today, status=status, triggered_by=source, run=daily.RUNS + run_id,
                    completed_at=now().isoformat(), collected_at=packet["collected_at"],
                    search_start=packet["start"], filings=packet["discovered"], issuers=packet["assessed"],
-                   ipo_receipts=counts[0], halt_receipts=counts[1], queued=result["queued"],
+                   ipo_receipts=counts[0], halt_receipts=counts[1], listing_receipts=counts[2],
+                   exchange_filings=packet["exchange_review"]["counts"], queued=result["queued"],
                    filings_by_form=packet["discovered_by_form"], listed_companies=companies, halt_snapshot=stamp)
     checkpoint = GitCheckpoint(Path.cwd(), daily.RECEIPT)
     daily.RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
     checkpoint()
-    daily.report(f"**{status.title()}** · {counts[0]} IPO cards · {counts[1]} halt digests · "
+    daily.report(f"**{status.title()}** · {counts[0]} IPO cards · {counts[2]} listing cards · {counts[1]} halt digests · "
                  f"{companies} listed companies · {result['queued']} still queued.")
 
 
@@ -299,7 +372,7 @@ def integration(receive=False):
         if os.getenv("GITHUB_OUTPUT"):
             stage(data, os.environ, "integration")
             return
-    rows, text, stamp = venue(data, seed, MarketClient(), now)
+    rows, text, stamp, cards = venue(data, seed, MarketClient(), now)
     daily.report(f"Live sources verified · {len(text.strip().split(','))} listed companies · Nasdaq {stamp}.")
     daily.report("Read-only integration. The webhook and ledgers were untouched.")
 

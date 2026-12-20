@@ -1,0 +1,444 @@
+{
+  "0001066764": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001493152-26-002703",
+      "cik": "0001066764",
+      "filed": "2026-01-20",
+      "form": "S-1/A",
+      "primary_document": "forms-1a.htm"
+    },
+    "cik": "0001066764",
+    "cycle": "0001143313-26-000010",
+    "event": {
+      "accession": "0001143313-26-000010",
+      "cik": "0001066764",
+      "filed": "2026-02-19",
+      "form": "CERT",
+      "primary_document": "BESSBESSWS021926.pdf"
+    },
+    "excerpt": "or at other times in the future. Transfer Agent and Registrar Our transfer agent and registrar for our common stock is VStock Transfer, LLC, 18 Lafayette Place, Woodmere, NY 11598. 7 DESCRIPTION OF PREFERRED S",
+    "exchange": "AMEX",
+    "historical": true,
+    "issuer": "Bimergen Energy Corp",
+    "listed": true,
+    "proof": {
+      "accession": "0001493152-26-044362",
+      "cik": "0001066764",
+      "filed": "2026-09-25",
+      "form": "S-3",
+      "primary_document": "forms-3.htm"
+    },
+    "route": "Uplisting",
+    "ticker": "BESS",
+    "verified": true
+  },
+  "0001139685": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001213900-26-018039",
+      "cik": "0001139685",
+      "filed": "2026-02-18",
+      "form": "424B3",
+      "primary_document": "ea0277459-424b3_2020bio.htm"
+    },
+    "cik": "0001139685",
+    "cycle": "0001354457-26-000189",
+    "event": {
+      "accession": "0001354457-26-000189",
+      "cik": "0001139685",
+      "filed": "2026-02-17",
+      "form": "CERT",
+      "primary_document": "AIDX_8A_Cert_1139685.pdf"
+    },
+    "excerpt": "our stockholders may otherwise deem to be in their best interests. Transfer Agent and Registrar VStock Transfer, LLC, 18 Lafayette Place, Woodmere, NY 11598, telephone 212-828-8436, is t",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "20/20 Biolabs, Inc.",
+    "listed": true,
+    "proof": {
+      "accession": "0001213900-26-018039",
+      "cik": "0001139685",
+      "filed": "2026-02-18",
+      "form": "424B3",
+      "primary_document": "ea0277459-424b3_2020bio.htm"
+    },
+    "route": "Direct listing",
+    "ticker": "AIDX",
+    "verified": true
+  },
+  "0001263364": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001493152-26-031165",
+      "cik": "0001263364",
+      "filed": "2026-06-30",
+      "form": "S-1/A",
+      "primary_document": "forms-1a.htm"
+    },
+    "cik": "0001263364",
+    "cycle": "0001143313-26-000036",
+    "event": {
+      "accession": "0001143313-26-000036",
+      "cik": "0001263364",
+      "filed": "2026-07-01",
+      "form": "CERT",
+      "primary_document": "COPR070126.pdf"
+    },
+    "excerpt": "Stock shall have no separate class voting rights. Transfer Agent The transfer agent and registrar for our Common Stock is VStock Transfer, LLC, with an address of 18 Lafayette Place, Woodmere, New York 11598, and",
+    "exchange": "AMEX",
+    "historical": true,
+    "issuer": "Idaho Copper Corp",
+    "listed": true,
+    "proof": {
+      "accession": "0001493152-26-031165",
+      "cik": "0001263364",
+      "filed": "2026-06-30",
+      "form": "S-1/A",
+      "primary_document": "forms-1a.htm"
+    },
+    "route": "Uplisting",
+    "ticker": "COPR",
+    "verified": true
+  },
+  "0001658678": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001213900-26-088766",
+      "cik": "0001658678",
+      "filed": "2026-08-13",
+      "form": "424B3",
+      "primary_document": "ea0301957-424b3_biostem.htm"
+    },
+    "cik": "0001658678",
+    "cycle": "0001354457-26-000762",
+    "event": {
+      "accession": "0001354457-26-000762",
+      "cik": "0001658678",
+      "filed": "2026-08-06",
+      "form": "CERT",
+      "primary_document": "BSEM_Form10_Cert_0001658678.pdf"
+    },
+    "excerpt": "of Series B-1 Convertible Preferred Shares. Transfer Agent The transfer agent and registrar, for our common stock is VStock Transfer, LLC. The transfer agent and registrar's address is 18 Lafayette Place, Wo",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "BioStem Technologies, Inc.",
+    "listed": true,
+    "proof": {
+      "accession": "0001213900-26-086804",
+      "cik": "0001658678",
+      "filed": "2026-08-07",
+      "form": "S-1/A",
+      "primary_document": "ea0301064-s1a1_biostem.htm"
+    },
+    "route": "Uplisting",
+    "ticker": "BSEM",
+    "verified": true
+  },
+  "0001684688": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001493152-26-001253",
+      "cik": "0001684688",
+      "filed": "2026-01-12",
+      "form": "424B4",
+      "primary_document": "form424b4.htm"
+    },
+    "cik": "0001684688",
+    "cycle": "0001354457-26-000022",
+    "event": {
+      "accession": "0001354457-26-000022",
+      "cik": "0001684688",
+      "filed": "2026-01-08",
+      "form": "CERT",
+      "primary_document": "ATCX_8A_Cert_1684688.pdf"
+    },
+    "excerpt": "to be included in such registration statement. Transfer Agent The transfer agent and registrar for our common stock is VStock Transfer, LLC, 18 Lafayette Place, Woodmere, NY 11598. Exchange Listing Our common",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "ATLAS CRITICAL MINERALS Corp",
+    "listed": true,
+    "proof": {
+      "accession": "0001493152-26-001253",
+      "cik": "0001684688",
+      "filed": "2026-01-12",
+      "form": "424B4",
+      "primary_document": "form424b4.htm"
+    },
+    "route": "Uplisting",
+    "ticker": "ATCX",
+    "verified": true
+  },
+  "0001756064": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001493152-26-004930",
+      "cik": "0001756064",
+      "filed": "2026-02-03",
+      "form": "424B4",
+      "primary_document": "form424b4.htm"
+    },
+    "cik": "0001756064",
+    "cycle": "0001354457-26-000107",
+    "event": {
+      "accession": "0001354457-26-000107",
+      "cik": "0001756064",
+      "filed": "2026-01-29",
+      "form": "CERT",
+      "primary_document": "OBAI_8A_Cert_1756064.pdf"
+    },
+    "excerpt": "Market under the symbol \"OBAI\". Transfer Agent and Registrar The transfer agent and registrar for our Common Stock is VStock Transfer, LLC. The transfer agent and registrar's address is 18 Lafayette Place, Wo",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "Our Bond, Inc.",
+    "listed": true,
+    "proof": {
+      "accession": "0001493152-26-004108",
+      "cik": "0001756064",
+      "filed": "2026-01-29",
+      "form": "S-1/A",
+      "primary_document": "forms-1a.htm"
+    },
+    "route": "Direct listing",
+    "ticker": "OBAI",
+    "verified": true
+  },
+  "0001832487": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001437749-26-037477",
+      "cik": "0001832487",
+      "filed": "2026-11-18",
+      "form": "8-K",
+      "primary_document": "guer20261117_8k.htm"
+    },
+    "cik": "0001832487",
+    "cycle": "0001354457-26-001087",
+    "event": {
+      "accession": "0001354457-26-001087",
+      "cik": "0001832487",
+      "filed": "2026-11-17",
+      "form": "CERT",
+      "primary_document": "GUER_8A_Cert_0001832487.pdf"
+    },
+    "excerpt": "within this 90-day period. See \"Underwriting\" section on page 59. Transfer Agent VStock Transfer, LLC. The transfer agent's address is 18 Lafayette Place, Woodmere, NY 115",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "Guerrilla RF, Inc.",
+    "listed": true,
+    "proof": {
+      "accession": "0001437749-26-038575",
+      "cik": "0001832487",
+      "filed": "2026-12-01",
+      "form": "S-1",
+      "primary_document": "guer20261118_s1.htm"
+    },
+    "route": "Uplisting",
+    "ticker": "GUER",
+    "verified": true
+  },
+  "0001892704": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001493152-26-041268",
+      "cik": "0001892704",
+      "filed": "2026-09-02",
+      "form": "S-1",
+      "primary_document": "forms-1.htm"
+    },
+    "cik": "0001892704",
+    "cycle": "0001354457-26-000780",
+    "event": {
+      "accession": "0001354457-26-000780",
+      "cik": "0001892704",
+      "filed": "2026-08-12",
+      "form": "CERT",
+      "primary_document": "FBDT_8A_CERT_1892704.pdf"
+    },
+    "excerpt": "by the Delaware Court of Chancery. Transfer Agent and Registrar The transfer agent and registrar of our common stock is VStock Transfer LLC. The transfer agent and registrar's address is 18 Lafayette Place, Wo",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "First Breach, Inc.",
+    "listed": true,
+    "proof": {
+      "accession": "0001493152-26-036554",
+      "cik": "0001892704",
+      "filed": "2026-08-07",
+      "form": "S-1/A",
+      "primary_document": "forms-1a.htm"
+    },
+    "route": "Direct listing",
+    "ticker": "FBDT",
+    "verified": true
+  },
+  "0001972234": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001213900-26-006255",
+      "cik": "0001972234",
+      "filed": "2026-01-21",
+      "form": "POS AM",
+      "primary_document": "ea0273289-posam5_venhub.htm"
+    },
+    "cik": "0001972234",
+    "cycle": "0001354457-26-000097",
+    "event": {
+      "accession": "0001354457-26-000097",
+      "cik": "0001972234",
+      "filed": "2026-01-28",
+      "form": "CERT",
+      "primary_document": "VHUB_8A_Cert_1972234.pdf"
+    },
+    "excerpt": "common stock at a price of $4.32. Transfer Agent and Registrar Our transfer agent is VStock Transfer, LLC with an address of 18 Lafayette Place, Woodmere, NY 11598, and a phon",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "VenHub Global, Inc.",
+    "listed": true,
+    "proof": {
+      "accession": "0001213900-26-006255",
+      "cik": "0001972234",
+      "filed": "2026-01-21",
+      "form": "POS AM",
+      "primary_document": "ea0273289-posam5_venhub.htm"
+    },
+    "route": "Direct listing",
+    "ticker": "VHUB",
+    "verified": true
+  },
+  "0001983736": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001493152-26-048735",
+      "cik": "0001983736",
+      "filed": "2026-10-27",
+      "form": "424B3",
+      "primary_document": "form424b3.htm"
+    },
+    "cik": "0001983736",
+    "cycle": "0001354457-26-000092",
+    "event": {
+      "accession": "0001354457-26-000092",
+      "cik": "0001983736",
+      "filed": "2026-01-27",
+      "form": "CERT",
+      "primary_document": "8A_Cert_GOAI_0001983736.pdf"
+    },
+    "excerpt": "of the Initial Note immediately after such conversion. The transfer agent and registrar for our Common Stock is Vstock Transfer, LLC, with an address at 18 Lafayette Place Woodmere, New York 11598. Thei",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "Eva Live Inc",
+    "listed": true,
+    "proof": {
+      "accession": "0001493152-26-034403",
+      "cik": "0001983736",
+      "filed": "2026-07-23",
+      "form": "424B5",
+      "primary_document": "form424b5.htm"
+    },
+    "route": "Uplisting",
+    "ticker": "GOAI",
+    "verified": true
+  },
+  "0002070534": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001104659-26-137784",
+      "cik": "0002070534",
+      "filed": "2026-12-16",
+      "form": "424B3",
+      "primary_document": "tm2632090d1_424b3.htm"
+    },
+    "cik": "0002070534",
+    "cycle": "0001354457-26-000569",
+    "event": {
+      "accession": "0001354457-26-000569",
+      "cik": "0002070534",
+      "filed": "2026-06-12",
+      "form": "CERT",
+      "primary_document": "SLBT_8A_Cert_2070534.pdf"
+    },
+    "excerpt": "HSPT Working Capital Units and the SL Bio Shares. Transfer Agent The transfer agent for our securities is VStock Transfer, LLC. 117 Table of Contents LEGAL MATTERS We have been represented by Robi",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "SL Science Holding Ltd",
+    "listed": true,
+    "proof": {
+      "accession": "0001104659-26-096560",
+      "cik": "0002070534",
+      "filed": "2026-08-14",
+      "form": "424B3",
+      "primary_document": "tmb-20260331x424b3.htm"
+    },
+    "route": "Business combination",
+    "ticker": "SLBT",
+    "verified": true
+  },
+  "0002078148": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001493152-26-052749",
+      "cik": "0002078148",
+      "filed": "2026-11-17",
+      "form": "8-A12B",
+      "primary_document": "form8a-12b.htm"
+    },
+    "cik": "0002078148",
+    "cycle": "0001143313-26-000057",
+    "event": {
+      "accession": "0001143313-26-000057",
+      "cik": "0002078148",
+      "filed": "2026-11-17",
+      "form": "CERT",
+      "primary_document": "ZOAR111726.pdf"
+    },
+    "excerpt": "agent for Impact's securities is Equiniti Trust Company. The transfer agent for PubCo's securities will be VStock Transfer LLC. 211 WHERE YOU CAN FIND MORE INFORMATION PubCo has filed a Registrati",
+    "exchange": "AMEX",
+    "historical": true,
+    "issuer": "Zoar Ltd",
+    "listed": true,
+    "proof": {
+      "accession": "0001493152-26-048567",
+      "cik": "0002078148",
+      "filed": "2026-10-26",
+      "form": "424B3",
+      "primary_document": "form424b3.htm"
+    },
+    "route": "Business combination",
+    "ticker": "ZOAR",
+    "verified": true
+  },
+  "0002084227": {
+    "agent": "VStock Transfer",
+    "basis": {
+      "accession": "0001493152-26-037446",
+      "cik": "0002084227",
+      "filed": "2026-08-12",
+      "form": "424B3",
+      "primary_document": "form424b3.htm"
+    },
+    "cik": "0002084227",
+    "cycle": "0001354457-26-000786",
+    "event": {
+      "accession": "0001354457-26-000786",
+      "cik": "0002084227",
+      "filed": "2026-08-14",
+      "form": "CERT",
+      "primary_document": "8A_CERT_ADBT_0002084227.pdf"
+    },
+    "excerpt": "attempting to obtain control of the Company. Transfer Agent The transfer agent and registrar for our Common Stock is Vstock Transfer LLC. The transfer agent and registrar's address is 18 Lafayette Place, Wo",
+    "exchange": "NASDAQ",
+    "historical": true,
+    "issuer": "Advasa Holdings, Inc.",
+    "listed": true,
+    "proof": {
+      "accession": "0001493152-26-037407",
+      "cik": "0002084227",
+      "filed": "2026-08-12",
+      "form": "424B4",
+      "primary_document": "form424b4.htm"
+    },
+    "route": "Direct listing",
+    "ticker": "ADBT",
+    "verified": true
+  }
+}

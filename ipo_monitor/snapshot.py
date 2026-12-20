@@ -15,7 +15,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import __version__
+from . import __version__, listings
 from .analysis import final_age
 from .quiet import validate_review
 from .delivery import DiscordWebhook
@@ -167,6 +167,14 @@ def validate(packet, seed, now):
             validate_review(reviews[key], metric, packet["session"], r, key.split(":")[0], stamp)
         elif "quiet_reviews" in packet:
             raise ValueError("Missing quiet-volume measurements.")
+    if packet.get("inventory_ready"):
+        extra = packet.get("exchange_review")
+        if not isinstance(extra, dict):
+            raise ValueError("Missing exchange listing review.")
+        listings.validate(extra, today)
+        for cik, ticker, venue in extra["pairs"]:
+            if cik not in extra["book"] or venue not in listings.VENUES or not re.fullmatch(r"[A-Z0-9./-]{1,18}",ticker):
+                raise ValueError("Unverified exchange directory entry.")
     return packet
 
 

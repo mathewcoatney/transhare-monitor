@@ -171,6 +171,7 @@ def _agent(result: Assessment, text: str) -> None:
     agent_pattern = r"(?:Transhare(?:\s+Corporation)?|V[\s-]*Stock\s+Transfer(?:,?\s*(?:LLC|L\.L\.C\.))?)"
     role = r"transfer\s+agent(?:\s+and\s+(?:(?:branch\s+)?registrar|warrant\s+agent))?,?"
     patterns = [
+        rf"\b(?:Our\s+)?{role}\s+in\s+(?:the\s+)?(?:United States|U\.?S\.?)\s+(?:is|will be)\s+(?P<agent>{agent_pattern})\b",
         rf"\b(?:Our\s+)?{role}\s*(?:(?:for|of)\s+[^.;]{{1,120}}?\s+)?(?:is|will\s+be|shall\s+be|:)\s*(?P<agent>{agent_pattern})\b",
         rf"\b(?P<agent>{agent_pattern})\s*(?:,\s*[^.;]{{0,180}}?\s*)?(?:is|will\s+(?:act|serve)\s+as|serves\s+as|acts\s+as)\s+(?:our|the)\s+{role}\b",
         rf"\bWe\s+have\s+(?:appointed|engaged|retained)\s+(?P<agent>{agent_pattern})(?:,\s+(?:telephone|located|with\s+offices)[^.;]{{2,160}}?,)?(?:\s+to\s+(?:act|serve)|\s+as)?\s+(?:as\s+)?(?:our|the)\s+{role}\b",

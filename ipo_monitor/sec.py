@@ -9,6 +9,7 @@ import json
 import re
 import time
 from collections import Counter
+from dataclasses import replace
 from datetime import date, timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -32,6 +33,10 @@ SEC_HOSTS = {"www.sec.gov", "data.sec.gov", "efts.sec.gov"}
 
 class SecError(RuntimeError):
     """The SEC result could not be verified completely."""
+
+
+class SearchPageError(SecError):
+    """A transient search response failed validation after same-page retries."""
 
 
 def valid_document(name: str) -> bool:
@@ -86,6 +91,33 @@ class _IndexParser(HTMLParser):
             self.cell = None
         elif tag == "tr" and self.cells:
             self.rows.append((self.cells, self.hrefs))
+
+
+def correct_primary(sec, filing: Filing) -> Filing:
+    """Some SEC submissions point to a fee exhibit instead of the prospectus.
+
+    Resolve only the exact form in the same accession. A keyword match in
+    an exhibit is never authorization to treat the exhibit as the filing.
+    """
+    if filing.primary_document and not re.search(
+            r"(?:ex(?:hibit)?[-_.]?(?:filing[-_.]?)?fees?|filing[-_.]?fees?|ex[-_.]?107)(?:[_.-]|$)",
+            filing.primary_document, re.I):
+        return filing
+    index = _IndexParser()
+    index.feed(sec.text(filing.index_url))
+    names = set()
+    for cells, hrefs in index.rows:
+        if len(cells) < 4 or cells[3].upper() != filing.form or not hrefs:
+            continue
+        href = re.sub(r"^/ix(?:viewer/doc/action)?[?]doc=", "", hrefs[0])
+        if href.startswith("/Archives/"):
+            href = "https://www.sec.gov" + href
+        prefix = filing.directory_url + "/"
+        if href.startswith(prefix) and valid_document(href[len(prefix):]):
+            names.add(href[len(prefix):])
+    if len(names) != 1 or filing.primary_document in names:
+        raise SecError("Missing or ambiguous primary form in the SEC filing index.")
+    return replace(filing, primary_document=names.pop())
 
 
 class SecClient:
@@ -251,17 +283,74 @@ class SecClient:
         self.coverage[-1]["additional_matches"] = sorted(found)
         return found
 
-    def _search_window(self, agent: str, start: date, end: date, forms=FORMS) -> list[dict]:
+    def _search_page(self, params):
+        """Retry only malformed or incomplete search envelopes on the same page.
+
+        EDGAR sometimes returns a JSON error with HTTP 200 in the middle of
+        pagination. Never advance an offset or treat that as an empty result.
+        The transport handles HTTP status codes, access notices and cooldowns.
+        """
+        url = "https://efts.sec.gov/LATEST/search-index?" + urlencode(params)
+        for attempt in range(3):
+            try:
+                data = self.json(url)
+            except SecError as exc:
+                if not str(exc).startswith(("SEC returned invalid JSON", "Unexpected SEC JSON structure")):
+                    raise
+                data = {}
+            notice = str(data.get("message") or data.get("error") or "")[:500].lower()
+            if any(k in notice for k in ("forbidden", "access denied", "too many requests", "rate limit",
+                                          "unauthorized", "throttl")):
+                raise SecError("SEC reported an access limit. Wait for the next scheduled attempt.")
+            shards = data.get("_shards", {})
+            envelope = data.get("hits")
+            if data.get("timed_out") or not isinstance(shards, dict) or shards.get("failed", 0):
+                problem = "timed out or reported failed shards"
+            elif data.get("error") or not isinstance(envelope, dict) or not isinstance(envelope.get("hits"), list):
+                problem = "returned an invalid search response"
+            else:
+                return envelope
+            if attempt < 2:
+                self.sleep(2 ** (attempt + 1))
+        scope = params["forms"] or "all forms"
+        raise SearchPageError(f"SEC search {problem} for {scope} at offset {params['from']} "
+                       "after three attempts. No coverage recorded.")
+
+    def _search_window(self, agent: str, start: date, end: date, forms=FORMS, *, ciks=()) -> list[dict]:
+        try:
+            return self._exact_window(agent, start, end, forms, ciks=ciks)
+        except SearchPageError:
+            # Retry a failed batch once as two independently complete queries.
+            # Do not retain partial pages or split on access/cooldown errors.
+            if len(ciks) > 1:
+                pivot = len(ciks) // 2
+                parts = [(start, end, ciks[:pivot]), (start, end, ciks[pivot:])]
+            elif start < end:
+                pivot = start + (end - start) // 2
+                parts = [(start, pivot, ciks), (pivot + timedelta(days=1), end, ciks)]
+            else:
+                raise
+            self.sleep(10)
+            result = []
+            for first, last, group in parts:
+                subset = self._exact_window(agent, first, last, forms, ciks=group)
+                for hit in subset:
+                    source = hit.get("_source", {})
+                    subjects = {str(c).zfill(10) for c in source.get("ciks", [])}
+                    if (not first.isoformat() <= str(source.get("file_date","")) <= last.isoformat()
+                            or (group and not subjects.intersection(group))):
+                        raise SecError("SEC returned a result outside a recovery query.")
+                result.extend(subset)
+            return result
+
+    def _exact_window(self, agent, start, end, forms, *, ciks):
         offset, total, result, fingerprints = 0, None, [], set()
         while total is None or offset < total:
             params = {"q": f'"{agent}"', "dateRange": "custom", "startdt": start.isoformat(),
                       "enddt": end.isoformat(), "forms": ",".join(sorted(forms)), "from": offset, "size": 100}
-            data = self.json("https://efts.sec.gov/LATEST/search-index?" + urlencode(params))
-            if data.get("timed_out") or data.get("_shards", {}).get("failed", 0):
-                raise SecError("SEC full-text search timed out or reported failed shards.")
-            envelope = data.get("hits")
-            if not isinstance(envelope, dict) or not isinstance(envelope.get("hits"), list):
-                raise SecError("SEC search result schema changed; no coverage was recorded.")
+            if ciks:
+                params["ciks"] = ",".join(ciks)
+            envelope = self._search_page(params)
             count = envelope.get("total")
             relation = count.get("relation", "eq") if isinstance(count, dict) else "eq"
             prior_total = total
@@ -274,7 +363,8 @@ class SecClient:
                 if start == end:
                     raise SecError("SEC search exceeded the result window for one day; manual review needed.")
                 mid = start + timedelta(days=(end - start).days // 2)
-                return self._search_window(agent, start, mid, forms) + self._search_window(agent, mid + timedelta(days=1), end, forms)
+                return (self._search_window(agent, start, mid, forms, ciks=ciks)
+                        + self._search_window(agent, mid + timedelta(days=1), end, forms, ciks=ciks))
             hits = envelope["hits"]
             if any(not isinstance(hit, dict) for hit in hits):
                 raise SecError("SEC returned a malformed search hit.")
@@ -293,6 +383,54 @@ class SecClient:
             if offset > 10000:
                 raise SecError("SEC pagination exceeded its documented search window.")
         return result
+
+    def listing_hits(self, start, end, *, name="", form="", ciks=()):
+        """Exact issuer and date checks for exchange filings and separate agent searches.
+
+        An empty forms parameter searches every indexed form, including POS AM,
+        10-12B, annual reports, current reports and prospectus supplements.
+        """
+        if (start > end or form not in {"", "8-A12B", "10-12B", "CERT"}
+                or name not in (*AGENTS, "") or bool(name) == bool(form)
+                or any(not re.fullmatch(r"\d{10}", c) for c in ciks)):
+            raise ValueError("Invalid exchange discovery request.")
+        try:
+            query = "V Stock Transfer" if name == "V Stock" else name
+            hits = self._search_window(query, start, end, (form,) if form else (), ciks=ciks)
+        except SecError as exc:
+            # Equal relevance scores can move a boundary document to both
+            # pages. Re-read two smaller complete ranges, never drop a page.
+            if start == end or "repeated a search page" not in str(exc):
+                raise
+            mid = start + (end - start) // 2
+            args = dict(name=name, form=form, ciks=ciks)
+            return (self.listing_hits(start, mid, **args)
+                    + self.listing_hits(mid + timedelta(days=1), end, **args))
+        rows = []
+        for hit in hits:
+            d = hit.get("_source", {})
+            ids = d.get("ciks")
+            kind, acc, day = d.get("form"), d.get("adsh"), d.get("file_date")
+            if (not isinstance(ids, list) or not ids or not all(
+                    re.fullmatch(r"\d{1,10}", str(c)) and int(c) for c in ids)
+                    or not isinstance(kind, str) or not kind or not ACCESSION.fullmatch(acc or "")
+                    or not start <= date.fromisoformat(day) <= end
+                    or (form and kind not in {form, form + "/A"})):
+                raise SecError("Invalid exchange discovery identity.")
+            subjects = {str(c).zfill(10) for c in ids}
+            if ciks and not subjects.intersection(ciks):
+                raise SecError("SEC ignored an issuer scope in exchange discovery.")
+            # Secondary issuers in an exhibit are not proof of the agent role.
+            # Only a matching primary issuer can provide that evidence below.
+            if name:
+                subjects = {str(ids[0]).zfill(10)}
+            for cik in subjects:
+                if not ciks or cik in ciks:
+                    rows.append(Filing(cik, acc, kind, day))
+        self.coverage.append(dict(agent=name or "all issuers", start=start.isoformat(),
+                                  end=end.isoformat(), requested=[form or "all forms"],
+                                  issuer_count=len(ciks), listing_hits=len(rows)))
+        return rows
 
     @staticmethod
     def _from_hit(hit: dict) -> Filing:
@@ -353,7 +491,7 @@ class SecClient:
                                  optional("fileNumber", i), optional("acceptanceDateTime", i), name))
         return result
 
-    def history(self, cik: str) -> IssuerHistory:
+    def history(self, cik: str, *, since: date | None = None) -> IssuerHistory:
         cik = str(cik).zfill(10)
         if cik in self._histories:
             return self._histories[cik]
@@ -373,13 +511,18 @@ class SecClient:
             name = archive.get("name", "")
             if not isinstance(name, str) or not re.fullmatch(rf"CIK{cik}-submissions-\d+\.json", name):
                 raise SecError("Unexpected SEC history archive name.")
+            if since and archive.get("filingTo") and date.fromisoformat(archive["filingTo"]) < since:
+                continue
             older = self.json("https://data.sec.gov/submissions/" + name)
             rows.extend(self._rows(cik, data["name"], older))
         unique = {f.key: f for f in rows}
         history = IssuerHistory(cik, data["name"], sorted(unique.values(), key=lambda f: (f.filed, f.accepted_at, f.accession), reverse=True),
                                 [str(x) for x in data.get("tickers", []) if x],
                                 [str(x) for x in data.get("exchanges", []) if x], True)
-        self._histories[cik] = history
+        if since is None:
+            self._histories[cik] = history
+        else:
+            history.complete = False  # only for exchange lookups, never IPO eligibility
         return history
 
     def resolve(self, filing: Filing, history: IssuerHistory) -> Filing:
@@ -388,7 +531,7 @@ class SecClient:
                 if (canonical.form not in FORMS or canonical.form != filing.form
                         or canonical.filed != filing.filed or canonical.cik != filing.cik):
                     raise SecError("SEC search and issuer history disagree on form, date or issuer.")
-                return canonical
+                return correct_primary(self, canonical)
         raise SecError("Search hit is not yet in issuer submissions; it will be retried.")
 
     def document(self, filing: Filing) -> str:
