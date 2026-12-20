@@ -65,13 +65,14 @@ def mode(env, path):
     return "publication"
 
 
-def confirmed(day):
+def confirmed(day, *, details=False):
     """Use receipt dates so partial runs and retries count together."""
     counts = []
     ids = set()
+    listing_count = 0
     for file in (IPO, MARKET):
         count = 0
-        for record in StateStore(file).data["outbox"].values():
+        for key, record in StateStore(file).data["outbox"].items():
             if record["status"] in ("sending", "uncertain"):
                 raise ValueError("A previous send is unconfirmed. Reconcile the channel before delivery.")
             if record["status"] != "sent":
@@ -81,9 +82,13 @@ def confirmed(day):
             if stamp.tzinfo is None or not re.fullmatch(r"[0-9]{1,25}", mid) or mid in ids:
                 raise ValueError("A saved receipt is invalid or duplicated. Review the delivery ledger.")
             ids.add(mid)
-            count += int(stamp.astimezone(ET).date().isoformat() == day)
+            if stamp.astimezone(ET).date().isoformat() == day:
+                if file == MARKET and key.startswith("listing:"):
+                    listing_count += 1
+                else:
+                    count += 1
         counts.append(count)
-    return tuple(counts)
+    return (*counts, listing_count) if details else tuple(counts)
 
 
 def already_finished(day, counts):
@@ -94,9 +99,10 @@ def already_finished(day, counts):
     if prior > day:
         raise ValueError("Future completion receipt. Check the run date before retrying.")
     # Even tomorrow, a missing ledger must not be treated as a fresh install.
-    recorded = counts if prior == day else confirmed(prior)
+    recorded = counts if prior == day and len(counts) == 3 else confirmed(prior, details=True)
     if (receipt["status"] != ("confirmed" if sum(recorded) else "quiet")
-            or recorded != (receipt["ipo_receipts"], receipt.get("halt_receipts", receipt.get("volume_receipts")))
+            or recorded != (receipt["ipo_receipts"], receipt.get("halt_receipts", receipt.get("volume_receipts")),
+                            receipt.get("listing_receipts", 0))
             or not (IPO.is_file() and MARKET.is_file())):
         raise ValueError("The daily receipt and message history disagree. Review before retrying.")
     return prior == day

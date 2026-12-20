@@ -251,11 +251,13 @@ class SecClient:
         self.coverage[-1]["additional_matches"] = sorted(found)
         return found
 
-    def _search_window(self, agent: str, start: date, end: date, forms=FORMS) -> list[dict]:
+    def _search_window(self, agent: str, start: date, end: date, forms=FORMS, *, ciks=()) -> list[dict]:
         offset, total, result, fingerprints = 0, None, [], set()
         while total is None or offset < total:
             params = {"q": f'"{agent}"', "dateRange": "custom", "startdt": start.isoformat(),
                       "enddt": end.isoformat(), "forms": ",".join(sorted(forms)), "from": offset, "size": 100}
+            if ciks:
+                params["ciks"] = ",".join(ciks)
             data = self.json("https://efts.sec.gov/LATEST/search-index?" + urlencode(params))
             if data.get("timed_out") or data.get("_shards", {}).get("failed", 0):
                 raise SecError("SEC full-text search timed out or reported failed shards.")
@@ -274,7 +276,8 @@ class SecClient:
                 if start == end:
                     raise SecError("SEC search exceeded the result window for one day; manual review needed.")
                 mid = start + timedelta(days=(end - start).days // 2)
-                return self._search_window(agent, start, mid, forms) + self._search_window(agent, mid + timedelta(days=1), end, forms)
+                return (self._search_window(agent, start, mid, forms, ciks=ciks)
+                        + self._search_window(agent, mid + timedelta(days=1), end, forms, ciks=ciks))
             hits = envelope["hits"]
             if any(not isinstance(hit, dict) for hit in hits):
                 raise SecError("SEC returned a malformed search hit.")
@@ -293,6 +296,54 @@ class SecClient:
             if offset > 10000:
                 raise SecError("SEC pagination exceeded its documented search window.")
         return result
+
+    def listing_hits(self, start, end, *, name="", form="", ciks=()):
+        """Exact issuer and date checks for exchange filings and separate agent searches.
+
+        An empty forms parameter searches every indexed form, including POS AM,
+        10-12B, annual reports, current reports and prospectus supplements.
+        """
+        if (start > end or form not in {"", "8-A12B", "10-12B", "CERT"}
+                or name not in (*AGENTS, "") or bool(name) == bool(form)
+                or any(not re.fullmatch(r"\d{10}", c) for c in ciks)):
+            raise ValueError("Invalid exchange discovery request.")
+        try:
+            query = "V Stock Transfer" if name == "V Stock" else name
+            hits = self._search_window(query, start, end, (form,) if form else (), ciks=ciks)
+        except SecError as exc:
+            # Equal relevance scores can move a boundary document to both
+            # pages. Re-read two smaller complete ranges, never drop a page.
+            if start == end or "repeated a search page" not in str(exc):
+                raise
+            mid = start + (end - start) // 2
+            args = dict(name=name, form=form, ciks=ciks)
+            return (self.listing_hits(start, mid, **args)
+                    + self.listing_hits(mid + timedelta(days=1), end, **args))
+        rows = []
+        for hit in hits:
+            d = hit.get("_source", {})
+            ids = d.get("ciks")
+            kind, acc, day = d.get("form"), d.get("adsh"), d.get("file_date")
+            if (not isinstance(ids, list) or not ids or not all(
+                    re.fullmatch(r"\d{1,10}", str(c)) and int(c) for c in ids)
+                    or not isinstance(kind, str) or not kind or not ACCESSION.fullmatch(acc or "")
+                    or not start <= date.fromisoformat(day) <= end
+                    or (form and kind not in {form, form + "/A"})):
+                raise SecError("Invalid exchange discovery identity.")
+            subjects = {str(c).zfill(10) for c in ids}
+            if ciks and not subjects.intersection(ciks):
+                raise SecError("SEC ignored an issuer scope in exchange discovery.")
+            # Secondary issuers in an exhibit are not proof of the agent role.
+            # Only a matching primary issuer can provide that evidence below.
+            if name:
+                subjects = {str(ids[0]).zfill(10)}
+            for cik in subjects:
+                if not ciks or cik in ciks:
+                    rows.append(Filing(cik, acc, kind, day))
+        self.coverage.append(dict(agent=name or "all issuers", start=start.isoformat(),
+                                  end=end.isoformat(), requested=[form or "all forms"],
+                                  issuer_count=len(ciks), listing_hits=len(rows)))
+        return rows
 
     @staticmethod
     def _from_hit(hit: dict) -> Filing:
@@ -353,7 +404,7 @@ class SecClient:
                                  optional("fileNumber", i), optional("acceptanceDateTime", i), name))
         return result
 
-    def history(self, cik: str) -> IssuerHistory:
+    def history(self, cik: str, *, since: date | None = None) -> IssuerHistory:
         cik = str(cik).zfill(10)
         if cik in self._histories:
             return self._histories[cik]
@@ -373,13 +424,18 @@ class SecClient:
             name = archive.get("name", "")
             if not isinstance(name, str) or not re.fullmatch(rf"CIK{cik}-submissions-\d+\.json", name):
                 raise SecError("Unexpected SEC history archive name.")
+            if since and archive.get("filingTo") and date.fromisoformat(archive["filingTo"]) < since:
+                continue
             older = self.json("https://data.sec.gov/submissions/" + name)
             rows.extend(self._rows(cik, data["name"], older))
         unique = {f.key: f for f in rows}
         history = IssuerHistory(cik, data["name"], sorted(unique.values(), key=lambda f: (f.filed, f.accepted_at, f.accession), reverse=True),
                                 [str(x) for x in data.get("tickers", []) if x],
                                 [str(x) for x in data.get("exchanges", []) if x], True)
-        self._histories[cik] = history
+        if since is None:
+            self._histories[cik] = history
+        else:
+            history.complete = False  # only for exchange lookups, never IPO eligibility
         return history
 
     def resolve(self, filing: Filing, history: IssuerHistory) -> Filing:

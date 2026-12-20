@@ -33,7 +33,11 @@ The initial research window is 45 days. Afterward the collector starts seven day
 
 ## SEC coverage checks
 
-The three search families run separately per name. Never add a slash amendment form to a query for originals or prospectuses. A live replay for December 20, 2025 through December 20, 2026 returned only amendments from the combined query even though each result count appeared exact. The collector deduplicates by CIK and accession and confirms each selected primary against issuer history.
+The exchange review runs separately from IPO eligibility. It searches CERT, 8-A12B and 10-12B independently over at least 21 calendar days. It looks for agent names over 730 days for those CIKs and separately checks recent agent disclosures against the issuer’s previous year of exchange events. The recent search overlaps the last successful date by at least seven days. A partial review retains the prior list and prevents a completed receipt. Newly identified same-event IPOs suppress duplicate exchange introductions within 45 days.
+
+Read `listing-review.json` and `listing-preview.json` in the run output for evidence and unsent cards. The daily receipt has `exchange_filings` search counts and a separate `listing_receipts` count. The market ledger holds the active `listing_book` and a key per CIK, event and stage. Preserve these keys on retries. The historical seed adds previously checked symbols without sending a backlog. Each directory refresh requires a current identity match. A later agent disclosure can flag an older exchange event and does not prove the agent at debut. Name matches without role evidence remain review-only. Exchange activity without indexed agent evidence, unsupported filings, delayed or missing documents and ticker changes may still need manual review.
+
+The three IPO search families run separately per name. Never add a slash amendment form to a query for originals or prospectuses. A live replay for December 20, 2025 through December 20, 2026 returned only amendments from the combined query even though each result count appeared exact. The collector deduplicates by CIK and accession and confirms each selected primary against issuer history.
 
 Inspect `filings_by_form` in the last receipt, `discovered_by_form` in the health report, and `sec_coverage` in the run packet. The packet includes a separate 14-day B1/B4 check across all issuers. It checks primary documents for missing name hits. These candidates go through the same issuer, role, venue and freshness checks. Form-only results cannot silently lose known recent filings. A document error or a missing previously qualified in-window filing keeps the listing refresh incomplete. Inspect `coverage_errors` and `inventory_error` before retrying. Independently verified IPO cards retain their receipts.
 
@@ -85,7 +89,7 @@ The design prioritizes avoiding duplicates. It does not promise exactly-once del
 
 ## Reconciling an uncertain delivery
 
-For halt or historical volume delivery, reconcile the date key in market_state.json and preserve its halt fingerprints. An uncertain receipt stops all automated delivery. For introductions, use the issuer key in monitor_state.json. Keep the event and attempted timestamp. Search the intended Discord channel for the issuer/ticker around that time. Compare the exact filing accession and card content.
+For listing cards, check the exact listing key and stage in market_state.json. For halt or historical volume delivery, reconcile the date key in market_state.json and preserve its halt fingerprints. An uncertain receipt stops all automated delivery. For introductions, use the issuer key in monitor_state.json. Keep the event and attempted timestamp. Search the intended Discord channel for the issuer/ticker around that time. Compare the exact filing accession and card content.
 
 - **Present:** preserve the Discord message ID and resolve the existing event as delivered. Keep that issuer suppressed for future introductions.
 - **Absent:** after inspecting the channel, resolve the existing event for retry. The next scan must revalidate freshness and qualification.

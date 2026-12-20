@@ -35,6 +35,7 @@ class Weekdays(unittest.TestCase):
         git(".", "config", "user.email", "test@example.org")
         wd.SEED.parent.mkdir()
         wd.SEED.write_text(json.dumps({FILING.key: RECORD}))
+        wd.listings.SEED.write_text("{}")
         self.previous = dict(as_of="2026-12-16", status="quiet", ipo_receipts=0, volume_receipts=0)
         daily.RECEIPT.write_text(json.dumps(self.previous))
         wd.REQUEST.write_text('{"date":"2026-12-16"}')
@@ -50,6 +51,7 @@ class Weekdays(unittest.TestCase):
                         SEC_USER_AGENT="Monitor test@example.org", GITHUB_OUTPUT=str(root / "outputs"))
         self.sec, self.market = mock_sources()
         self.sec.requests = 0
+        self.sec.listing_hits.side_effect = lambda start,end,**kw: [FILING] if kw.get("form") else []
         self.new = Filing("0000002222","0000002222-26-000011","S-1","2026-12-16","new.htm",company="Harbor")
         self.sec.search.side_effect = lambda start,end,**kw: [FILING] if kw else [self.new]
         self.sec.history.return_value = IssuerHistory(self.new.cik, "Harbor", [self.new])
@@ -248,3 +250,80 @@ class Weekdays(unittest.TestCase):
         self.assertIsNone(wd.open_day(datetime(2026,12,21,5,30,tzinfo=timezone.utc)))
         self.assertEqual(date(2026,12,21),wd.open_day(datetime(2026,12,21,6,0,tzinfo=timezone.utc)))
         self.assertIsNone(wd.open_day(datetime(2026,12,19,5,30,tzinfo=timezone.utc)))
+
+    def exchange_sources(self, alongside_ipo=False):
+        f = Filing("0000001245", "0000001245-26-000001", "S-1/A", "2026-10-01", "stock.htm")
+        cert = replace(f, form="CERT", accession="0000001245-26-000002",
+                       filed="2026-12-16", primary_document="cert.pdf")
+        if not alongside_ipo:
+            self.sec.search.side_effect = lambda start,end,**kw: [FILING] if kw else []
+        self.sec.history.side_effect = lambda cik, **kw: (IssuerHistory(cik,"Example", [cert,f]) if cik == f.cik
+                                                         else IssuerHistory(cik,"Harbor",[self.new]))
+        self.sec.listing_hits.side_effect = lambda start,end,**kw: (
+            [cert] if kw.get('form')=='CERT' else
+            [f] if kw.get("name")=="Transhare" and kw.get("ciks") else [])
+        self.sec.document.side_effect = lambda key: (BASE if key==self.new else
+            'We have applied to list our common stock on Nasdaq under the symbol "NEWX" '
+            'in connection with our direct listing. Our transfer agent is Transhare Corporation.')
+        self.sec.json.return_value = dict(fields=["cik","name","ticker","exchange"],
+                    data=[[1234,"Demo","DEMO","Nasdaq"],[1245,"Example","NEWX","Nasdaq"]])
+        directory = DIRECTORY_DATA.replace(b"File Creation Time:",
+                  b"Y|NEWX|Example common stock|Q|N|N|D\nFile Creation Time:")
+        self.market.fetch.side_effect = {DIRECTORY:directory,HALTS:halts(symbol="OTHER")}.__getitem__
+
+    def test_real_checkpoint_listing_only_after_earlier_ipo_and_no_repeat(self):
+        self.exchange_sources()
+        s = StateStore(daily.IPO)
+        s.data["issuers"]["0000001245"]={"first_alert_at":"2025-01-01T11:11:11+00:00"}
+        s.save()
+        git(".","add",str(daily.IPO))
+        git(".","commit","-m","Older alert")
+        git(".","push","origin","main")
+        self.prepare()
+        self.hook.send.assert_not_called()
+        wd.deliver(self.env)
+        self.assertEqual((0,0,1),daily.confirmed("2026-12-17",details=True))
+        self.assertEqual("NASDAQ:DEMO,NASDAQ:NEWX",git(self.remote,"show","main:research/tradingview-listed.txt"))
+        receipt=json.loads(git(self.remote,"show","main:research/delivery.json"))
+        self.assertEqual(("confirmed",1,0,0),(receipt["status"],receipt["listing_receipts"],
+                                              receipt["ipo_receipts"],receipt["halt_receipts"]))
+        self.assertIn("Direct listing",str(self.hook.send.call_args))
+        self.assertIn("NEWX",str(self.hook.send.call_args))
+        self.assertIn("listing:0000001245:",git(self.remote,"show","main:market_state.json"))
+        self.prepare()
+        wd.deliver(self.env)
+        self.assertEqual(1,self.hook.send.call_count)
+        self.market.history.assert_not_called()
+
+    def test_failed_listing_does_not_replay_acknowledged_ipo(self):
+        self.exchange_sources(alongside_ipo=True)
+        self.hook.send.side_effect=[DeliveryResult("sent","789"),DeliveryResult("failed",error="rejected"),
+                                    DeliveryResult("sent","790")]
+        self.prepare()
+        with self.assertRaisesRegex(ValueError,"Exchange alert unconfirmed"):
+            wd.deliver(self.env)
+        self.assertEqual(self.previous,json.loads(daily.RECEIPT.read_text()))
+        self.prepare()
+        wd.deliver(self.env)
+        self.assertEqual((1,0,1),daily.confirmed("2026-12-17",details=True))
+        self.assertEqual(3,self.hook.send.call_count)
+
+    def test_exchange_failure_preserves_previous_list_and_receipts(self):
+        self.exchange_sources(alongside_ipo=True)
+        self.sec.listing_hits.side_effect=SecError("missing registrations")
+        self.prepare()
+        with self.assertRaisesRegex(ValueError,"inventory incomplete"):
+            wd.deliver(self.env)
+        self.assertEqual(self.previous,json.loads(daily.RECEIPT.read_text()))
+        self.assertFalse(wd.radar.LIST_PATH.exists())
+        self.assertEqual((1,0,0),daily.confirmed("2026-12-17",details=True))
+
+    def test_unacknowledged_listing_cannot_be_replayed(self):
+        self.exchange_sources()
+        self.hook.send.side_effect=[DeliveryResult("uncertain",error="timeout")]
+        self.prepare()
+        with self.assertRaisesRegex(ValueError,"Exchange alert unconfirmed"):
+            wd.deliver(self.env)
+        with self.assertRaisesRegex(ValueError,"unconfirmed"):
+            self.prepare()
+        self.assertEqual(1,self.hook.send.call_count)
