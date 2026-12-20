@@ -318,6 +318,34 @@ class Weekdays(unittest.TestCase):
         self.assertFalse(wd.radar.LIST_PATH.exists())
         self.assertEqual((1,0,0),daily.confirmed("2026-12-17",details=True))
 
+    def test_halt_html_response_retries_before_delivery(self):
+        self.exchange_sources()
+        fetch = self.market.fetch.side_effect
+        self.market.fetch.side_effect = [fetch(DIRECTORY), b"<html>temporarily unavailable", fetch(HALTS)]
+        self.prepare()
+        with patch.object(wd.time, "sleep") as sleep:
+            wd.deliver(self.env)
+        sleep.assert_called_once_with(2)
+        self.assertNotIn("Halt feed unavailable", str(self.hook.send.call_args))
+        self.assertEqual(1, self.hook.send.call_count)
+
+    def test_halt_outage_keeps_listing_alert_then_retries_only_halts(self):
+        self.exchange_sources()
+        fetch = self.market.fetch.side_effect
+        self.market.fetch.side_effect = [fetch(DIRECTORY)] + [b"<html>no feed"] * 3
+        self.prepare()
+        with patch.object(wd.time, "sleep"), self.assertRaisesRegex(wd.DataError, "halt feed incomplete"):
+            wd.deliver(self.env)
+        self.assertEqual((0,0,1), daily.confirmed("2026-12-17", details=True))
+        self.assertIn("Halt feed unavailable", str(self.hook.send.call_args))
+        self.assertEqual(self.previous, json.loads(daily.RECEIPT.read_text()))
+        self.market.fetch.side_effect = {DIRECTORY:fetch(DIRECTORY), HALTS:halts("H10",symbol="NEWX")}.__getitem__
+        self.prepare()
+        wd.deliver(self.env)
+        self.assertEqual((0,1,1), daily.confirmed("2026-12-17", details=True))
+        self.assertIn("H10",str(self.hook.send.call_args))
+        self.assertEqual(2, self.hook.send.call_count)
+
     def test_unacknowledged_listing_cannot_be_replayed(self):
         self.exchange_sources()
         self.hook.send.side_effect=[DeliveryResult("uncertain",error="timeout")]

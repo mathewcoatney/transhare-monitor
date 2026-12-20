@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
 from zoneinfo import ZoneInfo
 
 from . import __version__, daily, listings, radar, snapshot
@@ -160,7 +161,20 @@ def build(sec, today, seed):
     return data
 
 
-def venue(packet, seed, market, clock):
+def verified_halts(market, clock):
+    # Nasdaq occasionally returns an HTML error with HTTP 200. Retry invalid
+    # content only. The HTTP client already handles transport errors and 429s.
+    for attempt in range(3):
+        raw = market.fetch(HALTS)
+        try:
+            return parse_halts(raw, clock())
+        except (ValueError, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** (attempt + 1))
+
+
+def venue(packet, seed, market, clock, *, allow_partial=False):
     """Use live Nasdaq symbols and notices. No bar or volume inputs."""
     if packet["inventory_ready"] is not True or packet.get("coverage_errors") or "exchange_review" not in packet:
         raise ValueError("Watchlist inventory incomplete. The prior list remains in place.")
@@ -175,18 +189,25 @@ def venue(packet, seed, market, clock):
              if outbox.get("listing:" + identity, {}).get("status") != "sent"]
     known = {(r["cik"],r["ticker"]) for r in rows if r["listed"]}
     rows.extend(r for r in additions if (r["cik"],r["ticker"]) not in known)
-    preview = [listings.card(row) for _,row in cards]
-    (OUT / "listing-preview.json").write_text(json.dumps(preview, ensure_ascii=False, indent=2)+"\n")
     (OUT / "listing-review.json").write_text(json.dumps(extra, ensure_ascii=False, indent=2)+"\n")
     daily.report(f"Exchange directory matches · {len(additions)} · {len(cards)} listing cards pending.")
     text = radar.listed_text(rows)
     if not text:
         raise ValueError("No matched company listings. Keeping the prior watchlist.")
-    raw = market.fetch(HALTS)
-    stamp, halts = parse_halts(raw, clock())
+    try:
+        stamp, halts = verified_halts(market, clock)
+    except (ValueError, OSError):
+        if not allow_partial:
+            raise
+        stamp, halts = "", {}
+        daily.report("Halt status unavailable. Save independent listing alerts and retry the halt check.")
+    preview = [listings.card(row, halt_unknown=not stamp) for _, row in cards]
+    (OUT / "listing-preview.json").write_text(json.dumps(preview, ensure_ascii=False, indent=2)+"\n")
     for row in rows:
         if row["listed"] and row["ticker"] in halts:
             row["halts"] = halts[row["ticker"]]
+        if not stamp:
+            row["halt_status"] = "Unavailable"
         row.pop("screenable", None)
         if row["status"].startswith("WAIT"):
             row["status"] = "LISTED"
@@ -251,9 +272,9 @@ def ledger(path):
 
 
 def refresh(packet, seed, hook):
-    rows, text, stamp, cards = venue(packet, seed, MarketClient(), now)
+    rows, text, stamp, cards = venue(packet, seed, MarketClient(), now, allow_partial=True)
     store = ledger(daily.MARKET)
-    held = radar.new_halts(rows, store.data)
+    held = radar.new_halts(rows, store.data) if stamp else []
     if not radar.LIST_PATH.exists() or radar.LIST_PATH.read_text() != text:
         checkpoint = GitCheckpoint(Path.cwd(), radar.LIST_PATH)
         radar.LIST_PATH.write_text(text)
@@ -262,22 +283,27 @@ def refresh(packet, seed, hook):
     store.data["listing_book"] = {k:r for k,r in packet["exchange_review"]["book"].items()
                                   if not r["historical"]}
     store.save()
-    payload = radar.digest([], packet["as_of"], stamp, held=held)
-    if payload:
-        payload["username"] = "Transhare • Halt review"
-        payload["embeds"][0]["description"] = f"{len(held)} new halt notice(s). Verify current status at Nasdaq."
-        payload["embeds"][0]["fields"][-1]["name"] = "Verify current halt status"
-    keys = [k for row in held[:5] for k in row["halt_keys"]]
-    outcome = radar.deliver_once(store, hook, packet["as_of"], payload, now, keys, namespace="halts")
-    if outcome not in {"quiet", "sent", "already sent"}:
-        raise ValueError("Halt delivery incomplete. Inspect the ledger before retrying.")
-    halt_sent = int(outcome == "sent")
+    halt_sent = 0
+    if stamp:
+        payload = radar.digest([], packet["as_of"], stamp, held=held)
+        if payload:
+            payload["username"] = "Transhare • Halt review"
+            payload["embeds"][0]["description"] = f"{len(held)} new halt notice(s). Verify current status at Nasdaq."
+            payload["embeds"][0]["fields"][-1]["name"] = "Verify current halt status"
+        keys = [k for row in held[:5] for k in row["halt_keys"]]
+        outcome = radar.deliver_once(store, hook, packet["as_of"], payload, now, keys, namespace="halts")
+        if outcome not in {"quiet", "sent", "already sent"}:
+            raise ValueError("Halt delivery incomplete. Inspect the ledger before retrying.")
+        halt_sent = int(outcome == "sent")
     delivered = 0
     for identity, row in cards:
-        outcome = radar.deliver_once(store, hook, identity, listings.card(row), now, namespace="listing")
+        payload = listings.card(row, halt_unknown=not stamp)
+        outcome = radar.deliver_once(store, hook, identity, payload, now, namespace="listing")
         if outcome not in {"sent", "already sent"}:
             raise ValueError("Exchange alert unconfirmed. Inspect the saved listing receipt.")
         delivered += int(outcome == "sent")
+    if not stamp:
+        raise DataError("Nasdaq halt feed incomplete. Saved listing alerts will not repeat on recovery.")
     return len(text.strip().split(",")), halt_sent, stamp, delivered
 
 

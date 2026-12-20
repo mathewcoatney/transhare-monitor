@@ -319,7 +319,7 @@ def match(data, pairs, directory):
     return rows, cards
 
 
-def card(row):
+def card(row, *, halt_unknown=False):
     f = Filing.from_dict(row["event"])
     proof, basis = (Filing.from_dict(row[k]) for k in ("proof", "basis"))
     symbol = row["ticker"] or "Symbol pending"
@@ -335,6 +335,8 @@ def card(row):
         detail = "Agent name found. The common-share transfer role remains unconfirmed. Check the linked filing."
     if f.form in {"8-A12B/A", "10-12B/A"}:
         detail += " This amendment can update an existing listing. It does not establish a new debut."
+    if halt_unknown:
+        detail = "**Halt feed unavailable. Check Nasdaq directly.**\n" + detail
     if proof.filed > f.filed:
         detail += " The agent disclosure is later than the exchange filing."
     links = [f"[{f.form} · {f.filed}]({f.index_url})",
