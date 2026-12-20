@@ -323,9 +323,9 @@ class Weekdays(unittest.TestCase):
         fetch = self.market.fetch.side_effect
         self.market.fetch.side_effect = [fetch(DIRECTORY), b"<html>temporarily unavailable", fetch(HALTS)]
         self.prepare()
-        with patch.object(wd.time, "sleep") as sleep:
+        with patch.object(wd, "time") as retry_clock:
             wd.deliver(self.env)
-        sleep.assert_called_once_with(2)
+        retry_clock.sleep.assert_called_once_with(2)
         self.assertNotIn("Halt feed unavailable", str(self.hook.send.call_args))
         self.assertEqual(1, self.hook.send.call_count)
 
@@ -334,7 +334,7 @@ class Weekdays(unittest.TestCase):
         fetch = self.market.fetch.side_effect
         self.market.fetch.side_effect = [fetch(DIRECTORY)] + [b"<html>no feed"] * 3
         self.prepare()
-        with patch.object(wd.time, "sleep"), self.assertRaisesRegex(wd.DataError, "halt feed incomplete"):
+        with patch.object(wd, "time"), self.assertRaisesRegex(wd.DataError, "halt feed incomplete"):
             wd.deliver(self.env)
         self.assertEqual((0,0,1), daily.confirmed("2026-12-17", details=True))
         self.assertIn("Halt feed unavailable", str(self.hook.send.call_args))
