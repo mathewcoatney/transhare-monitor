@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from urllib.parse import parse_qs, urlparse
 
-from ipo_monitor.models import Filing
+from ipo_monitor.models import Filing, IssuerHistory
 from ipo_monitor.sec import SecClient, SecError, _SecRedirect, valid_document
 
 
@@ -112,6 +112,22 @@ class SecTests(unittest.TestCase):
         def fetch(url, *_):
             return 200, {}, ("<html>Index unavailable</html>" if url.endswith("-index.htm") else sgml).encode()
         self.assertEqual("Only this primary prospectus", client(fetch).document(filing))
+
+    def test_ipo_resolution_repairs_fee_pointer_with_same_form_and_accession(self):
+        f = Filing("0001234567", "0001234567-26-000001", "F-1/A", "2026-11-30", "ex107.htm")
+        history = IssuerHistory(f.cik, "Example", [f])
+        base = urlparse(f.directory_url).path
+        def row(url):
+            return f'<tr><td>1</td><td>Form</td><td><a href="{url}">F</a></td><td>F-1/A</td></tr>'
+        def resolve(index):
+            sec = client(lambda *_: (200, {}, index.encode()))
+            return sec.resolve(f, history).primary_document
+        self.assertEqual("real.htm", resolve(row(f"/ix?doc={base}/real.htm")))
+        for incorrect in [row(f"{base}/../bad.htm"), row("https://example.org/a.htm"),
+                          row(f"{base}1/other.htm"), row(f"{base}/a.htm")+row(f"{base}/b.htm"),
+                          row(f"{base}/ex107.htm")]:
+            with self.assertRaises(SecError):
+                resolve(incorrect)
 
     def test_index_requires_exact_form_column(self):
         filing = Filing("0001234567", "0001234567-26-000001", "F-1/A", "2026-11-30")

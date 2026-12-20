@@ -1,5 +1,6 @@
 """Exercise exchange discovery independently of IPO inclusion, status and delivery."""
 from datetime import date,timedelta
+from dataclasses import replace
 import copy
 import json
 from pathlib import Path
@@ -66,6 +67,19 @@ class ExchangeTests(unittest.TestCase):
         self.assertIn(self.signal.index_url,str(doc))
         self.assertIn(self.proof.url,str(doc))
         self.assertIn("tradingview.com",str(doc))
+
+    def test_sec_fee_exhibit_instead_of_registration_at_certificate(self):
+        original = filing(7, "S-1/A", 27)
+        self.named = [replace(original, primary_document="ea027327001ex-fee_biolabs.htm")]
+        self.sec.text.return_value = (
+            f'<tr><td>1</td><td>Amendment</td><td><a href="{original.url}">statement</a></td><td>S-1/A</td></tr>'
+            f'<tr><td>3</td><td>Fee</td><td><a href="{self.named[0].url}">fee</a></td><td>EX-FILING FEES</td></tr>')
+        self.documents[original] = DIRECT + " " + BASE
+        rows, cards = l.match(self.collect(), PAIR, DIR)
+        self.assertEqual("Direct listing", rows[0]["route"])
+        self.assertIn(original.url, str(l.card(cards[0][1])))
+        self.assertNotIn("ex-fee", str(l.card(cards[0][1])))
+        self.sec.text.assert_called_once_with(original.index_url)
 
     def test_existing_registration_amendment_carries_context(self):
         self.signals = [filing(1, "8-A12B/A", 2)]

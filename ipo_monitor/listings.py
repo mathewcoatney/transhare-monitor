@@ -14,7 +14,7 @@ import re
 from .analysis import _agent, _compact, _listing, _snippet, filing_text
 from .models import Assessment, Filing
 from .presentation import clean_symbol, exchange_prefix, md, plain
-from .sec import ACCESSION, AGENTS, FORMS, SecError, valid_document
+from .sec import ACCESSION, AGENTS, FORMS, SecError, correct_primary, valid_document
 
 SEED = Path("research/listing-history.json")
 SIGNALS = ("8-A12B", "10-12B", "CERT")
@@ -173,15 +173,14 @@ def _review(sec, h, accessions, start, day, previous, recent_ipos):
     # disclosure separately even if the registration does not name the agent.
     latest_named = next((f for f in docs if f.accession in accessions), None)
     for f in docs:
-        if not f.primary_document:
-            raise SecError("Missing primary exchange document.")
         if not signal and f.form not in FORMS | {"POS AM", "8-K", "6-K", "S-3", "S-3/A", "F-3", "F-3/A", "1-A", "1-A/A"}:
             continue
-        raw = sec.document(f)
+        primary = correct_primary(sec, f)
+        raw = sec.document(primary)
         if not signal and not re.search(
                 r"direct[\s-]+list|up[ -]?list|over.the.counter|\botc|pink sheets", raw, re.I):
             continue
-        d = read_document(f, raw)
+        d = read_document(primary, raw)
         if f == registration:
             registered = d
         if f == most_recent and not d["verified"] and latest_named and f.filed >= latest_named.filed:
@@ -207,6 +206,7 @@ def _review(sec, h, accessions, start, day, previous, recent_ipos):
         prior = next((f for f in rows if f.filed <= signal.filed and f.form in FORMS | {"POS AM"}
                       and f not in docs and (date.fromisoformat(signal.filed)-date.fromisoformat(f.filed)).days <= 180), None)
         if prior:
+            prior = correct_primary(sec, prior)
             detail = read_document(prior, sec.document(prior))
             if detail["route"]:
                 route = detail

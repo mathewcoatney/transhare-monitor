@@ -9,6 +9,7 @@ import json
 import re
 import time
 from collections import Counter
+from dataclasses import replace
 from datetime import date, timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -86,6 +87,33 @@ class _IndexParser(HTMLParser):
             self.cell = None
         elif tag == "tr" and self.cells:
             self.rows.append((self.cells, self.hrefs))
+
+
+def correct_primary(sec, filing: Filing) -> Filing:
+    """Some SEC submissions point to a fee exhibit instead of the prospectus.
+
+    Resolve only the exact form in the same accession. A keyword match in
+    an exhibit is never authorization to treat the exhibit as the filing.
+    """
+    if filing.primary_document and not re.search(
+            r"(?:ex(?:hibit)?[-_.]?(?:filing[-_.]?)?fees?|filing[-_.]?fees?|ex[-_.]?107)(?:[_.-]|$)",
+            filing.primary_document, re.I):
+        return filing
+    index = _IndexParser()
+    index.feed(sec.text(filing.index_url))
+    names = set()
+    for cells, hrefs in index.rows:
+        if len(cells) < 4 or cells[3].upper() != filing.form or not hrefs:
+            continue
+        href = re.sub(r"^/ix(?:viewer/doc/action)?[?]doc=", "", hrefs[0])
+        if href.startswith("/Archives/"):
+            href = "https://www.sec.gov" + href
+        prefix = filing.directory_url + "/"
+        if href.startswith(prefix) and valid_document(href[len(prefix):]):
+            names.add(href[len(prefix):])
+    if len(names) != 1 or filing.primary_document in names:
+        raise SecError("Missing or ambiguous primary form in the SEC filing index.")
+    return replace(filing, primary_document=names.pop())
 
 
 class SecClient:
@@ -444,7 +472,7 @@ class SecClient:
                 if (canonical.form not in FORMS or canonical.form != filing.form
                         or canonical.filed != filing.filed or canonical.cik != filing.cik):
                     raise SecError("SEC search and issuer history disagree on form, date or issuer.")
-                return canonical
+                return correct_primary(self, canonical)
         raise SecError("Search hit is not yet in issuer submissions; it will be retried.")
 
     def document(self, filing: Filing) -> str:
