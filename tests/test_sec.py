@@ -43,13 +43,13 @@ class SecTests(unittest.TestCase):
             if params["q"] in (['"VStock"'], ['"V Stock"']):
                 return response(page([]))
             return response(page([hit(i) for i in range(offset + 1, min(offset + 100, 134) + 1)], 134))
-        found = client(fetch).search(date(2026, 11, 23), date(2026, 11, 30))
+        found = client(fetch).search(date(2026, 11, 23), date(2026, 11, 30), forms={"F-1/A"})
         self.assertEqual(134, len(found))
         self.assertEqual([('"Transhare"', 0), ('"Transhare"', 100), ('"VStock"', 0), ('"V Stock"', 0)], calls)
         self.assertEqual("", found[0].primary_document, "Search exhibits must not become primary documents")
 
     def test_same_accession_from_multiple_agents_is_deduplicated(self):
-        found = client(lambda *_: response(page([hit()]))).search(date(2026, 11, 30), date(2026, 11, 30))
+        found = client(lambda *_: response(page([hit()]))).search(date(2026, 11, 30), date(2026, 11, 30), forms={"F-1/A"})
         self.assertEqual(1, len(found))
 
     def test_repeated_or_missing_page_does_not_claim_complete(self):

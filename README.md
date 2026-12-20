@@ -17,7 +17,7 @@ Each qualified new issuer receives a compact card with its company and disclosed
 | **EFFECTIVE** | SEC submissions show an effectiveness notice for the same registration. This does not establish the first trading day. |
 | **FINAL PROSPECTUS** | A qualifying IPO final prospectus was filed within the configured freshness window. Live trading has not been independently verified. |
 
-Five amendments no longer mean “pricing soon.” A 424B4 no longer means “live.” Offered shares are not labeled as verified tradable float. Cayman incorporation and China/Hong Kong operations remain separate facts.
+Five amendments no longer mean “pricing soon.” A final prospectus does not prove live trading. Offered shares are not labeled as verified tradable float. Cayman incorporation and China/Hong Kong operations remain separate facts.
 
 ## Following listed IPOs
 
@@ -27,9 +27,9 @@ Keep proposed symbols separate from verified listings. The common-share list exc
 
 ## What qualifies
 
-The monitor searches SEC full-text filings for Transhare and VStock, then reads the issuer's primary prospectus and submission history. It covers `S-1`, `S-1/A`, `F-1`, `F-1/A` and `424B4`.
+The monitor searches SEC full-text filings for Transhare and VStock, then reads the issuer's primary prospectus and submission history. It checks registrations (`S-1`, `F-1`), amendments (`S-1/A`, `F-1/A`) and prospectuses (`424B1`, `424B3`, `424B4`) in independent queries. SEC full-text search can silently return only amendments when these families are combined. Duplicate filings across results count once. The weekday collector also checks the last 14 calendar days of B1/B4 filings across all issuers for transfer-agent names missing from keyword results.
 
-A candidate must establish its own initial public offering, a current or appointed target transfer-agent role, and its own proposed or approved NASDAQ/NYSE listing. SPACs are included. Resales, secondary offerings, shelves, already-public issuers, OTC-only names and stale final prospectuses are excluded or held for review. Ambiguous evidence does not produce an alert.
+A candidate must establish its own initial or first listed public offering, a current or appointed target transfer-agent role, and its own proposed or approved NASDAQ/NYSE listing. SPACs are included. Resales, secondary offerings, shelves, already-public issuers, OTC-only names and stale final prospectuses are excluded or held for review. A previously reporting issuer requires explicit first-market evidence in a final prospectus. Ambiguous evidence does not produce an alert. The listed research file includes verified first listed offerings, identified separately in the filing record. Direct listings, OTC intentions and uplistings are distinct from these primary offerings.
 
 The first scan looks back 45 days to establish context. Later scans overlap the previous seven days and recover missed coverage after an outage. Introductions require a filing no more than seven calendar days old. A final prospectus must also be within two weekdays, so a Friday filing can be reviewed on Monday. Older research candidates can appear in the scan report without being sent to Discord.
 

@@ -31,6 +31,14 @@ GitHub can delay or drop scheduled starts. Every attempt uses the same concurren
 
 The initial research window is 45 days. Afterward the collector starts seven days before the last successful coverage watermark or seven days before today, whichever is earlier. An outage therefore extends coverage. Introductions require a filing within seven calendar days. Finals also require at most two elapsed weekdays, counting Monday through Friday. The daily cap is five IPO cards and one halt digest of up to five new notices. The listing report retains additional notices.
 
+## SEC coverage checks
+
+The three search families run separately per name. Never add a slash amendment form to a query for originals or prospectuses. A live replay for December 20, 2025 through December 20, 2026 returned only amendments from the combined query even though each result count appeared exact. The collector deduplicates by CIK and accession and confirms each selected primary against issuer history.
+
+Inspect `filings_by_form` in the last receipt, `discovered_by_form` in the health report, and `sec_coverage` in the run packet. The packet includes a separate 14-day B1/B4 check across all issuers. It checks primary documents for missing name hits. These candidates go through the same issuer, role, venue and freshness checks. Form-only results cannot silently lose known recent filings. A document error or a missing previously qualified in-window filing keeps the listing refresh incomplete. Inspect `coverage_errors` and `inventory_error` before retrying. Independently verified IPO cards retain their receipts.
+
+When changing qualification rules, replay affected cached documents through `radar.final_record` before releasing a new seed. The two-year window advances with filing dates. An expired filing can leave the list even if the issuer still trades. The current directory check can also hold a changed symbol, exchange or delisting. Do not use the list as a permanent historical archive.
+
 ## Understanding the output
 
 Open **Actions → Transhare IPO Intelligence → the run**. The readable report appears in the run summary. The artifact `ipo-monitor-<run ID>-<attempt>` retains `output/` and recovery state for 30 days. Start with `report.md`, `health.json` and `delivery-status.json`.

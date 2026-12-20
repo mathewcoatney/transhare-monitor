@@ -13,9 +13,8 @@ from html import unescape
 from html.parser import HTMLParser
 
 from .models import Assessment, Evidence, Filing, IssuerHistory
+from .sec import FINALS, FORMS as SUPPORTED_FORMS
 
-
-SUPPORTED_FORMS = {"S-1", "S-1/A", "F-1", "F-1/A", "424B4"}
 PERIODIC_FORMS = {"10-K", "10-K/A", "10-Q", "10-Q/A", "20-F", "20-F/A", "40-F", "40-F/A"}
 _BLOCKS = {"p", "div", "tr", "h1", "h2", "h3", "h4", "h5", "li", "br", "hr", "table"}
 _TRANSLATE = str.maketrans({"\u00a0": " ", "\u200b": "", "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u2212": "-"})
@@ -113,7 +112,7 @@ def _later(candidate: Filing, selected: Filing) -> bool:
         return candidate.accepted_at > selected.accepted_at
     # A final prospectus or withdrawal on the same date supersedes a preliminary
     # filing when exact acceptance timestamps are unavailable.
-    return candidate.form.upper() in {"424B4", "424B3", "RW"} and selected.form.upper() != candidate.form.upper()
+    return candidate.form.upper() in (FINALS | {"RW"}) and selected.form.upper() != candidate.form.upper()
 
 
 def _ipo_statement(cover: str, company: str = "") -> re.Match[str] | None:
@@ -162,15 +161,15 @@ def _non_ipo_reason(cover: str) -> tuple[str, re.Match[str]] | None:
                 # future risk scenario, not evidence that trading has started.
                 prefix = cover[max(0, match.start() - 250):match.start()]
                 clause = re.split(r"[.;!?]", prefix)[-1]
-                if re.search(r"\b(?:if|assuming|when|once|until|unless|whether|provided|upon|after|before|should|expect|anticipate|intend|plan|subject\s+to|in\s+the\s+event)\b", clause, re.I):
+                if re.search(r"\b(?:if|assuming|when|once|until|unless|whether|provided|upon|after|before|should|expect|anticipate|intend|plan|subject\s+to|in\s+the\s+event|commencing\s+on\s+the\s+(?:first\s+)?date\s+on\s+which)\b", clause, re.I):
                     continue
             return reason, match
     return None
 
 
 def _agent(result: Assessment, text: str) -> None:
-    agent_pattern = r"(?:Transhare(?:\s+Corporation)?|V\s*Stock\s+Transfer(?:,?\s*(?:LLC|L\.L\.C\.))?)"
-    role = r"transfer\s+agent(?:\s+and\s+(?:(?:branch\s+)?registrar|warrant\s+agent))?"
+    agent_pattern = r"(?:Transhare(?:\s+Corporation)?|V[\s-]*Stock\s+Transfer(?:,?\s*(?:LLC|L\.L\.C\.))?)"
+    role = r"transfer\s+agent(?:\s+and\s+(?:(?:branch\s+)?registrar|warrant\s+agent))?,?"
     patterns = [
         rf"\b(?:Our\s+)?{role}\s*(?:(?:for|of)\s+[^.;]{{1,120}}?\s+)?(?:is|will\s+be|shall\s+be|:)\s*(?P<agent>{agent_pattern})\b",
         rf"\b(?P<agent>{agent_pattern})\s*(?:,\s*[^.;]{{0,180}}?\s*)?(?:is|will\s+(?:act|serve)\s+as|serves\s+as|acts\s+as)\s+(?:our|the)\s+{role}\b",
@@ -206,7 +205,7 @@ def _agent(result: Assessment, text: str) -> None:
 
 
 def _listing(result: Assessment, cover: str) -> None:
-    exchange = r"(?P<exchange>(?:the\s+)?(?:Nasdaq(?:\s+(?:Capital|Global(?:\s+Select)?|Stock)\s+Market)?|NYSE\s+American|New\s+York\s+Stock\s+Exchange|NYSE))"
+    exchange = r"(?P<exchange>(?:the\s+){0,2}(?:Nasdaq(?:\s+(?:Capital|Global(?:\s+Select)?|Stock)\s+Market)?|NYSE\s+American|New\s+York\s+Stock\s+Exchange(?:\s+American)?|NYSE))"
     patterns = [
         rf"\bWe\s+(?:have\s+applied|applied|will\s+apply|intend(?:\s+to\s+apply)?|plan(?:\s+to\s+apply)?|expect|have\s+been\s+approved|have\s+submitted\s+an\s+application)\s+(?:to|for)\s+(?:list|listing(?:\s+of)?)\b[^.;]{{0,220}}?\bon\s+{exchange}\b",
         rf"\bWe\s+(?:have\s+applied|have\s+been\s+approved|will\s+apply|intend\s+to\s+apply)\s+to\s+have\s+our\b[^.;]{{0,170}}?\blisted\s+on\s+{exchange}\b",
@@ -217,6 +216,7 @@ def _listing(result: Assessment, cover: str) -> None:
         rf"\b(?:The\s+)?{_SECURITY}\s+(?:offered\s+(?:hereby|in\s+this\s+offering)\s+)?(?:have\s+been|are)\s+approved\s+for\s+listing\s+on\s+{exchange}\b",
     ]
     patterns += [
+        rf"\bWe\s+(?:have\s+)?received\s+(?:the\s+)?approval\s+to\s+list\s+our\s+{_SECURITY}\s+(?:on|from)\s+{exchange}\b",
         rf"""\bOur\s+(?:[A-Za-z-]+\s+){{0,5}}(?:stock|shares?|units|ADSs?)\s+(?:has\s+been|have\s+been|is|are)\s+approved\s+for\s+listing\s+under\s+the\s+(?:trading\s+)?symbol\s+["'](?P<reserved_ticker>(?-i:[A-Z][A-Z0-9.]{{0,9}}))["']\s+on\s+{exchange}\b""",
         rf"\bWe\s+have\s+received\s+the\s+approval\s+letter\s+to\s+have\s+our\s+[^.;]{{1,100}}?\s+listed\s+on\s+{exchange}\b",
         rf"\bWe\s+have\s+received\s+the\s+approval\s+letter\s+from\s+{exchange}(?:\s*\([^)]{{1,30}}\))?(?=\s+under\s+the\s+symbol)",
@@ -288,7 +288,7 @@ def _terms(result: Assessment, text: str, ipo: re.Match[str]) -> None:
         prefix = cover[max(0, exact.start() - 70):exact.start()]
         if not re.search(r"\b(?:assum(?:e|ed|ing)|midpoint|illustrat(?:ive|ion)|hypothetical)\b", prefix, re.I):
             amount = exact.group(1)
-            suffix = "stated IPO price" if result.filing.form.upper() == "424B4" else "proposed"
+            suffix = "stated IPO price" if result.filing.form.upper() in FINALS else "proposed"
             if exact.group().lower().startswith("each unit"):
                 suffix += " per unit"
             _fact(result, "offer_price", f"${amount} {suffix}", cover, exact)
@@ -412,13 +412,22 @@ def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_
         return result
     available = [item for item in history.filings if _date(item.filed) and _date(item.filed) <= as_of]
     periodic = [item for item in available if item.form.upper() in PERIODIC_FORMS]
-    if periodic:
+    # A reporting history can predate an exchange debut. Require affirmative
+    # first-market language and a primary offering, not just a Nasdaq reference.
+    visible = filing_text(document)
+    text = _compact(visible)
+    front = text[:24000]
+    first_listed = re.search(r"\bthis is our first listed public offering\b", front, re.I)
+    no_market = re.search(
+        r"\b(?:there (?:is|has been|had been|was) (?:(?:currently|presently) )?no (?:established )?public (?:trading )?market"
+        r"|there has never been,? any (?:established )?public (?:trading )?market) for our\b", front, re.I)
+    debut = no_market and (first_listed or _ipo_statement(front, result.company))
+    prior_trade = re.search(r"\b(?:previously|formerly|currently) (?:listed|quoted|traded)\b", front, re.I)
+    if periodic and not (form in FINALS and debut and not prior_trade):
         result.disposition = "rejected"
         earliest = min(periodic, key=lambda item: item.filed)
         result.reasons.append(f"Issuer has periodic-report history ({earliest.form}, {earliest.filed}); excluded from the fresh-IPO feed.")
         return result
-    visible = filing_text(document)
-    text = _compact(visible)
     if not text:
         result.reasons.append("Primary prospectus text is unavailable.")
         return result
@@ -429,13 +438,13 @@ def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_
         result.amendment_count += 1
     if not filing.file_number:
         result.warnings.append("Registration file number unavailable; amendment/effectiveness linkage is unverified.")
-    closed = [item for item in same_deal if item.form.upper() in {"RW", "424B4", "424B3"} and _later(item, filing)]
+    closed = [item for item in same_deal if item.form.upper() in (FINALS | {"RW"}) and _later(item, filing)]
     if closed:
         latest = max(closed, key=lambda item: (item.filed, item.accepted_at))
         result.disposition = "rejected"
         result.reasons.append(f"Superseded by later {latest.form} on {latest.filed}; stale pipeline filing suppressed.")
         return result
-    if form == "424B4" and final_age(filed, as_of) > max(0, recent_final_days):
+    if form in FINALS and final_age(filed, as_of) > max(0, recent_final_days):
         result.disposition = "rejected"
         result.reasons.append(f"Final prospectus is more than {max(0, recent_final_days)} weekdays old. Stale final alert suppressed.")
         return result
@@ -445,14 +454,18 @@ def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_
         result.reasons.append(non_ipo[0])
         _fact(result, "exclusion", non_ipo[0], cover, non_ipo[1])
         return result
-    ipo = _ipo_statement(cover, result.company)
+    ipo = first_listed if first_listed and no_market and not prior_trade else _ipo_statement(cover, result.company)
     if not ipo:
         if re.search(r"\b(?:filed\s+solely\b[^.]{0,160}\bexhibits?|does\s+not\s+contain\s+copies\s+of\s+the\s+prospectus)\b", cover, re.I):
             result.reasons.append("Exhibit-only amendment does not reproduce the prospectus; prior terms are not silently inherited.")
             return result
         result.reasons.append("Issuer's own explicit initial-public-offering statement was not found on the prospectus cover.")
         return result
-    _fact(result, "ipo", "Issuer explicitly describes its own initial public offering", cover, ipo)
+    if ipo is first_listed:
+        _fact(result, "ipo", "First listed public offering", cover, ipo)
+        result.warnings.append("Issuer describes its first listed public offering. Review earlier reporting history.")
+    else:
+        _fact(result, "ipo", "Issuer explicitly describes its own initial public offering", cover, ipo)
     mixed = re.search(r"\b(?:contains\s+disclosure\b[^.]{0,120}\btwo\s+separate\s+final\s+prospectuses|Resale\s+Shares\b[^.]{0,180}\bconcurrently\s+with\s+our\s+initial\s+public\s+offering)\b", cover, re.I)
     if not mixed:
         mixed = re.search(r"\b(?:shares\s+offered\s+by\s+(?:the\s+)?selling\s+(?:share|stock)holders|(?:resale|selling\s+shareholder)\s+prospectus\s+(?:is|covers|relates)|(?:shares|securities)\s+to\s+be\s+sold\s+by\s+(?:the\s+)?selling\s+(?:share|stock)holders)\b", cover[:10000], re.I)
@@ -460,7 +473,7 @@ def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_
         result.reasons.append("Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO.")
         _fact(result, "concurrent_resale", "Separate IPO and resale prospectuses in the same registration", cover, mixed)
         return result
-    earlier_finals = [item for item in same_deal if item.form.upper() in {"424B4", "424B3"} and item.accession != filing.accession and item.filed < filing.filed]
+    earlier_finals = [item for item in same_deal if item.form.upper() in FINALS and item.accession != filing.accession and item.filed < filing.filed]
     if earlier_finals:
         result.reasons.append("Earlier final prospectus exists; fresh IPO status requires review.")
         return result
@@ -469,9 +482,10 @@ def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_
     _terms(result, cover, ipo)
     _research(result, text, cover)
     _flags(result, cover)
-    if form == "424B4":
+    if form in FINALS:
         result.stage = "FINAL PROSPECTUS"
-        result.stage_detail = "Final IPO prospectus filed; trading start is unconfirmed."
+        result.stage_detail = ("First listed public offering filed; trading start is unconfirmed."
+                               if ipo is first_listed else "Final IPO prospectus filed; trading start is unconfirmed.")
     elif "price_range" in result.facts or "offer_price" in result.facts:
         result.stage = "TERMS FILED"
         result.stage_detail = "Proposed offering terms disclosed; pricing and launch date are unconfirmed."
@@ -479,7 +493,7 @@ def analyze_filing(filing: Filing, document: str, history: IssuerHistory, *, as_
     if effectiveness:
         effect = max(effectiveness, key=lambda item: (item.filed, item.accepted_at))
         result.facts["effectiveness"] = Evidence(f"SEC effectiveness notice filed {effect.filed}", f"SEC submissions records list Form EFFECT for registration {filing.file_number}, accession {effect.accession}, filed {effect.filed}. This is not a trading-start confirmation.", effect.url)
-        if form != "424B4":
+        if form not in FINALS:
             result.stage = "EFFECTIVE"
             result.stage_detail = "SEC effectiveness notice found for this registration; pricing and trading start are unconfirmed."
     if not result.transfer_agent:

@@ -8,9 +8,11 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections import Counter
 from datetime import date, timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
+from http.client import IncompleteRead
 from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
@@ -18,7 +20,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .models import Filing, IssuerHistory
 
-FORMS = frozenset({"S-1", "F-1", "S-1/A", "F-1/A", "424B4"})
+REGISTRATIONS = frozenset({"S-1", "F-1"})
+AMENDMENTS = frozenset({"S-1/A", "F-1/A"})
+FINALS = frozenset({"424B1", "424B3", "424B4"})
+FORMS = REGISTRATIONS | AMENDMENTS | FINALS
 AGENTS = ("Transhare", "VStock", "V Stock")
 ACCESSION = re.compile(r"^\d{10}-\d{2}-\d{6}$")
 MAX_BYTES = 35 * 1024 * 1024
@@ -86,7 +91,7 @@ class _IndexParser(HTMLParser):
 class SecClient:
     def __init__(self, user_agent: str, *, fetch: Callable = _fetch,
                  sleep: Callable = time.sleep, clock: Callable = time.monotonic,
-                 delay: float = 0.7, retries: int = 4):
+                 delay: float = 0.7, retries: int = 4, check_finals: bool = False):
         if not user_agent or ("@" not in user_agent and "https://" not in user_agent) or any(c in user_agent for c in "\r\n"):
             raise ValueError("SEC_USER_AGENT must identify the monitor and provide a contact address.")
         self.user_agent = user_agent
@@ -95,6 +100,11 @@ class SecClient:
         self.last_request = -100.0
         self.requests = 0
         self._histories: dict[str, IssuerHistory] = {}
+        self.check_finals = check_finals
+        self.coverage: list[dict] = []
+        self.coverage_errors: list[str] = []
+        self._recent: dict[str, Filing] = {}
+        self._recent_end: date | None = None
 
     def _get(self, url: str) -> bytes:
         parsed = urlparse(url)
@@ -109,12 +119,18 @@ class SecClient:
                     "User-Agent": self.user_agent,
                     "Accept": "application/json,text/html,application/xml,text/plain;q=0.9,*/*;q=0.5",
                 }, 35)
-            except (URLError, TimeoutError, OSError):
+            except (URLError, TimeoutError, OSError, IncompleteRead):
                 status, headers, body = 0, {}, b""
             if status == 200:
-                if not body:
-                    raise SecError(f"Empty SEC response from {parsed.hostname}.")
-                return body
+                length = next((v for k, v in headers.items() if k.lower() == "content-length"), None)
+                if body and (length is None or str(length) == str(len(body))):
+                    head = body[:4096].lower()
+                    if any(token in head for token in (b"your request originates from an undeclared",
+                                                       b"request rate threshold exceeded",
+                                                       b"<title>access denied")):
+                        raise SecError("SEC returned an access notice in place of a document.")
+                    return body
+                status = 0  # empty or cut short, even with HTTP 200
             if status not in {0, 429, 500, 502, 503, 504}:
                 if status == 403:
                     message = body.lower()
@@ -163,16 +179,77 @@ class SecClient:
             raise ValueError("Unsupported SEC search form.")
         if start > end:
             raise ValueError("Search start must not follow end.")
+        forms = frozenset(forms)
         filings: dict[str, Filing] = {}
-        for agent in AGENTS:
-            for hit in self._search_window(agent, start, end, forms):
-                filing = self._from_hit(hit)
-                if filing.form not in forms:
-                    raise SecError("SEC returned a filing outside the requested forms.")
-                if not (start.isoformat() <= filing.filed <= end.isoformat()):
-                    raise SecError("SEC search returned a filing outside its requested date window.")
-                filings[filing.key] = filing
+        # EFTS can return ONLY amendments with an exact total and no errors
+        # when /A is mixed with original registrations or final prospectuses.
+        # Query the families independently. Root searches can ALSO return /A.
+        for family in (REGISTRATIONS, AMENDMENTS, FINALS):
+            requested = forms & family
+            if not requested:
+                continue
+            for agent in AGENTS:
+                batch = self._checked_hits(agent, start, end, requested)
+                for filing in batch:
+                    if filing.form not in forms:
+                        continue
+                    previous = filings.setdefault(filing.key, filing)
+                    if (previous.form, previous.filed) != (filing.form, filing.filed):
+                        raise SecError("SEC searches disagree about the same filing.")
+        if self.check_finals and {"424B1", "424B4"} <= forms:
+            if self._recent_end != end:
+                self._recent_end = end
+                self._recent = self._check_recent(end, filings)
+            for key, filing in self._recent.items():
+                if start.isoformat() <= filing.filed <= end.isoformat():
+                    filings.setdefault(key, filing)
         return sorted(filings.values(), key=lambda f: (f.filed, f.accepted_at, f.accession), reverse=True)
+
+    def _checked_hits(self, agent, start, end, forms):
+        batch = {}
+        for hit in self._search_window(agent, start, end, forms):
+            filing = self._from_hit(hit)
+            if filing.form not in forms and not (filing.form in AMENDMENTS and filing.form[:-2] in forms):
+                raise SecError("SEC returned a filing outside the requested form family.")
+            if not (start.isoformat() <= filing.filed <= end.isoformat()):
+                raise SecError("SEC search returned a filing outside its requested date window.")
+            old = batch.setdefault(filing.key, filing)
+            if (old.form, old.filed) != (filing.form, filing.filed):
+                raise SecError("SEC documents disagree about their filing identity.")
+        self.coverage.append(dict(agent=agent or "all issuers", start=start.isoformat(), end=end.isoformat(),
+                                  requested=sorted(forms), counts=dict(Counter(f.form for f in batch.values()))))
+        return batch.values()
+
+    def _check_recent(self, end, known):
+        """Cross-check recent B1/B4 by form without requiring a keyword hit.
+
+        Only use the canonical primary document for the fallback. It must still
+        pass the same role and IPO review. Make gaps visible without blocking
+        delivery of independently verified cards.
+        """
+        found = {}
+        try:
+            rows = self._checked_hits("", end - timedelta(days=13), end, {"424B1", "424B4"})
+        except (SecError, ValueError) as exc:
+            self.coverage_errors.append(f"Recent final search incomplete: {exc}")
+            return found
+        indexed = {f.accession for f in rows}
+        expected = {f.accession for f in known.values() if f.form in {"424B1", "424B4"}
+                    and (end - timedelta(days=13)).isoformat() <= f.filed <= end.isoformat()}
+        if not expected.issubset(indexed):
+            self.coverage_errors.append("Form-only SEC query omitted a known recent prospectus.")
+        for filing in rows:
+            if filing.key in known:
+                continue
+            try:
+                primary = self.resolve(filing, self.history(filing.cik))
+                content = re.sub(r"<[^<>]{1,8192}>", " ", self.document(primary))
+                if re.search(r"\b(?:transhare|v[\s-]*stock\s+transfer)\b", content, re.I):
+                    found[filing.key] = primary
+            except (SecError, ValueError) as exc:
+                self.coverage_errors.append(f"{filing.key} · {exc}")
+        self.coverage[-1]["additional_matches"] = sorted(found)
+        return found
 
     def _search_window(self, agent: str, start: date, end: date, forms=FORMS) -> list[dict]:
         offset, total, result, fingerprints = 0, None, [], set()
@@ -308,8 +385,9 @@ class SecClient:
     def resolve(self, filing: Filing, history: IssuerHistory) -> Filing:
         for canonical in history.filings:
             if canonical.accession == filing.accession:
-                if canonical.form not in FORMS:
-                    raise SecError("Search hit is not a supported primary registration filing.")
+                if (canonical.form not in FORMS or canonical.form != filing.form
+                        or canonical.filed != filing.filed or canonical.cik != filing.cik):
+                    raise SecError("SEC search and issuer history disagree on form, date or issuer.")
                 return canonical
         raise SecError("Search hit is not yet in issuer submissions; it will be retried.")
 

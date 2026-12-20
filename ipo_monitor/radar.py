@@ -14,14 +14,14 @@ from zoneinfo import ZoneInfo
 
 from . import quiet
 from .quiet_card import digest, selected
-from .analysis import PERIODIC_FORMS, analyze_filing
+from .analysis import analyze_filing
 from .delivery import DiscordWebhook
 from .forward import observe, scorecard
 from .market import (DIRECTORY, HALTS, HALT_PAGE, LISTINGS, STATUS, DataError, MarketClient,
                      measure, parse_directory, parse_halts, sec_pairs, sessions)
 from .persistence import GitCheckpoint
 from .presentation import clean_symbol, exchange_prefix, md
-from .sec import SecClient, SecError
+from .sec import FINALS, SecClient, SecError
 from .state import StateStore
 
 ROOT = Path("research")
@@ -36,14 +36,15 @@ def final_record(sec, filing):
     """Reconstruct the IPO at the final prospectus date. Later 10-Ks are expected."""
     history = sec.history(filing.cik)
     f = sec.resolve(filing, history)
-    if f.form != "424B4" or f.cik != filing.cik or f.filed != filing.filed:
+    if f.form not in FINALS or f.form != filing.form or f.cik != filing.cik or f.filed != filing.filed:
         raise DataError("Final disagrees with canonical SEC metadata.")
-    public = any(x.form in PERIODIC_FORMS and x.filed <= f.filed for x in history.filings)
-    a = analyze_filing(f, "" if public else sec.document(f), history, as_of=date.fromisoformat(f.filed))
+    a = analyze_filing(f, sec.document(f), history, as_of=date.fromisoformat(f.filed))
     record = dict(filed=f.filed, disposition=a.disposition, url=f.url)
     if a.eligible:
         record.update(ticker=clean_symbol(a.ticker), exchange=exchange_prefix(a.exchange),
                       agent=a.transfer_agent, spac=a.is_spac, issuer=a.company)
+        if a.facts["ipo"].value == "First listed public offering":
+            record["offering_type"] = "First listed public offering"
         for field in ["offered_shares", "offer_price", "underwriter", "operations", "domicile"]:
             if field in a.facts:
                 record[field] = a.facts[field].value
@@ -55,9 +56,15 @@ def final_record(sec, filing):
 def inventory(sec, today, cache, errors):
     # Re-query the entire window to pick up late indexing and removals. Only
     # reconstruct newly seen accessions. The seed is public SEC evidence only.
-    hits = sec.search(today - timedelta(days=729), today, forms={"424B4"})
+    start = today - timedelta(days=729)
+    hits = sec.search(start, today, forms=FINALS)
     if not hits and cache:
         raise DataError("Unexpectedly empty two-year discovery. Keeping prior coverage.")
+    expected = {key for key, item in cache.items() if item.get("disposition") == "eligible"
+                and start.isoformat() <= item["filed"] <= today.isoformat()}
+    missing = expected.difference(f.key for f in hits)
+    if missing:
+        raise DataError(f"SEC search lost {len(missing)} in-window qualified filings. Inspect {min(missing)}.")
     result = {}
     for filing in hits:
         try:
