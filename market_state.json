@@ -246,8 +246,10 @@
     "listing:0001938570:0001193125-26-501786:watch": {
       "attempted_at": "2026-12-21T12:17:08.505226+00:00",
       "cik": "aggregate",
+      "error": "",
       "filing_key": "listing:0001938570:0001193125-26-501786:watch",
       "halt_keys": [],
+      "message_id": "1584545263085822136",
       "payload": {
         "allowed_mentions": {
           "parse": []
@@ -286,7 +288,8 @@
         "username": "Transhare • Listings"
       },
       "quiet_keys": [],
-      "status": "sending"
+      "sent_at": "2026-12-21T12:17:10.260627+00:00",
+      "status": "sent"
     },
     "volume:2026-12-16": {
       "attempted_at": "2026-12-17T14:47:23.653510+00:00",
