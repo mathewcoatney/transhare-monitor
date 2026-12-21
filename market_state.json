@@ -339,6 +339,51 @@
       "sent_at": "2026-12-21T12:17:13.655577+00:00",
       "status": "sent"
     },
+    "listing:0001987189:0001213900-26-117591:listed": {
+      "attempted_at": "2026-12-21T12:17:15.238452+00:00",
+      "cik": "aggregate",
+      "filing_key": "listing:0001987189:0001213900-26-117591:listed",
+      "halt_keys": [],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 3651987,
+            "description": "**Smart Logistics Global Ltd**\nSEC and exchange directories agree. Verify the first trade and current halt status. This amendment can update an existing listing. It does not establish a new debut. The agent disclosure is later than the exchange filing.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Venue",
+                "value": "NASDAQ"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "Transhare Corporation"
+              },
+              {
+                "name": "Filing excerpt",
+                "value": "Nasdaq Capital Market under the symbol \"SLGB.\" Transfer agent: The transfer agent and registrar for our Class A Ordinary Shares is Transhare Corporation. 10 RISK FACTORS An investment in our ordinary shares involves a high"
+              },
+              {
+                "name": "Verify",
+                "value": "[8-A12B/A · 2026-11-09](https://www.sec.gov/Archives/edgar/data/1987189/000121390026117591/0001213900-26-117591-index.htm)  ·  [Agent evidence · 2026-12-11](https://www.sec.gov/Archives/edgar/data/1987189/000121390026129001/ea0314945-f1_smart.htm)  ·  [Daily chart](https://www.tradingview.com/chart/?symbol=NASDAQ%3ASLGB&interval=1D)"
+              }
+            ],
+            "footer": {
+              "text": "SEC CIK 0001987189  •  Exchange review"
+            },
+            "title": "SLGB  ·  Exchange filing  ·  Listing matched",
+            "url": "https://www.sec.gov/Archives/edgar/data/1987189/000121390026117591/0001213900-26-117591-index.htm"
+          }
+        ],
+        "username": "Transhare • Listings"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "volume:2026-12-16": {
       "attempted_at": "2026-12-17T14:47:23.653510+00:00",
       "cik": "aggregate",
