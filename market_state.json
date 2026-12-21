@@ -387,6 +387,51 @@
       "sent_at": "2026-12-21T12:17:16.952443+00:00",
       "status": "sent"
     },
+    "listing:0002039072:0001354457-26-001010:listed": {
+      "attempted_at": "2026-12-21T12:17:18.344934+00:00",
+      "cik": "aggregate",
+      "filing_key": "listing:0002039072:0001354457-26-001010:listed",
+      "halt_keys": [],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 3651987,
+            "description": "**DAVION HEALTHCARE PLC**\nSEC and exchange directories agree. Verify the first trade and current halt status. The agent disclosure is later than the exchange filing.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Venue",
+                "value": "NASDAQ"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "name": "Filing excerpt",
+                "value": "through The Depository Trust Company, with Cede & Co. as nominee. Our transfer agent and registrar in the United States is VStock Transfer, LLC. We have only one class of shares. Authority to Allot Shares; Pre-emp"
+              },
+              {
+                "name": "Verify",
+                "value": "[CERT · 2026-10-21](https://www.sec.gov/Archives/edgar/data/2039072/000135445726001010/0001354457-26-001010-index.htm)  ·  [Agent evidence · 2026-12-17](https://www.sec.gov/Archives/edgar/data/2039072/000168316826009619/davion_f3.htm)  ·  [Daily chart](https://www.tradingview.com/chart/?symbol=NASDAQ%3ADAVI&interval=1D)"
+              }
+            ],
+            "footer": {
+              "text": "SEC CIK 0002039072  •  Exchange review"
+            },
+            "title": "DAVI  ·  Direct listing  ·  Listing matched",
+            "url": "https://www.sec.gov/Archives/edgar/data/2039072/000135445726001010/0001354457-26-001010-index.htm"
+          }
+        ],
+        "username": "Transhare • Listings"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "volume:2026-12-16": {
       "attempted_at": "2026-12-17T14:47:23.653510+00:00",
       "cik": "aggregate",
