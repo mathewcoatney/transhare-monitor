@@ -204,6 +204,42 @@
     }
   },
   "outbox": {
+    "halts:2026-12-21": {
+      "attempted_at": "2026-12-21T12:17:03.999659+00:00",
+      "cik": "aggregate",
+      "filing_key": "halts:2026-12-21",
+      "halt_keys": [
+        "0002004489:BMGL:2026-12-20:20:56:00.066:M1"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 14259537,
+            "description": "1 new halt notice(s). Verify current status at Nasdaq.",
+            "fields": [
+              {
+                "name": "HOLD  /  BMGL",
+                "value": "2026-12-20 · M1 · corporate action"
+              },
+              {
+                "name": "Verify current halt status",
+                "value": "[Nasdaq halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts) · [Research list](https://raw.githubusercontent.com/mathewcoatney/transhare-monitor/main/research/tradingview-listed.txt) · [Run reports](https://github.com/mathewcoatney/transhare-monitor/actions/workflows/monitor.yml)"
+              }
+            ],
+            "footer": {
+              "text": "Paper research only • Halt snapshot 2026-12-21T12:16 UTC"
+            },
+            "title": "Halt review  /  Through 2026-12-21"
+          }
+        ],
+        "username": "Transhare • Halt review"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "volume:2026-12-16": {
       "attempted_at": "2026-12-17T14:47:23.653510+00:00",
       "cik": "aggregate",
