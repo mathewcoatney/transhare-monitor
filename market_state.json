@@ -243,6 +243,51 @@
       "sent_at": "2026-12-21T12:17:07.094950+00:00",
       "status": "sent"
     },
+    "listing:0001938570:0001193125-26-501786:watch": {
+      "attempted_at": "2026-12-21T12:17:08.505226+00:00",
+      "cik": "aggregate",
+      "filing_key": "listing:0001938570:0001193125-26-501786:watch",
+      "halt_keys": [],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 14657351,
+            "description": "**Blue Laser Fusion, Inc.**\nExchange trading is unconfirmed. The proposed ticker or venue may change.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Venue",
+                "value": "Venue pending"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "name": "Filing excerpt",
+                "value": "unenforceable. 88 Table of Contents Transfer Agent and Registrar The transfer agent and registrar for our Common Stock is VStock Transfer, LLC. The transfer agent's address is 18 Lafayette Place, Woodmere, New Yo"
+              },
+              {
+                "name": "Verify",
+                "value": "[S-1/A · 2026-12-18](https://www.sec.gov/Archives/edgar/data/1938570/000119312526501786/0001193125-26-501786-index.htm)  ·  [Agent evidence · 2026-12-18](https://www.sec.gov/Archives/edgar/data/1938570/000119312526501786/d165654ds1a.htm)"
+              }
+            ],
+            "footer": {
+              "text": "SEC CIK 0001938570  •  Exchange review"
+            },
+            "title": "Symbol pending  ·  Exchange filing  ·  On watch",
+            "url": "https://www.sec.gov/Archives/edgar/data/1938570/000119312526501786/0001193125-26-501786-index.htm"
+          }
+        ],
+        "username": "Transhare • Listings"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "volume:2026-12-16": {
       "attempted_at": "2026-12-17T14:47:23.653510+00:00",
       "cik": "aggregate",
