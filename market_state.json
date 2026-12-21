@@ -27,6 +27,156 @@
     "filings": [],
     "tickers": []
   },
+  "listing_book": {
+    "0001938570": {
+      "agent": "VStock Transfer",
+      "basis": {
+        "accession": "0001193125-26-501786",
+        "cik": "0001938570",
+        "file_number": "333-299928",
+        "filed": "2026-12-18",
+        "form": "S-1/A",
+        "primary_document": "d165654ds1a.htm"
+      },
+      "cik": "0001938570",
+      "cycle": "0001193125-26-501786",
+      "event": {
+        "accession": "0001193125-26-501786",
+        "cik": "0001938570",
+        "file_number": "333-299928",
+        "filed": "2026-12-18",
+        "form": "S-1/A",
+        "primary_document": "d165654ds1a.htm"
+      },
+      "excerpt": "unenforceable. 88 Table of Contents Transfer Agent and Registrar The transfer agent and registrar for our Common Stock is VStock Transfer, LLC. The transfer agent's address is 18 Lafayette Place, Woodmere, New Yo",
+      "exchange": "",
+      "historical": false,
+      "issuer": "Blue Laser Fusion, Inc.",
+      "listed": false,
+      "proof": {
+        "accession": "0001193125-26-501786",
+        "cik": "0001938570",
+        "file_number": "333-299928",
+        "filed": "2026-12-18",
+        "form": "S-1/A",
+        "primary_document": "d165654ds1a.htm"
+      },
+      "route": "Exchange filing",
+      "ticker": "",
+      "verified": true
+    },
+    "0001964314": {
+      "agent": "VStock Transfer",
+      "basis": {
+        "accession": "0001493152-26-041241",
+        "cik": "0001964314",
+        "file_number": "001-42259",
+        "filed": "2026-09-02",
+        "form": "20-F",
+        "primary_document": "form20-f.htm"
+      },
+      "cik": "0001964314",
+      "cycle": "0001493152-26-055979",
+      "event": {
+        "accession": "0001493152-26-055979",
+        "cik": "0001964314",
+        "file_number": "001-42259",
+        "filed": "2026-12-09",
+        "form": "8-A12B/A",
+        "primary_document": "form8-a12ba.htm"
+      },
+      "excerpt": "number for our Ordinary Shares is G50883 209. Transfer Agent The transfer agent and registrar for the Ordinary Shares of the Company is VStock Transfer, LLC, 18 Lafayette Place, Woodmere, New York 11598; telephone: 212-828-843",
+      "exchange": "NASDAQ",
+      "historical": false,
+      "issuer": "JBDI Holdings Ltd",
+      "listed": true,
+      "proof": {
+        "accession": "0001493152-26-041241",
+        "cik": "0001964314",
+        "file_number": "001-42259",
+        "filed": "2026-09-02",
+        "form": "20-F",
+        "primary_document": "form20-f.htm"
+      },
+      "route": "Exchange filing",
+      "ticker": "ZYMX",
+      "verified": true
+    },
+    "0001987189": {
+      "agent": "Transhare Corporation",
+      "basis": {
+        "accession": "0001213900-26-129001",
+        "cik": "0001987189",
+        "file_number": "333-300542",
+        "filed": "2026-12-11",
+        "form": "F-1",
+        "primary_document": "ea0314945-f1_smart.htm"
+      },
+      "cik": "0001987189",
+      "cycle": "0001213900-26-117591",
+      "event": {
+        "accession": "0001213900-26-117591",
+        "cik": "0001987189",
+        "file_number": "001-42454",
+        "filed": "2026-11-09",
+        "form": "8-A12B/A",
+        "primary_document": "ea0311478-8a12ba1_smart.htm"
+      },
+      "excerpt": "Nasdaq Capital Market under the symbol \"SLGB.\" Transfer agent: The transfer agent and registrar for our Class A Ordinary Shares is Transhare Corporation. 10 RISK FACTORS An investment in our ordinary shares involves a high",
+      "exchange": "NASDAQ",
+      "historical": false,
+      "issuer": "Smart Logistics Global Ltd",
+      "listed": true,
+      "proof": {
+        "accession": "0001213900-26-129001",
+        "cik": "0001987189",
+        "file_number": "333-300542",
+        "filed": "2026-12-11",
+        "form": "F-1",
+        "primary_document": "ea0314945-f1_smart.htm"
+      },
+      "route": "Exchange filing",
+      "ticker": "SLGB",
+      "verified": true
+    },
+    "0002039072": {
+      "agent": "VStock Transfer",
+      "basis": {
+        "accession": "0001683168-26-009619",
+        "cik": "0002039072",
+        "file_number": "333-300636",
+        "filed": "2026-12-17",
+        "form": "F-3",
+        "primary_document": "davion_f3.htm"
+      },
+      "cik": "0002039072",
+      "cycle": "0001354457-26-001010",
+      "event": {
+        "accession": "0001354457-26-001010",
+        "cik": "0002039072",
+        "file_number": "001-42981",
+        "filed": "2026-10-21",
+        "form": "CERT",
+        "primary_document": "DAVI_8A_Cert_0002039072.pdf"
+      },
+      "excerpt": "through The Depository Trust Company, with Cede & Co. as nominee. Our transfer agent and registrar in the United States is VStock Transfer, LLC. We have only one class of shares. Authority to Allot Shares; Pre-emp",
+      "exchange": "NASDAQ",
+      "historical": false,
+      "issuer": "DAVION HEALTHCARE PLC",
+      "listed": true,
+      "proof": {
+        "accession": "0001683168-26-009619",
+        "cik": "0002039072",
+        "file_number": "333-300636",
+        "filed": "2026-12-17",
+        "form": "F-3",
+        "primary_document": "davion_f3.htm"
+      },
+      "route": "Direct listing",
+      "ticker": "DAVI",
+      "verified": true
+    }
+  },
   "observations": {
     "2026-12-16:0001958399": {
       "change_pct": 47.37,
@@ -116,18 +266,6 @@
       "status": "sent"
     }
   },
-  "recent_finals": {
-    "0001973276:0001493152-26-057152": {
-      "agent": "VStock Transfer",
-      "disposition": "eligible",
-      "exchange": "NASDAQ",
-      "filed": "2026-12-17",
-      "issuer": "LIS Technologies Inc",
-      "offered_shares": "3,100,000 shares offered (not public float)",
-      "spac": false,
-      "ticker": "LIS",
-      "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm"
-    }
-  },
+  "recent_finals": {},
   "schema_version": 2
 }
