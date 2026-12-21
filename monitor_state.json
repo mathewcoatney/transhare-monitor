@@ -1,6 +1,33 @@
 {
   "failures": {},
   "filings": {
+    "0001173313:0001213900-26-128390": {
+      "amendment_count": 0,
+      "company": "ABVC BIOPHARMA, INC.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-10T21:02:35.000Z",
+        "accession": "0001213900-26-128390",
+        "cik": "0001173313",
+        "company": "ABVC BIOPHARMA, INC.",
+        "file_number": "333-300521",
+        "filed": "2026-12-10",
+        "form": "S-1",
+        "primary_document": "ea0313540-s1_abvcbio.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2009-02-11); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001554818:0001683168-26-009591": {
       "amendment_count": 0,
       "company": "AUDDIA INC.",
@@ -21,6 +48,33 @@
       "is_spac": false,
       "reasons": [
         "Issuer has periodic-report history (10-K, 2021-03-31); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001560293:0001213900-26-130975": {
+      "amendment_count": 0,
+      "company": "Tenon Medical, Inc.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-18T22:00:35.000Z",
+        "accession": "0001213900-26-130975",
+        "cik": "0001560293",
+        "company": "Tenon Medical, Inc.",
+        "file_number": "333-300504",
+        "filed": "2026-12-18",
+        "form": "424B3",
+        "primary_document": "ea0316022-424b3_tenon.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2022-06-09); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -81,6 +135,33 @@
       "is_spac": false,
       "reasons": [
         "Issuer has periodic-report history (10-Q, 2017-05-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001630212:0001213900-26-130183": {
+      "amendment_count": 0,
+      "company": "Change Agents Corporation.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-16T22:15:45.000Z",
+        "accession": "0001213900-26-130183",
+        "cik": "0001630212",
+        "company": "Change Agents Corporation.",
+        "file_number": "333-300463",
+        "filed": "2026-12-16",
+        "form": "424B3",
+        "primary_document": "ea0315443-424b3_change.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2015-05-14); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -156,6 +237,60 @@
       "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
       "ticker": "SWA",
       "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0001756064:0001493152-26-057180": {
+      "amendment_count": 0,
+      "company": "Our Bond, Inc.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-17T17:37:34.000Z",
+        "accession": "0001493152-26-057180",
+        "cik": "0001756064",
+        "company": "Our Bond, Inc.",
+        "file_number": "333-300570",
+        "filed": "2026-12-17",
+        "form": "S-1/A",
+        "primary_document": "forms-1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-K, 2026-03-31); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001877971:0001213900-26-130216": {
+      "amendment_count": 0,
+      "company": "POMDOCTOR Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-17T11:37:23.000Z",
+        "accession": "0001213900-26-130216",
+        "cik": "0001877971",
+        "company": "POMDOCTOR Ltd",
+        "file_number": "333-300612",
+        "filed": "2026-12-17",
+        "form": "F-1",
+        "primary_document": "ea0315402-f1_pomdoc.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2026-05-14); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
       "warnings": []
     },
     "0001880995:0001213900-26-129488": {
@@ -243,6 +378,60 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001903870:0001493152-26-057218": {
+      "amendment_count": 0,
+      "company": "Forafric Global PLC",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-17T21:15:24.000Z",
+        "accession": "0001493152-26-057218",
+        "cik": "0001903870",
+        "company": "Forafric Global PLC",
+        "file_number": "333-266075",
+        "filed": "2026-12-17",
+        "form": "424B3",
+        "primary_document": "form424b3.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2023-05-01); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001916241:0001185185-26-006056": {
+      "amendment_count": 0,
+      "company": "ParaZero Technologies Ltd.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-15T21:16:42.000Z",
+        "accession": "0001185185-26-006056",
+        "cik": "0001916241",
+        "company": "ParaZero Technologies Ltd.",
+        "file_number": "333-300568",
+        "filed": "2026-12-15",
+        "form": "F-1",
+        "primary_document": "przof1113026.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2024-03-21); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001930510:0001213900-26-126463": {
       "amendment_count": 0,
       "company": "VCI Global Ltd",
@@ -263,6 +452,33 @@
       "is_spac": false,
       "reasons": [
         "Issuer has periodic-report history (20-F, 2023-05-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001938570:0001193125-26-501786": {
+      "amendment_count": 0,
+      "company": "Blue Laser Fusion, Inc.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-18T01:36:28.000Z",
+        "accession": "0001193125-26-501786",
+        "cik": "0001938570",
+        "company": "Blue Laser Fusion, Inc.",
+        "file_number": "333-299928",
+        "filed": "2026-12-18",
+        "form": "S-1/A",
+        "primary_document": "d165654ds1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2023-11-14); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -333,6 +549,33 @@
       "transfer_agent": "VStock Transfer",
       "warnings": []
     },
+    "0001987189:0001213900-26-129001": {
+      "amendment_count": 0,
+      "company": "Smart Logistics Global Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-11T22:20:38.000Z",
+        "accession": "0001213900-26-129001",
+        "cik": "0001987189",
+        "company": "Smart Logistics Global Ltd",
+        "file_number": "333-300542",
+        "filed": "2026-12-11",
+        "form": "F-1",
+        "primary_document": "ea0314945-f1_smart.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2026-04-30); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001989930:0001213900-26-130122": {
       "amendment_count": 0,
       "company": "Founder Group Ltd",
@@ -391,6 +634,60 @@
       "is_spac": false,
       "reasons": [
         "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001998560:0001213900-26-129252": {
+      "amendment_count": 0,
+      "company": "Axonex AI Group Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-14T19:33:55.000Z",
+        "accession": "0001213900-26-129252",
+        "cik": "0001998560",
+        "company": "Axonex AI Group Ltd",
+        "file_number": "333-300172",
+        "filed": "2026-12-14",
+        "form": "424B3",
+        "primary_document": "ea0315368-424b3_axonex.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2025-07-30); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002015691:0001493152-26-056690": {
+      "amendment_count": 0,
+      "company": "Elong Power Holding Ltd.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-14T21:35:31.000Z",
+        "accession": "0001493152-26-056690",
+        "cik": "0002015691",
+        "company": "Elong Power Holding Ltd.",
+        "file_number": "333-300468",
+        "filed": "2026-12-14",
+        "form": "424B3",
+        "primary_document": "form424b3.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -466,12 +763,114 @@
         "file_number": "333-296002",
         "filed": "2026-12-10",
         "form": "F-1/A",
-        "primary_document": "ex107.htm"
+        "primary_document": "formf-1a.htm"
       },
       "flags": [],
       "is_spac": false,
       "reasons": [
         "Issuer has periodic-report history (20-F, 2025-09-18); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002036444:0001213900-26-130806": {
+      "amendment_count": 3,
+      "company": "Neo Aeronautics, Inc.",
+      "disposition": "eligible",
+      "exchange": "NYSE AMERICAN",
+      "facts": {
+        "counsel": {
+          "excerpt": "may not be enforced by Singapore courts. 114 LEGAL MATTERS We are being represented by Loeb & Loeb LLP with respect to certain legal matters of U.S. federal securities laws. The validity of the shares of Class A Common",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "Loeb & Loeb LLP"
+        },
+        "exchange": {
+          "excerpt": "there has been no public market for our Class A Common Stock. We have applied to list our Class A Common Stock on the NYSE American LLC (\"NYSE American\") under the symbol \"NEOA.\" At this time, NYSE Ame",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "NYSE AMERICAN"
+        },
+        "ipo": {
+          "excerpt": "being offered by the Selling Stockholders Neo Aeronautics, Inc. This is an initial public offering of our shares of Class A Common Stock, $0.001 par value per share. We are offering",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offered_shares": {
+          "excerpt": "of our shares of Class A Common Stock, $0.001 par value per share. We are offering 3,750,000 shares of Class A Common Stock, and the Selling Stockholders (as defined and",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "3,750,000 shares offered (not public float)"
+        },
+        "offering_basis": {
+          "excerpt": "reduce proceeds available to us before expenses. See \"Underwriting.\" This offering is being conducted on a firm commitment basis. The underwriters are obligated to take and pay for all of the shares",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "Firm-commitment offering"
+        },
+        "price_range": {
+          "excerpt": "pursuant to this prospectus. It is currently estimated that the initial public offering price for our Class A Common Stock will be between US$4.00 and US$6.00 per share. We will not receive any proceeds from the sale of the shar",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "$4.00-$6.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "A Common Stock. We have applied to list our Class A Common Stock on the NYSE American LLC (\"NYSE American\") under the symbol \"NEOA.\" At this time, NYSE",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "NEOA"
+        },
+        "transfer_agent": {
+          "excerpt": "deem to be in their best interests. Transfer Agent and Registrar The transfer agent and registrar for our Class A Common Stock will be VStock Transfer LLC. Exchange Listing Our Class A Common Stock is currently not listed on",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "VStock Transfer"
+        },
+        "underwriter": {
+          "excerpt": "this offering, we and the Selling Stockholders will enter into an underwriting agreement with ARC Group Securities LLC, as representative of the underwriters, or the representative, in thi",
+          "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm",
+          "value": "ARC Group Securities LLC"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-18T18:21:57.000Z",
+        "accession": "0001213900-26-130806",
+        "cik": "0002036444",
+        "company": "Neo Aeronautics, Inc.",
+        "file_number": "333-292279",
+        "filed": "2026-12-18",
+        "form": "S-1/A",
+        "primary_document": "ea0315717-s1a3_neo.htm"
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "NEOA",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0002044241:0001493152-26-057514": {
+      "amendment_count": 0,
+      "company": "TryHard Holdings Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-18T22:30:23.000Z",
+        "accession": "0001493152-26-057514",
+        "cik": "0002044241",
+        "company": "TryHard Holdings Ltd",
+        "file_number": "333-300258",
+        "filed": "2026-12-18",
+        "form": "424B4",
+        "primary_document": "form424b4.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2025-10-31); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -801,6 +1200,44 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002095509:0001213900-26-130794": {
+      "amendment_count": 3,
+      "company": "Gold Stone Technical Inc.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {
+        "concurrent_resale": {
+          "excerpt": "A Ordinary Shares offered by the Company 4,072,194 Class A Ordinary Shares offered by the Selling Shareholders Gold Stone Technical Inc. This prospectus relates to (i) an initial p",
+          "url": "https://www.sec.gov/Archives/edgar/data/2095509/000121390026130794/ea0268448-14.htm",
+          "value": "Separate IPO and resale prospectuses in the same registration"
+        },
+        "ipo": {
+          "excerpt": "Shares offered by the Selling Shareholders Gold Stone Technical Inc. This prospectus relates to (i) an initial public offering (this \"Offering\") of 750,000 Class A ordinary shares, or Class A Ordinary Shares, par value US$0.0004 per share, of Gold Stone Technical Inc. (\"Gold Stone\"), Cayman Islands exempted company with limited liabili",
+          "url": "https://www.sec.gov/Archives/edgar/data/2095509/000121390026130794/ea0268448-14.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-18T17:54:06.000Z",
+        "accession": "0001213900-26-130794",
+        "cik": "0002095509",
+        "company": "Gold Stone Technical Inc.",
+        "file_number": "333-297055",
+        "filed": "2026-12-18",
+        "form": "F-1/A",
+        "primary_document": "ea0268448-14.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0002113733:0001213900-26-116779": {
       "amendment_count": 1,
       "company": "Bogd FT Ltd",
@@ -1007,6 +1444,33 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002134863:0001185185-26-005991": {
+      "amendment_count": 0,
+      "company": "NeoCryo Inc",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-12T02:54:41.000Z",
+        "accession": "0001185185-26-005991",
+        "cik": "0002134863",
+        "company": "NeoCryo Inc",
+        "file_number": "333-299684",
+        "filed": "2026-12-14",
+        "form": "424B3",
+        "primary_document": "neocryo424b3121126.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Final prospectus is more than 2 weekdays old. Stale final alert suppressed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0002141583:0001104659-26-124074": {
       "amendment_count": 2,
       "company": "Rezera Inc.",
@@ -1092,48 +1556,88 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002152849:0001520138-26-000577": {
+      "amendment_count": 0,
+      "company": "Game Foundry Ai Inc",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {
+        "exclusion": {
+          "excerpt": "9,836,250 Shares of Common Stock Offered by the Selling Stockholders This prospectus relates to the resale, from time to time, of up to 9,836,250 shares of our common stock by",
+          "url": "https://www.sec.gov/Archives/edgar/data/2152849/000152013826000577/gamefoundry_s1.htm",
+          "value": "Resale prospectus for selling securityholders."
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-14T21:45:16.000Z",
+        "accession": "0001520138-26-000577",
+        "cik": "0002152849",
+        "company": "Game Foundry Ai Inc",
+        "file_number": "333-300554",
+        "filed": "2026-12-14",
+        "form": "S-1",
+        "primary_document": "gamefoundry_s1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Resale prospectus for selling securityholders."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002153984:0001193125-26-503343": {
+      "amendment_count": 0,
+      "company": "Diagonal Therapeutics, Inc.",
+      "disposition": "review",
+      "exchange": "NASDAQ",
+      "facts": {
+        "exchange": {
+          "excerpt": "this offering, there has been no public market for our common stock. We have applied to list our common stock on the Nasdaq Global Market under the symbol \"DIAG\" and this offering is contingent upon obtainin",
+          "url": "https://www.sec.gov/Archives/edgar/data/2153984/000119312526503343/na-20261218.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "dated December 18, 2026 Preliminary prospectus shares Common stock This is the initial public offering of shares of common stock of Diagonal Therapeutics, Inc. We are offering shares of our common stock. The initial public offer",
+          "url": "https://www.sec.gov/Archives/edgar/data/2153984/000119312526503343/na-20261218.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "ticker": {
+          "excerpt": "our common stock. We have applied to list our common stock on the Nasdaq Global Market under the symbol \"DIAG\" and this offering i",
+          "url": "https://www.sec.gov/Archives/edgar/data/2153984/000119312526503343/na-20261218.htm",
+          "value": "DIAG"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-18T21:38:56.000Z",
+        "accession": "0001193125-26-503343",
+        "cik": "0002153984",
+        "company": "Diagonal Therapeutics, Inc.",
+        "file_number": "333-300686",
+        "filed": "2026-12-18",
+        "form": "S-1",
+        "primary_document": "na-20261218.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "A current or appointed Transhare/VStock transfer-agent role was not confirmed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "DIAG",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0002160422:0001104659-26-137940": {
       "amendment_count": 3,
       "company": "Kartoon Studios Acquisition Corp",
-      "disposition": "eligible",
-      "exchange": "NYSE",
-      "facts": {
-        "effectiveness": {
-          "excerpt": "SEC submissions records list Form EFFECT for registration 333-299838, accession 9999999995-26-003832, filed 2026-12-15. This is not a trading-start confirmation.",
-          "url": "https://www.sec.gov/Archives/edgar/data/2160422/999999999526003832/xslEFFECTX01/primary_doc.xml",
-          "value": "SEC effectiveness notice filed 2026-12-15"
-        },
-        "exchange": {
-          "excerpt": "distribution and liquidation if no initial business combination.\" Our units have been approved for listing on the New York Stock Exchange (\"NYSE\"), under the symbol \"KACQ U.\" We expect the Class A ordinary s",
-          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
-          "value": "NYSE"
-        },
-        "ipo": {
-          "excerpt": "and media services, located primarily in North America. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one Class",
-          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
-          "value": "Issuer explicitly describes its own initial public offering"
-        },
-        "offer_price": {
-          "excerpt": "North America. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one Class A ordinary share and one redeemable warrant. Each warrant e",
-          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
-          "value": "$10.00 stated IPO price per unit"
-        },
-        "spac": {
-          "excerpt": "underwriter will not exercise its over-allotment option. Our Company We are a blank check company incorporated on September 18, 2026 as a Cayman Islands exempted compa",
-          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
-          "value": "SPAC / blank-check company"
-        },
-        "ticker": {
-          "excerpt": "combination.\" Our units have been approved for listing on the New York Stock Exchange (\"NYSE\"), under the symbol \"KACQ U.\" We expect the Class",
-          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
-          "value": "KACQ.U"
-        },
-        "transfer_agent": {
-          "excerpt": "to in connection therewith. Our Transfer Agent and Warrant Agent The transfer agent for our Class A ordinary shares and warrant agent for our warrants is VStock Transfer, LLC. We have agreed to indemnify VStock Transfer, LLC in its roles as tra",
-          "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm",
-          "value": "VStock Transfer"
-        }
-      },
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
       "filing": {
         "accepted_at": "2026-12-16T22:26:02.000Z",
         "accession": "0001104659-26-137940",
@@ -1144,20 +1648,16 @@
         "form": "424B4",
         "primary_document": "tm2627415-22_424b3.htm"
       },
-      "flags": [
-        "SPAC / blank-check company"
-      ],
-      "is_spac": true,
+      "flags": [],
+      "is_spac": false,
       "reasons": [
-        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+        "Final prospectus is more than 2 weekdays old. Stale final alert suppressed."
       ],
-      "stage": "FINAL PROSPECTUS",
-      "stage_detail": "Final IPO prospectus filed; trading start is unconfirmed.",
-      "ticker": "KACQ.U",
-      "transfer_agent": "VStock Transfer",
-      "warnings": [
-        "Unit symbol normalized to .U. Confirm broker notation before use."
-      ]
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
     },
     "0002162540:0001193125-26-497719": {
       "amendment_count": 2,
@@ -1185,13 +1685,52 @@
       "ticker": "",
       "transfer_agent": "",
       "warnings": []
+    },
+    "0002168935:0001104659-26-136591": {
+      "amendment_count": 0,
+      "company": "KeySavings Bancorp, Inc.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-11T22:01:37.000Z",
+        "accession": "0001104659-26-136591",
+        "cik": "0002168935",
+        "company": "KeySavings Bancorp, Inc.",
+        "file_number": "333-300540",
+        "filed": "2026-12-11",
+        "form": "S-1",
+        "primary_document": "tm2631312d1_s1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
     }
   },
   "issuers": {
+    "0001173313": {
+      "company": "ABVC BIOPHARMA, INC.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001173313:0001213900-26-128390",
+      "ticker": ""
+    },
     "0001554818": {
       "company": "AUDDIA INC.",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0001554818:0001683168-26-009591",
+      "ticker": ""
+    },
+    "0001560293": {
+      "company": "Tenon Medical, Inc.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001560293:0001213900-26-130975",
       "ticker": ""
     },
     "0001620704": {
@@ -1206,25 +1745,55 @@
       "last_snapshot_key": "0001624512:0001213900-26-121027",
       "ticker": ""
     },
+    "0001630212": {
+      "company": "Change Agents Corporation.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001630212:0001213900-26-130183",
+      "ticker": ""
+    },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
+    },
+    "0001756064": {
+      "company": "Our Bond, Inc.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001756064:0001493152-26-057180",
+      "ticker": ""
+    },
+    "0001877971": {
+      "company": "POMDOCTOR Ltd",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001877971:0001213900-26-130216",
+      "ticker": ""
     },
     "0001880995": {
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
     },
     "0001888014": {
       "company": "AKANDA CORP.",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0001888014:0001213900-26-129421",
+      "ticker": ""
+    },
+    "0001903870": {
+      "company": "Forafric Global PLC",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001903870:0001493152-26-057218",
+      "ticker": ""
+    },
+    "0001916241": {
+      "company": "ParaZero Technologies Ltd.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001916241:0001185185-26-006056",
       "ticker": ""
     },
     "0001930510": {
@@ -1233,18 +1802,30 @@
       "last_snapshot_key": "0001930510:0001213900-26-126463",
       "ticker": ""
     },
+    "0001938570": {
+      "company": "Blue Laser Fusion, Inc.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001938570:0001193125-26-501786",
+      "ticker": ""
+    },
     "0001973276": {
       "announced_ticker": "LIS",
       "company": "LIS Technologies Inc",
       "first_alert_at": "2026-12-17T14:47:10.974441+00:00",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0001973276:0001493152-26-057152",
       "message_id": "1583133463102628048",
       "ticker": "LIS"
     },
+    "0001987189": {
+      "company": "Smart Logistics Global Ltd",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001987189:0001213900-26-129001",
+      "ticker": ""
+    },
     "0001989930": {
       "company": "Founder Group Ltd",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0001989930:0001213900-26-130122",
       "ticker": ""
     },
@@ -1252,6 +1833,18 @@
       "company": "Jingrui Wang Pu Holdings Group Ltd.",
       "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
       "last_snapshot_key": "0001998284:0001104659-26-125497",
+      "ticker": ""
+    },
+    "0001998560": {
+      "company": "Axonex AI Group Ltd",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0001998560:0001213900-26-129252",
+      "ticker": ""
+    },
+    "0002015691": {
+      "company": "Elong Power Holding Ltd.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0002015691:0001493152-26-056690",
       "ticker": ""
     },
     "0002018222": {
@@ -1268,8 +1861,20 @@
     },
     "0002024258": {
       "company": "PHAOS TECHNOLOGY HOLDINGS (CAYMAN) Ltd",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0002024258:0001493152-26-056196",
+      "ticker": ""
+    },
+    "0002036444": {
+      "company": "Neo Aeronautics, Inc.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0002036444:0001213900-26-130806",
+      "ticker": "NEOA"
+    },
+    "0002044241": {
+      "company": "TryHard Holdings Ltd",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0002044241:0001493152-26-057514",
       "ticker": ""
     },
     "0002046370": {
@@ -1280,7 +1885,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -1298,25 +1903,25 @@
     },
     "0002078532": {
       "company": "Red Wisdom Creation Ltd",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0002078532:0001213900-26-128136",
       "ticker": ""
     },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
     "0002095509": {
       "company": "Gold Stone Technical Inc.",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
-      "last_snapshot_key": "0002095509:0001213900-26-120404",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0002095509:0001213900-26-130794",
       "ticker": ""
     },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -1328,7 +1933,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -1336,6 +1941,12 @@
       "company": "TFP Group Ltd",
       "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
       "last_snapshot_key": "0002128185:0001628280-26-075089",
+      "ticker": ""
+    },
+    "0002134863": {
+      "company": "NeoCryo Inc",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0002134863:0001185185-26-005991",
       "ticker": ""
     },
     "0002141583": {
@@ -1350,46 +1961,70 @@
       "last_snapshot_key": "0002142104:0001213900-26-125682",
       "ticker": ""
     },
+    "0002152849": {
+      "company": "Game Foundry Ai Inc",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0002152849:0001520138-26-000577",
+      "ticker": ""
+    },
+    "0002153984": {
+      "company": "Diagonal Therapeutics, Inc.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0002153984:0001193125-26-503343",
+      "ticker": "DIAG"
+    },
     "0002160422": {
       "announced_ticker": "KACQ.U",
       "company": "Kartoon Studios Acquisition Corp",
       "first_alert_at": "2026-12-17T14:47:14.246974+00:00",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0002160422:0001104659-26-137940",
       "message_id": "1583133476541173881",
-      "ticker": "KACQ.U"
+      "ticker": ""
     },
     "0002162540": {
       "company": "American Barrick Gold Corp",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
       "last_snapshot_key": "0002162540:0001193125-26-497719",
+      "ticker": ""
+    },
+    "0002168935": {
+      "company": "KeySavings Bancorp, Inc.",
+      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_snapshot_key": "0002168935:0001104659-26-136591",
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-17T14:36:22.247946+00:00",
+  "last_complete_scan_utc": "2026-12-21T12:13:30.462683+00:00",
   "last_run": {
-    "as_of": "2026-12-17",
-    "assessed": 28,
-    "collected_at": "2026-12-17T14:36:22.247946+00:00",
-    "completed_at": "2026-12-17T14:47:18.720850+00:00",
+    "as_of": "2026-12-21",
+    "assessed": 32,
+    "collected_at": "2026-12-21T12:13:30.462683+00:00",
     "deferred": 0,
-    "discovered": 43,
+    "discovered": 30,
+    "discovered_by_form": {
+      "424B3": 7,
+      "424B4": 4,
+      "F-1": 4,
+      "F-1/A": 4,
+      "S-1": 5,
+      "S-1/A": 6
+    },
     "dispositions": {
       "eligible": 8,
-      "rejected": 12,
-      "review": 8
+      "rejected": 19,
+      "review": 5
     },
     "errors": [],
-    "healthy": true,
+    "inventory_ready": true,
     "mode": "delivery",
-    "queued": 0,
+    "queued": 1,
     "scan_complete": true,
-    "search_end": "2026-12-17",
-    "search_start": "2026-11-02",
-    "sec_requests": 0,
-    "sent": 3,
-    "started_at": "2026-12-17T14:47:07.245797+00:00",
-    "suppressed": 5,
+    "search_end": "2026-12-21",
+    "search_start": "2026-12-10",
+    "sent": 0,
+    "started_at": "2026-12-21T12:16:54.696472+00:00",
+    "suppressed": 7,
     "uncertain": 0,
     "version": "3.0.0",
     "webhook_ready": true
@@ -1561,6 +2196,77 @@
       "sent_at": "2026-12-17T14:47:10.974441+00:00",
       "status": "sent",
       "ticker": "LIS"
+    },
+    "issuer:0002036444": {
+      "cik": "0002036444",
+      "created_at": "2026-12-21T12:16:54.696472+00:00",
+      "filing_key": "0002036444:0001213900-26-130806",
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5752788,
+            "description": "**TERMS FILED**\nProposed offering terms disclosed; pricing and launch date are unconfirmed.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Listing disclosed",
+                "value": "NYSE AMERICAN"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "inline": false,
+                "name": "Filing",
+                "value": "S-1/A · Dec 18, 2026 · 3 days old\nAccepted Dec 18 · 12:21 PM CT\n3 amendments in this registration"
+              },
+              {
+                "inline": false,
+                "name": "Offering terms",
+                "value": "**Proposed range**  $4.00-$6.00 proposed\n**Offered shares**  3,750,000 shares\n*Offered shares are not a verified tradable float.*"
+              },
+              {
+                "inline": false,
+                "name": "Offering participants",
+                "value": "**Underwriter**  ARC Group Securities LLC\n**Counsel**  Loeb & Loeb LLP"
+              },
+              {
+                "inline": false,
+                "name": "Structure & terms",
+                "value": "• Firm-commitment offering"
+              },
+              {
+                "inline": false,
+                "name": "Filing evidence",
+                "value": "“being offered by the Selling Stockholders Neo Aeronautics, Inc. This is an initial public offering of our shares of Class A Common Stock, $0.001 par value per share. We are offering”\n[Read source](https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm)"
+              },
+              {
+                "inline": false,
+                "name": "What still needs confirmation",
+                "value": "IPO date unconfirmed."
+              },
+              {
+                "inline": false,
+                "name": "Research links",
+                "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=2036444&owner=exclude)  ·  [TradingView](https://www.tradingview.com/chart/?symbol=AMEX%3ANEOA)  ·  [Check halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradingHaltSearch)"
+              }
+            ],
+            "footer": {
+              "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Verify trading status"
+            },
+            "title": "NEOA  ·  Neo Aeronautics, Inc.",
+            "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390026130806/ea0315717-s1a3_neo.htm"
+          }
+        ],
+        "username": "Transhare • IPO Intelligence"
+      },
+      "status": "pending",
+      "ticker": "NEOA"
     },
     "issuer:0002160422": {
       "attempted_at": "2026-12-17T14:47:12.363719+00:00",
