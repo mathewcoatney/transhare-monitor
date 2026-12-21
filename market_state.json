@@ -291,6 +291,51 @@
       "sent_at": "2026-12-21T12:17:10.260627+00:00",
       "status": "sent"
     },
+    "listing:0001964314:0001493152-26-055979:listed": {
+      "attempted_at": "2026-12-21T12:17:11.696380+00:00",
+      "cik": "aggregate",
+      "filing_key": "listing:0001964314:0001493152-26-055979:listed",
+      "halt_keys": [],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 3651987,
+            "description": "**JBDI Holdings Ltd**\nSEC and exchange directories agree. Verify the first trade and current halt status. This amendment can update an existing listing. It does not establish a new debut.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Venue",
+                "value": "NASDAQ"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "name": "Filing excerpt",
+                "value": "number for our Ordinary Shares is G50883 209. Transfer Agent The transfer agent and registrar for the Ordinary Shares of the Company is VStock Transfer, LLC, 18 Lafayette Place, Woodmere, New York 11598; telephone: 212-828-843"
+              },
+              {
+                "name": "Verify",
+                "value": "[8-A12B/A · 2026-12-09](https://www.sec.gov/Archives/edgar/data/1964314/000149315226055979/0001493152-26-055979-index.htm)  ·  [Agent evidence · 2026-09-02](https://www.sec.gov/Archives/edgar/data/1964314/000149315226041241/form20-f.htm)  ·  [Daily chart](https://www.tradingview.com/chart/?symbol=NASDAQ%3AZYMX&interval=1D)"
+              }
+            ],
+            "footer": {
+              "text": "SEC CIK 0001964314  •  Exchange review"
+            },
+            "title": "ZYMX  ·  Exchange filing  ·  Listing matched",
+            "url": "https://www.sec.gov/Archives/edgar/data/1964314/000149315226055979/0001493152-26-055979-index.htm"
+          }
+        ],
+        "username": "Transhare • Listings"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "volume:2026-12-16": {
       "attempted_at": "2026-12-17T14:47:23.653510+00:00",
       "cik": "aggregate",
