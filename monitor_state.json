@@ -2198,6 +2198,7 @@
       "ticker": "LIS"
     },
     "issuer:0002036444": {
+      "attempted_at": "2026-12-21T12:16:56.199797+00:00",
       "cik": "0002036444",
       "created_at": "2026-12-21T12:16:54.696472+00:00",
       "filing_key": "0002036444:0001213900-26-130806",
@@ -2265,7 +2266,7 @@
         ],
         "username": "Transhare • IPO Intelligence"
       },
-      "status": "pending",
+      "status": "sending",
       "ticker": "NEOA"
     },
     "issuer:0002160422": {
