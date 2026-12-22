@@ -453,6 +453,51 @@
       "sent_at": "2026-12-21T12:17:10.260627+00:00",
       "status": "sent"
     },
+    "listing:0001949478:0001683168-26-000302:watch": {
+      "attempted_at": "2026-12-22T19:35:37.130552+00:00",
+      "cik": "aggregate",
+      "filing_key": "listing:0001949478:0001683168-26-000302:watch",
+      "halt_keys": [],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 14657351,
+            "description": "**DAVIS COMMODITIES Ltd**\nExchange trading is unconfirmed. The proposed ticker or venue may change. This amendment can update an existing listing. It does not establish a new debut. The agent disclosure is later than the exchange filing.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Venue",
+                "value": "NASDAQ"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "name": "Filing excerpt",
+                "value": "Markets under the symbol \"DTCKF.\" Transfer agent and registrar: The transfer agent and registrar for our Class A Ordinary Shares is VStock Transfer, LLC. 12 RISK FACTORS Investing in our Class A Ordinary Shares is highly s"
+              },
+              {
+                "name": "Verify",
+                "value": "[8-A12B/A · 2026-01-14](https://www.sec.gov/Archives/edgar/data/1949478/000168316826000302/0001683168-26-000302-index.htm)  ·  [Agent evidence · 2026-12-21](https://www.sec.gov/Archives/edgar/data/1949478/000168316826009695/davis_f1.htm)"
+              }
+            ],
+            "footer": {
+              "text": "SEC CIK 0001949478  •  Exchange review"
+            },
+            "title": "Symbol pending  ·  Uplisting  ·  On watch",
+            "url": "https://www.sec.gov/Archives/edgar/data/1949478/000168316826000302/0001683168-26-000302-index.htm"
+          }
+        ],
+        "username": "Transhare • Listings"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "listing:0001964314:0001493152-26-055979:listed": {
       "attempted_at": "2026-12-21T12:17:11.696380+00:00",
       "cik": "aggregate",
