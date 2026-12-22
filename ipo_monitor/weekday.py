@@ -16,8 +16,10 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 
-from . import __version__, daily, listings, radar, snapshot
+from . import __version__, daily, filing_receipts, listings, radar, snapshot
 from .delivery import DiscordWebhook
+from .models import Assessment
+from .presentation import render_alert
 from .engine import Monitor
 from .market import (DIRECTORY, HALTS, LISTINGS, DataError, MarketClient, parse_directory,
                      parse_halts, sec_pairs, sessions)
@@ -190,9 +192,11 @@ def venue(packet, seed, market, clock, *, allow_partial=False):
     rows = radar.universe(records, {tuple(t) for t in packet["matched"]}, directory)
     extra = packet["exchange_review"]
     additions, cards = listings.match(extra, {tuple(t) for t in extra["pairs"]}, directory)
-    outbox = StateStore(daily.MARKET).data["outbox"]
+    saved = StateStore(daily.MARKET).data
+    outbox = saved["outbox"]
     cards = [(identity, row) for identity, row in cards
-             if outbox.get("listing:" + identity, {}).get("status") != "sent"]
+             if outbox.get("listing:" + identity, {}).get("status") != "sent"
+             and "listing:" + identity not in saved.get("filing_updates", {})]
     known = {(r["cik"],r["ticker"]) for r in rows if r["listed"]}
     rows.extend(r for r in additions if (r["cik"],r["ticker"]) not in known)
     (OUT / "listing-review.json").write_text(json.dumps(extra, ensure_ascii=False, indent=2)+"\n")
@@ -243,12 +247,25 @@ def prepare(env):
     stage(packet, env, source)
 
 
-def stage(packet, env, source):
+def stage(packet, env, source, path=PACKET):
     packet.update(revision=head(), run=env["GITHUB_RUN_ID"], attempt=env["GITHUB_RUN_ATTEMPT"], trigger=source)
     raw = (json.dumps(packet, ensure_ascii=False, allow_nan=False, sort_keys=True) + "\n").encode()
-    PACKET.write_bytes(raw)
+    path.write_bytes(raw)
     with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         output.write(f"sha256={hashlib.sha256(raw).hexdigest()}\nready=true\n")
+
+
+def same_inputs(revision, allowed=()):
+    """Only independently checkpointed ledgers may change during collection."""
+    if revision == head():
+        return True
+    if not allowed or not daily.SHA.fullmatch(revision):
+        return False
+    if subprocess.run(["git", "merge-base", "--is-ancestor", revision, "HEAD"], timeout=20).returncode:
+        return False
+    touched = subprocess.check_output(
+        ["git", "diff", "--no-renames", "--name-only", "-z", revision, "HEAD", "--"], timeout=20)
+    return set(touched.decode().split("\0")) - {""} <= {str(p) for p in allowed}
 
 
 def load(env, seed, day, source):
@@ -257,7 +274,8 @@ def load(env, seed, day, source):
     if hashlib.sha256(PACKET.read_bytes()).hexdigest() != env.get("EXPECTED_SHA256"):
         raise ValueError("Run packet checksum mismatch.")
     packet = snapshot.validate(_read_json(PACKET), seed, now())
-    if (packet["as_of"] != day.isoformat() or packet["revision"] != head()
+    allowed = () if source == "integration" else (filing_receipts.LEDGER, "research/intraday-request.json")
+    if (packet["as_of"] != day.isoformat() or not same_inputs(packet["revision"], allowed)
             or packet["run"] != env["GITHUB_RUN_ID"] or packet["attempt"] != env["GITHUB_RUN_ATTEMPT"]
             or packet["trigger"] != source or packet["metrics"] or packet["quiet_reviews"]):
         raise ValueError("Wrong run, revision, date or packet type. Collect fresh data.")
@@ -267,10 +285,43 @@ def load(env, seed, day, source):
 class WeekdayHook:
     def __init__(self, day):
         self.day = day
+        self.filings = filing_receipts.load().data["outbox"]
         self.client = DiscordWebhook(os.environ.get("DISCORD_WEBHOOK_URL", ""))
 
+    def timely(self):
+        return open_day(now()) == self.day
+
     def send(self, payload):
-        return self.client.send(payload, before_post=lambda: open_day(now()) == self.day)
+        return self.client.send(payload, before_post=self.timely)
+
+    def upgrade(self, store, identity, payload, accessions):
+        target = filing_receipts.prior_message(self.filings, accessions)
+        if not target:
+            return False
+        result = self.client.edit(target, payload, before_post=self.timely)
+        if result.status != "sent" or not result.edited or result.message_id != target:
+            raise ValueError("Existing filing update unconfirmed. No second post attempted.")
+        # Replacing the same embeds is safe to repeat if this checkpoint fails.
+        store.data.setdefault("filing_updates", {})[identity] = dict(
+            date=self.day.isoformat(), message_id=target, accessions=accessions)
+        return True
+
+
+def upgrade_ipos(monitor, packet, hook):
+    """Credit introductions to the original SEC post. Keep edits outside the POST ledger."""
+    state = monitor.store.data
+    for data in packet["assessments"]:
+        a = Assessment.from_dict(data)
+        f = a.filing
+        age = (monitor.as_of - date.fromisoformat(f.filed)).days
+        if (not a.eligible or f.accession not in hook.filings or not 0 <= age <= monitor.alert_max_age_days
+                or monitor._announced(state, f.cik, a.ticker)):
+            continue
+        if hook.upgrade(monitor.store, f.key, render_alert(a, as_of=monitor.as_of), [f.accession]):
+            old = hook.filings[f.accession]
+            state["issuers"].setdefault(f.cik, {}).update(
+                first_alert_at=old["sent_at"], message_id=old["message_id"], announced_ticker=a.ticker)
+            monitor.store.save()
 
 
 def ledger(path):
@@ -304,6 +355,14 @@ def refresh(packet, seed, hook):
     delivered = 0
     for identity, row in cards:
         payload = listings.card(row, halt_unknown=not stamp)
+        # Only the new evidence is a potential duplicate. A new certificate
+        # must not silently replace an unrelated, months-old agent mention.
+        evidence = [row[k] for k in ("event", "proof", "basis")]
+        newest = max(f["filed"] for f in evidence)
+        refs = list(dict.fromkeys(f["accession"] for f in evidence if f["filed"] == newest))
+        if hook.upgrade(store, "listing:" + identity, payload, refs):
+            store.save()
+            continue
         outcome = radar.deliver_once(store, hook, identity, payload, now, namespace="listing")
         if outcome not in {"sent", "already sent"}:
             raise ValueError("Exchange alert unconfirmed. Inspect the saved listing receipt.")
@@ -331,6 +390,7 @@ def deliver(env):
         raise ValueError(checked.error)
     monitor = Monitor(None, ledger(daily.IPO), as_of=day, max_alerts=max(0, 5-before[0]),
                       webhook=hook, webhook_check=checked)
+    upgrade_ipos(monitor, packet, hook)
     result = monitor.run(deliver=True, packet=packet, out_dir=OUT)
     if not result["healthy"] or result["deferred"]:
         raise ValueError("IPO delivery incomplete. Inspect the saved outbox before retrying.")
@@ -349,6 +409,7 @@ def deliver(env):
                    search_start=packet["start"], filings=packet["discovered"], issuers=packet["assessed"],
                    ipo_receipts=counts[0], halt_receipts=counts[1], listing_receipts=counts[2],
                    exchange_filings=packet["exchange_review"]["counts"], queued=result["queued"],
+                   updated_in_place=filing_receipts.edited_today(today),
                    filings_by_form=packet["discovered_by_form"], listed_companies=companies, halt_snapshot=stamp)
     checkpoint = GitCheckpoint(Path.cwd(), daily.RECEIPT)
     daily.RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")

@@ -384,7 +384,7 @@ class SecClient:
                 raise SecError("SEC pagination exceeded its documented search window.")
         return result
 
-    def listing_hits(self, start, end, *, name="", form="", ciks=()):
+    def listing_hits(self, start, end, *, name="", form="", ciks=(), details=None):
         """Exact issuer and date checks for exchange filings and separate agent searches.
 
         An empty forms parameter searches every indexed form, including POS AM,
@@ -403,7 +403,7 @@ class SecClient:
             if start == end or "repeated a search page" not in str(exc):
                 raise
             mid = start + (end - start) // 2
-            args = dict(name=name, form=form, ciks=ciks)
+            args = dict(name=name, form=form, ciks=ciks, details=details)
             return (self.listing_hits(start, mid, **args)
                     + self.listing_hits(mid + timedelta(days=1), end, **args))
         rows = []
@@ -426,7 +426,19 @@ class SecClient:
                 subjects = {str(ids[0]).zfill(10)}
             for cik in subjects:
                 if not ciks or cik in ciks:
-                    rows.append(Filing(cik, acc, kind, day))
+                    filing = Filing(cik, acc, kind, day)
+                    rows.append(filing)
+                    if details is not None:
+                        names = d.get("display_names") or []
+                        idx = next(i for i, value in enumerate(ids) if str(value).zfill(10) == cik)
+                        label = names[idx] if isinstance(names, list) and idx < len(names) else ""
+                        label = re.sub(r"\s*\(CIK.*$", "", str(label)).strip()
+                        doc = str(hit.get("_id", "")).removeprefix(acc + ":")
+                        # Preserve the actual matching attachment separately.
+                        # An exhibit must never replace a primary prospectus.
+                        if not valid_document(doc) or len(doc) > 165:
+                            doc = ""
+                        details.setdefault(filing.key, (label, doc))
         self.coverage.append(dict(agent=name or "all issuers", start=start.isoformat(),
                                   end=end.isoformat(), requested=[form or "all forms"],
                                   issuer_count=len(ciks), listing_hits=len(rows)))

@@ -6,6 +6,16 @@ The scheduled workflow uses public SEC and Nasdaq data and the existing Discord 
 
 [Last completed day](research/delivery.json) · [Daily runs](../../actions/workflows/monitor.yml) · [TradingView list](research/tradingview-listed.txt) · [Operations](docs/OPERATIONS.md) · [Validation](docs/VALIDATION.md)
 
+## Intraday filings
+
+[Latest filing checkpoint](research/intraday.json) · [Intraday checks](../../actions/workflows/intraday.yml)
+
+On weekdays, GitHub schedules a check every five minutes from **5:02 a.m. through 9:57 p.m. Central**. The bot searches SEC full text across all forms and indexed attachments, including amendments and filings outside the IPO list. It also checks 8-A12B, 10-12B and CERT against earlier agent mentions for the same issuer. Cards link to the filing and distinguish a text match from a historical association. Neither establishes a current transfer-agent appointment.
+
+A new accession can trigger one post regardless of how many documents or names matched. A new amendment has its own accession. When the daily review has more information on the same filing it updates the existing card in place. The five-introduction limit belongs only to the daily IPO review. A quiet intraday check makes no Discord call. Check the Actions log for individual scans. Quiet runs checkpoint coverage periodically to reduce repository writes.
+
+This is scheduled polling of the public index. [EDGAR dissemination](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data), search indexing and [GitHub scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can delay detection. The next run covers the previous seven days plus any gap since the last complete search, bounded by the launch date.
+
 ## What an alert tells you
 
 Each qualified new issuer receives a compact card with its company and disclosed ticker, exchange, transfer agent, filing date, factual stage, and primary SEC filing link. Price/range, offered shares, underwriter, auditor, counsel, domicile and operating location appear only when the filing provides sufficiently clear evidence. A proposed symbol may not yet be available on TradingView.
@@ -49,11 +59,11 @@ The first scan looks back 45 days to establish context. Later scans overlap the 
 
 All times are US Central, Monday through Friday. The owner automation checks at **6:15 a.m.** and **8:15 a.m.** It can request one fresh run per date by updating only `research/ready.json`. The GitHub schedule independently checks at **6:23, 7:17, 8:43 and 11:37 a.m.** [GitHub can delay scheduled starts](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). These times are opportunities to finish a single batch.
 
-1. Check the receipt and saved message history first. A completed day requires no further source requests or posts.
+1. Check the receipt and saved message history first. The daily receipt ends only the daily research run. The intraday index continues independently.
 2. A read-only job retrieves SEC filings, primary documents and issuer histories. It packages the results for this run. No previous data branch, chat terminal or quote API is required.
-3. The sender checks the date, exact revision, run, attempt, checksum, coverage window, evidence and Discord destination. Each IPO has a durable intent and a verified receipt. The limit is five IPO introductions per day. Exchange alerts have separate receipts and do not count against that limit. Remaining candidates need fresh verification on the next run.
+3. The sender checks the date, input revision, run, attempt, checksum, coverage window, evidence and Discord destination. Each IPO has a durable intent and a verified receipt. The limit is five IPO introductions per day. Exchange alerts have separate receipts and do not count against that limit. Remaining candidates need fresh verification on the next run.
 4. The watchlist, new halt notices and exchange cards are processed after IPO delivery. A feed outage can leave the run incomplete while preserving delivered cards. A fresh retry checks receipts before posting.
-5. Open [delivery.json](research/delivery.json). A current **confirmed** record counts acknowledged messages. A current **quiet** record means the checks completed with no new messages. An older date means completion is unverified. Check [operations and recovery](docs/OPERATIONS.md).
+5. Open [delivery.json](research/delivery.json). A current **confirmed** record counts acknowledged messages. A current **quiet** record means the daily checks completed without new daily posts. Existing messages enriched in place are counted separately. An older date means completion is unverified. Check [operations and recovery](docs/OPERATIONS.md).
 
 ## Research files from each run
 

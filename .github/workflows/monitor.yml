@@ -93,6 +93,9 @@ jobs:
           retention-days: 14
 
   deliver:
+    concurrency:
+      group: transhare-discord-publication
+      queue: max
     needs: collect
     if: needs.collect.outputs.ready == 'true'
     runs-on: ubuntu-24.04

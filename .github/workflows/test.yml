@@ -84,28 +84,21 @@ jobs:
       - name: Ensure the receiver left published files alone
         run: git diff --exit-code -- monitor_state.json market_state.json research/
 
-  baseline:
-    name: Verify intraday filing identities without Discord
-    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/intraday-filings'
+  filings:
+    name: Check all-form SEC results without Discord
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Measure current EDGAR coverage without delivery
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify intraday discovery without publishing
         run: |
-          python3 - <<'PY'
-          import os, json
-          from ipo_monitor.weekday import sec_identity, now, CT
-          from ipo_monitor.sec import SecClient, AGENTS
-          from ipo_monitor.listings import SIGNALS
-          s = SecClient(sec_identity(os.environ))
-          day = now().astimezone(CT).date()
-          print("Opening inventory", day, now().isoformat())
-          for key in (*AGENTS, *SIGNALS):
-              rows = s.listing_hits(day, day, **({"name":key} if key in AGENTS else {"form":key}))
-              print("Source", key, json.dumps(sorted(set(f.accession for f in rows))))
-          print("Validated intraday sources", s.requests)
-          PY
+          python -m ipo_monitor.intraday preview
+          python -m scripts.replay_intraday
+          git diff --exit-code -- monitor_state.json market_state.json research/

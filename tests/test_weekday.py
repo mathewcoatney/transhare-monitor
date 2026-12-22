@@ -34,6 +34,9 @@ class Weekdays(unittest.TestCase):
         git(".", "config", "user.name", "Test")
         git(".", "config", "user.email", "test@example.org")
         wd.SEED.parent.mkdir()
+        live = StateStore(wd.filing_receipts.LEDGER)
+        live.data["launch"] = dict(date="2026-12-10", baseline=[])
+        live.save()
         wd.SEED.write_text(json.dumps({FILING.key: RECORD}))
         wd.listings.SEED.write_text("{}")
         self.previous = dict(as_of="2026-12-16", status="quiet", ipo_receipts=0, volume_receipts=0)
@@ -365,3 +368,42 @@ class Weekdays(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unconfirmed"):
             self.prepare()
         self.assertEqual(1,self.hook.send.call_count)
+
+    def live_receipt(self, f, status="sent"):
+        store = StateStore(wd.filing_receipts.LEDGER)
+        store.data["outbox"][f.accession] = dict(cik=f.cik, filing_key=f.key, status=status, payload={},
+                                                sent_at=NOW.isoformat(), message_id="702")
+        store.save()
+        git(".", "add", str(wd.filing_receipts.LEDGER))
+        git(".", "commit", "-m", "Filing already covered")
+        git(".", "push", "origin", "main")
+        self.hook.edit.return_value = DeliveryResult("sent", "702", edited=True)
+
+    def test_intraday_first_during_daily_collection_edits_ipo_once(self):
+        self.prepare()
+        self.live_receipt(self.new)
+        wd.deliver(self.env)
+        self.hook.send.assert_not_called()
+        self.assertEqual("702", self.hook.edit.call_args.args[0])
+        self.assertEqual((0,0,0),daily.confirmed("2026-12-17",details=True))
+        self.assertEqual(1, json.loads(daily.RECEIPT.read_text())["updated_in_place"])
+        self.prepare()
+        wd.deliver(self.env)
+        self.hook.edit.assert_called_once()
+
+    def test_listing_upgrades_in_place_without_second_post(self):
+        self.exchange_sources()
+        self.live_receipt(Filing("0000001245","0000001245-26-000002","CERT","2026-12-16"))
+        self.prepare()
+        wd.deliver(self.env)
+        self.hook.send.assert_not_called()
+        self.assertEqual(1, json.loads(daily.RECEIPT.read_text())["updated_in_place"])
+        self.assertIn("Listing matched", str(self.hook.edit.call_args))
+
+    def test_ambiguous_fast_receipt_does_not_create_daily_duplicate(self):
+        self.live_receipt(self.new, "uncertain")
+        self.prepare()
+        with self.assertRaisesRegex(ValueError,"Unresolved intraday"):
+            wd.deliver(self.env)
+        self.hook.send.assert_not_called()
+        self.hook.edit.assert_not_called()

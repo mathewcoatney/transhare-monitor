@@ -1,0 +1,87 @@
+name: Transhare and VStock intraday filings
+
+on:
+  schedule:
+    # Offset the runs away from the top of the hour. Includes a final hour for late indexing.
+    - cron: '2-59/5 5-21 * * 1-5'
+      timezone: America/Chicago
+  workflow_dispatch:
+    inputs:
+      deliver:
+        description: 'Publish new filings to the existing Discord destination'
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['research/intraday-request.json']
+
+# Coalesce scheduled checks if GitHub releases multiple delayed jobs together.
+concurrency:
+  group: transhare-intraday
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  BEFORE_SHA: ${{ github.event.before }}
+  PUSH_FORCED: ${{ toJSON(github.event.forced) }}
+  DELIVER_INPUT: ${{ inputs.deliver }}
+
+jobs:
+  index:
+    if: github.repository == 'mathewcoatney/transhare-monitor' && github.ref == 'refs/heads/main' && (github.event_name != 'push' || github.actor == github.repository_owner)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      ready: ${{ steps.sec.outputs.ready }}
+      sha256: ${{ steps.sec.outputs.sha256 }}
+      has_new: ${{ steps.sec.outputs.has_new }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: sec
+        name: Index all forms and link exchange filings to earlier evidence
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python3 -m ipo_monitor.intraday prepare
+      - if: steps.sec.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: filings-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/filings.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: index
+    if: needs.index.outputs.ready == 'true'
+    concurrency:
+      group: transhare-discord-publication
+      queue: max
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: filings-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output
+      - name: Set checkpoint identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Recheck receipts, publish new accessions and save coverage
+        env:
+          EXPECTED_SHA256: ${{ needs.index.outputs.sha256 }}
+          DISCORD_WEBHOOK_URL: ${{ needs.index.outputs.has_new == 'true' && secrets.DISCORD_WEBHOOK_URL || '' }}
+        run: python3 -m ipo_monitor.intraday deliver
