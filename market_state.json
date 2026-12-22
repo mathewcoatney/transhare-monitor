@@ -28,6 +28,43 @@
     "tickers": []
   },
   "listing_book": {
+    "0001893645": {
+      "agent": "VStock Transfer",
+      "basis": {
+        "accession": "0001213900-26-131367",
+        "cik": "0001893645",
+        "file_number": "333-300719",
+        "filed": "2026-12-21",
+        "form": "F-3",
+        "primary_document": "ea0316097-f3_polyrizon.htm"
+      },
+      "cik": "0001893645",
+      "cycle": "0001213900-26-117526",
+      "event": {
+        "accession": "0001213900-26-117526",
+        "cik": "0001893645",
+        "file_number": "001-42375",
+        "filed": "2026-11-09",
+        "form": "8-A12B",
+        "primary_document": "ea0311083-8a12b_polyrizon.htm"
+      },
+      "excerpt": "consent required, by the Companies Law. Transfer agent and registrar Our transfer agent and registrar is VStock Transfer LLC (\"VStock\"). VStock's address is 18 Lafayette Place, Woodmere, New Yor",
+      "exchange": "NASDAQ",
+      "historical": false,
+      "issuer": "Polyrizon Ltd.",
+      "listed": true,
+      "proof": {
+        "accession": "0001213900-26-131367",
+        "cik": "0001893645",
+        "file_number": "333-300719",
+        "filed": "2026-12-21",
+        "form": "F-3",
+        "primary_document": "ea0316097-f3_polyrizon.htm"
+      },
+      "route": "Exchange filing",
+      "ticker": "PLRZ",
+      "verified": true
+    },
     "0001938570": {
       "agent": "VStock Transfer",
       "basis": {
@@ -62,6 +99,43 @@
         "primary_document": "d165654ds1a.htm"
       },
       "route": "Exchange filing",
+      "ticker": "",
+      "verified": true
+    },
+    "0001949478": {
+      "agent": "VStock Transfer",
+      "basis": {
+        "accession": "0001683168-26-009695",
+        "cik": "0001949478",
+        "file_number": "333-300712",
+        "filed": "2026-12-21",
+        "form": "F-1",
+        "primary_document": "davis_f1.htm"
+      },
+      "cik": "0001949478",
+      "cycle": "0001683168-26-000302",
+      "event": {
+        "accession": "0001683168-26-000302",
+        "cik": "0001949478",
+        "file_number": "001-41804",
+        "filed": "2026-01-14",
+        "form": "8-A12B/A",
+        "primary_document": "davis_8a12ba.htm"
+      },
+      "excerpt": "Markets under the symbol \"DTCKF.\" Transfer agent and registrar: The transfer agent and registrar for our Class A Ordinary Shares is VStock Transfer, LLC. 12 RISK FACTORS Investing in our Class A Ordinary Shares is highly s",
+      "exchange": "NASDAQ",
+      "historical": false,
+      "issuer": "DAVIS COMMODITIES Ltd",
+      "listed": false,
+      "proof": {
+        "accession": "0001683168-26-009695",
+        "cik": "0001949478",
+        "file_number": "333-300712",
+        "filed": "2026-12-21",
+        "form": "F-1",
+        "primary_document": "davis_f1.htm"
+      },
+      "route": "Uplisting",
       "ticker": "",
       "verified": true
     },
@@ -497,6 +571,13 @@
       "status": "sent"
     }
   },
-  "recent_finals": {},
+  "recent_finals": {
+    "0002028027:0001185185-26-006167": {
+      "disposition": "rejected",
+      "filed": "2026-12-21",
+      "reason": "Issuer has periodic-report history (10-Q, 2024-12-16); excluded from the fresh-IPO feed.",
+      "url": "https://www.sec.gov/Archives/edgar/data/2028027/000118518526006167/ntwo2424b3121626.htm"
+    }
+  },
   "schema_version": 2
 }
