@@ -83,3 +83,22 @@ jobs:
         run: python -m ipo_monitor.weekday receive-preview
       - name: Ensure the receiver left published files alone
         run: git diff --exit-code -- monitor_state.json market_state.json research/
+
+  filings:
+    name: Check all-form SEC results without Discord
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify intraday discovery without publishing
+        run: |
+          python -m ipo_monitor.intraday preview
+          python -m scripts.replay_intraday
+          git diff --exit-code -- monitor_state.json market_state.json research/

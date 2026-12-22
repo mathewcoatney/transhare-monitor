@@ -5,7 +5,7 @@ import json
 import math
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -18,6 +18,7 @@ class DeliveryResult:
     message_id: str = ""
     error: str = ""
     retry_after: float | None = None
+    edited: bool = False
 
 
 @dataclass(frozen=True)
@@ -32,9 +33,9 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def _request(url: str, payload: dict) -> tuple[int, dict, bytes]:
+def _request(url: str, payload: dict, method="POST") -> tuple[int, dict, bytes]:
     encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
-    request = Request(url, data=encoded, headers={"Content-Type": "application/json", "User-Agent": "TranshareMonitor/2"}, method="POST")
+    request = Request(url, data=encoded, headers={"Content-Type": "application/json", "User-Agent": "TranshareMonitor/2"}, method=method)
     opener = build_opener(_NoRedirect())
     try:
         with opener.open(request, timeout=25) as response:
@@ -144,6 +145,24 @@ class DiscordWebhook:
             return WebhookCheck(False, "Discord webhook access could not be verified; no test message was sent.")
 
     def send(self, payload: dict, *, before_post=None) -> DeliveryResult:
+        return self._deliver(self._url, payload, self._request, before_post)
+
+    def edit(self, message_id, payload, *, before_post=None):
+        """Upgrade the original alert by ID. Never fall back to a second POST."""
+        if not re.fullmatch(r"[0-9]{1,25}", message_id):
+            return DeliveryResult("failed", error="Invalid edit target.")
+        parts = urlsplit(self._url)
+        query = urlencode([(k, v) for k, v in parse_qsl(parts.query) if k == "thread_id"])
+        target = urlunsplit((parts.scheme, parts.netloc, parts.path + "/messages/" + message_id, query, ""))
+        result = self._deliver(target, {"embeds": payload["embeds"]},
+                               lambda url, data: self._request(url, data, method="PATCH"), before_post)
+        if result.status == "sent" and result.message_id == message_id:
+            return replace(result, edited=True)
+        # Replacing the same embeds at the same ID is safe to repeat.
+        return DeliveryResult("failed", error="Existing Discord message update unconfirmed.",
+                              retry_after=result.retry_after)
+
+    def _deliver(self, url, payload, request, before_post):
         if not isinstance(payload, dict):
             return DeliveryResult("failed", error="Discord payload must be an object.")
         try:
@@ -156,7 +175,7 @@ class DiscordWebhook:
             if before_post is not None and not before_post():
                 return DeliveryResult("cancelled", error="Delivery window closed before POST.")
             try:
-                status, headers, body = self._request(self._url, safe_payload)
+                status, headers, body = request(url, safe_payload)
                 if not isinstance(status, int) or not isinstance(headers, dict) or not isinstance(body, (bytes, str)):
                     return DeliveryResult("uncertain", error="Discord returned an unrecognized response; check the channel before retrying.")
             except Exception:

@@ -35,6 +35,14 @@ class SecError(RuntimeError):
     """The SEC result could not be verified completely."""
 
 
+class SecAccessLimit(SecError):
+    """Do not issue more searches on this connection."""
+
+
+class SecUnavailable(SecError):
+    """Network or HTTP 5xx failure after the transport retry budget."""
+
+
 class SearchPageError(SecError):
     """A transient search response failed validation after same-page retries."""
 
@@ -142,6 +150,7 @@ class SecClient:
         parsed = urlparse(url)
         if parsed.scheme != "https" or parsed.hostname not in SEC_HOSTS:
             raise SecError("Refusing a document outside official SEC hosts.")
+        limited, status = False, 0
         for attempt in range(self.retries):
             self.sleep(max(0.0, self.delay - (self.clock() - self.last_request)))
             self.last_request = self.clock()
@@ -153,6 +162,7 @@ class SecClient:
                 }, 35)
             except (URLError, TimeoutError, OSError, IncompleteRead):
                 status, headers, body = 0, {}, b""
+            limited |= status == 429
             if status == 200:
                 length = next((v for k, v in headers.items() if k.lower() == "content-length"), None)
                 if body and (length is None or str(length) == str(len(body))):
@@ -160,7 +170,7 @@ class SecClient:
                     if any(token in head for token in (b"your request originates from an undeclared",
                                                        b"request rate threshold exceeded",
                                                        b"<title>access denied")):
-                        raise SecError("SEC returned an access notice in place of a document.")
+                        raise SecAccessLimit("SEC returned an access notice in place of a document.")
                     return body
                 status = 0  # empty or cut short, even with HTTP 200
             if status not in {0, 429, 500, 502, 503, 504}:
@@ -171,7 +181,7 @@ class SecClient:
                         issue = "automated request declaration or network policy"
                     elif b"request rate threshold" in message:
                         issue = "network rate threshold"
-                    raise SecError(f"SEC HTTP 403 from {parsed.hostname} ({issue}). Check SEC contact and host eligibility.")
+                    raise SecAccessLimit(f"SEC HTTP 403 from {parsed.hostname} ({issue}). Check SEC contact and host eligibility.")
                 raise SecError(f"SEC HTTP {status} from {parsed.hostname}; scan is incomplete.")
             if attempt + 1 < self.retries:
                 wait = float(2 ** (attempt + 1))
@@ -186,9 +196,12 @@ class SecClient:
                         except (ValueError, TypeError):
                             pass
                 if wait > 60:
-                    raise SecError("SEC requested a longer cooldown; retry on the next run.")
+                    raise SecAccessLimit("SEC requested a longer cooldown; retry on the next run.")
                 self.sleep(wait)
-        raise SecError(f"SEC requests exhausted for {parsed.hostname}; scan is incomplete.")
+        if limited:
+            raise SecAccessLimit("SEC requested a cooldown. Stop this search.")
+        reason = f"HTTP {status}" if status else "network or incomplete body"
+        raise SecUnavailable(f"SEC requests exhausted for {parsed.hostname} ({reason}).")
 
     def public_bytes(self, url: str) -> bytes:
         """Reuse SEC identification, pacing, host checks and safe retries for XML."""
@@ -301,7 +314,7 @@ class SecClient:
             notice = str(data.get("message") or data.get("error") or "")[:500].lower()
             if any(k in notice for k in ("forbidden", "access denied", "too many requests", "rate limit",
                                           "unauthorized", "throttl")):
-                raise SecError("SEC reported an access limit. Wait for the next scheduled attempt.")
+                raise SecAccessLimit("SEC reported an access limit. Wait for the next scheduled attempt.")
             shards = data.get("_shards", {})
             envelope = data.get("hits")
             if data.get("timed_out") or not isinstance(shards, dict) or shards.get("failed", 0):
@@ -319,7 +332,7 @@ class SecClient:
     def _search_window(self, agent: str, start: date, end: date, forms=FORMS, *, ciks=()) -> list[dict]:
         try:
             return self._exact_window(agent, start, end, forms, ciks=ciks)
-        except SearchPageError:
+        except (SearchPageError, SecUnavailable) as exc:
             # Retry a failed batch once as two independently complete queries.
             # Do not retain partial pages or split on access/cooldown errors.
             if len(ciks) > 1:
@@ -328,6 +341,11 @@ class SecClient:
             elif start < end:
                 pivot = start + (end - start) // 2
                 parts = [(start, pivot, ciks), (pivot + timedelta(days=1), end, ciks)]
+            elif isinstance(exc, SecUnavailable):
+                # A single-day search has no smaller date partition. Retry
+                # that same bounded search once after a longer quiet period.
+                self.sleep(16)
+                return self._exact_window(agent, start, end, forms, ciks=ciks)
             else:
                 raise
             self.sleep(10)
@@ -384,7 +402,7 @@ class SecClient:
                 raise SecError("SEC pagination exceeded its documented search window.")
         return result
 
-    def listing_hits(self, start, end, *, name="", form="", ciks=()):
+    def listing_hits(self, start, end, *, name="", form="", ciks=(), details=None):
         """Exact issuer and date checks for exchange filings and separate agent searches.
 
         An empty forms parameter searches every indexed form, including POS AM,
@@ -403,7 +421,7 @@ class SecClient:
             if start == end or "repeated a search page" not in str(exc):
                 raise
             mid = start + (end - start) // 2
-            args = dict(name=name, form=form, ciks=ciks)
+            args = dict(name=name, form=form, ciks=ciks, details=details)
             return (self.listing_hits(start, mid, **args)
                     + self.listing_hits(mid + timedelta(days=1), end, **args))
         rows = []
@@ -426,7 +444,21 @@ class SecClient:
                 subjects = {str(ids[0]).zfill(10)}
             for cik in subjects:
                 if not ciks or cik in ciks:
-                    rows.append(Filing(cik, acc, kind, day))
+                    filing = Filing(cik, acc, kind, day)
+                    rows.append(filing)
+                    if details is not None:
+                        names = d.get("display_names") or []
+                        idx = next(i for i, value in enumerate(ids) if str(value).zfill(10) == cik)
+                        label = names[idx] if isinstance(names, list) and idx < len(names) else ""
+                        label = re.sub(r"\s*\(CIK.*$", "", str(label)).strip()
+                        prefix = acc + ":"
+                        identifier = str(hit.get("_id", ""))
+                        doc = identifier[len(prefix):] if identifier.startswith(prefix) else ""
+                        # Preserve the actual matching attachment separately.
+                        # An exhibit must never replace a primary prospectus.
+                        if not valid_document(doc) or len(doc) > 165:
+                            doc = ""
+                        details.setdefault(filing.key, (label, doc))
         self.coverage.append(dict(agent=name or "all issuers", start=start.isoformat(),
                                   end=end.isoformat(), requested=[form or "all forms"],
                                   issuer_count=len(ciks), listing_hits=len(rows)))

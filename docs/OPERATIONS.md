@@ -1,6 +1,18 @@
 # Operations and recovery
 
-## Completion check
+## Intraday publication
+
+[Check runs](../../actions/workflows/intraday.yml) and [the intraday ledger](../research/intraday.json) are independent of the daily completion. The workflow runs at minutes 02, 07, 12 and every five minutes through 57, from 05 through 21 Central each weekday. It coalesces delayed checks. The two collectors can run concurrently. Their publishing jobs share a FIFO queue and reload current history before sending. Only checkpoint and request files from the other workflow may have changed since collection. Code and research-input changes invalidate the packet.
+
+- The SEC queries cover Transhare, VStock, the spaced V Stock Transfer spelling and three exchange forms. The exchange queries also check issuer-specific name matches over the preceding 730 days. A historical connection is labeled separately. A mention can be in an exhibit or about a previous provider.
+- The immutable starting inventory was collected on December 22, 2026, at 4:11 p.m. Central. Its 13 existing accessions are excluded from fast alerts. It does not affect the daily qualification checks. The first search includes the launch day. Each later search overlaps the last complete search by seven calendar days.
+- Check `last_complete_scan_utc`, `last_run.counts`, `last_run.errors`, `last_run.held` and `last_run.queued`. A successful search with no changes saves a checkpoint when the previous one is at least 25 minutes old. The individual checks are in Actions. A partial result can publish independently verified accessions and cannot advance complete search coverage. A held message keeps the review flag open while other accessions continue.
+- Each new accession saves a sending record before the webhook call and a receipt afterward. An interrupted request is held for manual reconciliation. Review the original filing number in the channel before resolving a held record. Never erase the ledger. Only definite rejections are eligible for automatic retry. Quiet runs send no messages.
+- The daily reviewer can replace the embeds on an existing intraday alert with verified IPO or listing details. It requires the same message ID on the edit response. An edit failure cannot fall back to a new post. The daily receipt counts these edits separately under `updated_in_place`.
+- A manual run defaults to preview. An owner-only main commit changing just `research/intraday-request.json` to a single `requested_at` ISO timestamp can request an additional current scan during operating hours. It expires after an hour. No branch, code push or pull request can request publication this way.
+- Use `python -m ipo_monitor.intraday preview` and `python -m scripts.replay_intraday` with a declared SEC identity and no webhook to verify live sources and replay overlapping searches.
+
+## Daily completion check
 
 Start with [the most recent completion](../research/delivery.json). Verify the date, status, IPO and halt counts, remaining queue and linked run. A green skipped job or preview alone cannot establish delivery. If a date is missing, inspect [workflow runs](../../actions/workflows/monitor.yml) and the two outboxes. A partial run can already have delivered an IPO.
 
@@ -16,13 +28,13 @@ Start with [the most recent completion](../research/delivery.json). Verify the d
 | Saturday, Sunday or conflicting Eastern and Central dates | Production delivery is closed. A delayed job or rate-limit retry cannot post after the cutoff. |
 | Other code pushes | Regression checks only. A same-repository pull request also exercises live public data and the artifact transfer without Discord. |
 
-GitHub can delay or drop scheduled starts. Every attempt uses the same concurrency group and production state. If a job fails, the next slot starts a fresh collection. For manual recovery use a **new run**, since a partial job rerun cannot consume a different attempt's artifact.
+GitHub can delay or drop scheduled starts. The daily attempts share a concurrency group and production state. If a job fails, the next slot starts a fresh collection. For manual recovery use a **new run**, since a partial job rerun cannot consume a different attempt's artifact.
 
 ## Inputs and isolation
 
 - The collector has read-only access and uses a full checkout. `SEC_USER_AGENT` can be supplied as an Actions variable with a project name and monitored email. The default reads the previously declared SEC identification from a pinned workflow in this repository's history. It parses one data field and never executes historical code. Do not print the contact or include it in artifacts.
 - The collector uses the primary filings, SEC submission history, two-year final inventory and listing identity file. A filing discovery failure stops the batch. An inventory failure is isolated so independently verified IPOs can still be sent.
-- The data file is valid only for the matching revision, run ID, attempt, trigger and date, with a maximum age of six hours. The sender verifies the bytes against the collector job's checksum. The old data branch and the old volume snapshot commands are outside production.
+- The data file is valid only for the matching input revision, run ID, attempt, trigger and date, with a maximum age of six hours. The sender verifies the bytes against the collector job's checksum. The old data branch and the old volume snapshot commands are outside production.
 - The sender alone has repository write permission. The existing `DISCORD_WEBHOOK_URL` secret is scoped to one step. No webhook is needed by CI or the owner automation.
 - Keep `monitor_state.json`, `market_state.json`, `seen_filings.json` and `research/delivery.json` intact. The first two files hold the IPO and notice receipts. Historical volume receipts remain valid when checking earlier dates.
 - The current watchlist requires both a matching SEC identity and a live Nasdaq directory record. Halt entries are matched separately. Verify current exchange status before relying on a name.
@@ -33,7 +45,7 @@ The initial research window is 45 days. Afterward the collector starts seven day
 
 ## SEC coverage checks
 
-An invalid SEC search envelope or a failed search shard gets two delayed retries at the exact same offset. Only a valid page advances the search. If the page stays invalid, the client pauses and rechecks the entire batch in two smaller issuer groups or contiguous date ranges. Both parts must succeed. Repeated failure keeps the run incomplete and logs the offset. Access limits stop the scan without splitting. HTTP access failures retain the SEC client’s separate handling.
+An invalid SEC search envelope or a failed search shard gets two delayed retries at the exact same offset. Only a valid page advances the search. If the page stays invalid, the client pauses and rechecks the entire batch in two smaller issuer groups or contiguous date ranges. Both parts must succeed. Repeated failure keeps the run incomplete and logs the offset. Access limits stop the scan without splitting. The SEC client uses bounded exponential backoff on network faults and server errors. If retries are exhausted for a search, it retries smaller complete ranges or pauses 16 seconds and repeats an indivisible single-day query once. Access limits and extended cooldowns stop the intraday search. A failed source stays visible in the checkpoint even when other matches can be delivered.
 
 The exchange review runs separately from IPO eligibility. It searches CERT, 8-A12B and 10-12B independently over at least 21 calendar days. It looks for agent names over 730 days for those CIKs and separately checks recent agent disclosures against the issuer’s previous year of exchange events. The recent search overlaps the last successful date by at least seven days. A partial review retains the prior list and prevents a completed receipt. Newly identified same-event IPOs suppress duplicate exchange introductions within 45 days.
 
