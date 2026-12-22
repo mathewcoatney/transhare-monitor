@@ -83,6 +83,30 @@ class Discovery(unittest.TestCase):
         old = filing(1,"10-K",DAY-timedelta(days=730))
         self.assertFalse(live.discover(sec,DAY,DAY,set())[0])
 
+    def test_search_exhaustion_isolated_but_rate_limit_stops_the_run(self):
+        for status, attempts, omitted in [(503, 13, ["Transhare"]), (429, 4, sorted(live.QUERIES)),
+                                         (403, 1, sorted(live.QUERIES))]:
+            def fetch(url, *_):
+                if "Transhare" in url:
+                    return response({}, status)
+                return response(page([]))
+            sec = client(fetch)
+            with redirect_stdout(io.StringIO()):
+                _, counts, errors = live.discover(sec, DAY, DAY, set())
+            self.assertEqual(omitted, errors)
+            self.assertEqual(attempts, sec.requests)
+            self.assertEqual(len(live.QUERIES)-len(omitted), len(counts))
+
+    def test_single_day_server_error_recovers_after_backoff(self):
+        responses = iter([response({}, 502)] * 4 + [response(page([]))] * 6)
+        sec = client(lambda *_:next(responses))
+        sec.sleep = Mock()
+        rows, counts, errors = live.discover(sec, DAY, DAY, set())
+        self.assertFalse(errors)
+        self.assertEqual(6, len(counts))
+        self.assertEqual(10, sec.requests)
+        sec.sleep.assert_any_call(16)
+
     def test_card_links_only_to_sec_and_escapes_mentions(self):
         f = filing(7,"S-3/A")
         item = live.discover(sources(f), DAY, DAY, set())[0][f.accession]

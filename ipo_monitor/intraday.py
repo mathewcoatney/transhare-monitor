@@ -16,7 +16,7 @@ from .delivery import DiscordWebhook
 from .models import Filing
 from .persistence import GitCheckpoint
 from .presentation import clean_symbol, md, plain
-from .sec import ACCESSION, AGENTS, SecClient, SecError, valid_document
+from .sec import ACCESSION, AGENTS, SecAccessLimit, SecClient, SecError, SecUnavailable, valid_document
 from .state import _read_json
 
 PACKET = Path("output/filings.json")
@@ -88,8 +88,9 @@ def discover(sec, start, day, known):
         except (SecError, ValueError, KeyError, TypeError, OSError) as exc:
             errors.append(query)
             # Do not continue sending queries through access limits or long cooldowns.
-            stopped = isinstance(exc, SecError) and any(
-                s in str(exc).lower() for s in ("403", "access", "cooldown", "exhausted"))
+            stopped = isinstance(exc, SecAccessLimit)
+            detail = str(exc) if isinstance(exc, SecUnavailable) else type(exc).__name__
+            daily.report(f"SEC source failed · {query} · {detail}")
 
     # A CERT may never mention the agent. Connect it to an actual earlier
     # filing for the same CIK, with a link and an explicit historical label.
@@ -107,10 +108,10 @@ def discover(sec, start, day, known):
                         if (0 <= (date.fromisoformat(f.filed) - date.fromisoformat(prev.filed)).days < 730
                                 and f.accession != prev.accession):
                             add(f, NAMES[query], prev)
-            except (SecError, ValueError, KeyError, TypeError, OSError):
+            except (SecError, ValueError, KeyError, TypeError, OSError) as exc:
                 errors.append("history")
-                stopped = True
-                break
+                stopped = isinstance(exc, SecAccessLimit)
+                daily.report(f"SEC issuer history failed · {query} · {type(exc).__name__}")
     return items, counts, sorted(set(errors))
 
 
@@ -126,6 +127,8 @@ def enrich(sec, item):
         item["filing"]["accepted_at"] = exact.accepted_at
         if len(h.tickers) == 1:
             item["ticker"] = clean_symbol(h.tickers[0])
+    except SecAccessLimit:
+        raise
     except (SecError, ValueError, TypeError, OSError):
         pass  # A new filing can be in search before issuer metadata agrees.
 
@@ -185,11 +188,15 @@ def collect(sec, state, clock):
         raise ValueError("Future intraday launch date.")
     known = covered(state)
     rows, counts, errors = discover(sec, start, day, known)
+    metadata = not errors
     for acc, row in rows.items():
         if validate(row, start, day).accession != acc:
             raise ValueError("Incorrect accession key.")
-        if not errors:
-            enrich(sec, row)
+        if metadata:
+            try:
+                enrich(sec, row)
+            except SecAccessLimit:
+                metadata = False
     daily.report(f"Intraday SEC · {start} through {day} · {len(rows)} new · "
                  f"{sec.requests} requests · {json.dumps(counts, sort_keys=True)}")
     if errors:
