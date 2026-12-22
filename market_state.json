@@ -357,6 +357,51 @@
       "sent_at": "2026-12-22T19:35:32.186757+00:00",
       "status": "sent"
     },
+    "listing:0001893645:0001213900-26-117526:listed": {
+      "attempted_at": "2026-12-22T19:35:33.585037+00:00",
+      "cik": "aggregate",
+      "filing_key": "listing:0001893645:0001213900-26-117526:listed",
+      "halt_keys": [],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 3651987,
+            "description": "**Polyrizon Ltd.**\nSEC and exchange directories agree. Verify the first trade and current halt status. The agent disclosure is later than the exchange filing.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Venue",
+                "value": "NASDAQ"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "name": "Filing excerpt",
+                "value": "consent required, by the Companies Law. Transfer agent and registrar Our transfer agent and registrar is VStock Transfer LLC \\(\"VStock\"\\). VStock's address is 18 Lafayette Place, Woodmere, New Yor"
+              },
+              {
+                "name": "Verify",
+                "value": "[8-A12B · 2026-11-09](https://www.sec.gov/Archives/edgar/data/1893645/000121390026117526/0001213900-26-117526-index.htm)  ·  [Agent evidence · 2026-12-21](https://www.sec.gov/Archives/edgar/data/1893645/000121390026131367/ea0316097-f3_polyrizon.htm)  ·  [Daily chart](https://www.tradingview.com/chart/?symbol=NASDAQ%3APLRZ&interval=1D)"
+              }
+            ],
+            "footer": {
+              "text": "SEC CIK 0001893645  •  Exchange review"
+            },
+            "title": "PLRZ  ·  Exchange filing  ·  Listing matched",
+            "url": "https://www.sec.gov/Archives/edgar/data/1893645/000121390026117526/0001213900-26-117526-index.htm"
+          }
+        ],
+        "username": "Transhare • Listings"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "listing:0001938570:0001193125-26-501786:watch": {
       "attempted_at": "2026-12-21T12:17:08.505226+00:00",
       "cik": "aggregate",
