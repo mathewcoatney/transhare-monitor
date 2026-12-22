@@ -49,6 +49,34 @@
     "tickers": []
   },
   "outbox": {
+    "0001213900-26-131996": {
+      "attempted_at": "2026-12-22T22:31:02.098263+00:00",
+      "cik": "0002108686",
+      "filed": "2026-12-22",
+      "filing_key": "0002108686:0001213900-26-131996",
+      "form": "S-1/A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**CloudDepots Holdings Inc.**\nFiled 2026-12-22  ·  Accepted Dec 22 at 04:28 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/0001213900-26-131996-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-131996  •  CIK 0002108686"
+            },
+            "title": "S-1/A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/0001213900-26-131996-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001493152-26-057929": {
       "attempted_at": "2026-12-22T22:30:04.171523+00:00",
       "cik": "0002026353",
