@@ -317,6 +317,43 @@
       "sent_at": "2026-12-21T12:17:07.094950+00:00",
       "status": "sent"
     },
+    "halts:2026-12-22": {
+      "attempted_at": "2026-12-22T19:35:30.364714+00:00",
+      "cik": "aggregate",
+      "filing_key": "halts:2026-12-22",
+      "halt_keys": [
+        "0002013320:ELOG:2026-12-22:09:35:39.983:LUDP",
+        "0002013320:ELOG:2026-12-22:09:30:23.436:LUDP"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 14259537,
+            "description": "1 new halt notice(s). Verify current status at Nasdaq.",
+            "fields": [
+              {
+                "name": "HOLD  /  ELOG",
+                "value": "2026-12-22 · LUDP · volatility pause"
+              },
+              {
+                "name": "Verify current halt status",
+                "value": "[Nasdaq halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts) · [Research list](https://raw.githubusercontent.com/mathewcoatney/transhare-monitor/main/research/tradingview-listed.txt) · [Run reports](https://github.com/mathewcoatney/transhare-monitor/actions/workflows/monitor.yml)"
+              }
+            ],
+            "footer": {
+              "text": "Paper research only • Halt snapshot 2026-12-22T19:35 UTC"
+            },
+            "title": "Halt review  /  Through 2026-12-22"
+          }
+        ],
+        "username": "Transhare • Halt review"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "listing:0001938570:0001193125-26-501786:watch": {
       "attempted_at": "2026-12-21T12:17:08.505226+00:00",
       "cik": "aggregate",
