@@ -486,48 +486,39 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001949478:0001683168-26-009695": {
+      "amendment_count": 0,
+      "company": "DAVIS COMMODITIES Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-21T18:30:16.000Z",
+        "accession": "0001683168-26-009695",
+        "cik": "0001949478",
+        "company": "DAVIS COMMODITIES Ltd",
+        "file_number": "333-300712",
+        "filed": "2026-12-21",
+        "form": "F-1",
+        "primary_document": "davis_f1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2024-05-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001973276:0001493152-26-057152": {
       "amendment_count": 3,
       "company": "LIS Technologies Inc",
-      "disposition": "eligible",
-      "exchange": "NASDAQ",
-      "facts": {
-        "effectiveness": {
-          "excerpt": "SEC submissions records list Form EFFECT for registration 333-299634, accession 9999999995-26-003802, filed 2026-12-11. This is not a trading-start confirmation.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1973276/999999999526003802/xslEFFECTX01/primary_doc.xml",
-          "value": "SEC effectiveness notice filed 2026-12-11"
-        },
-        "exchange": {
-          "excerpt": "public offering price of our common stock is $6.00 per share. Our common stock has been approved for listing on the Nasdaq Capital Market, or Nasdaq, under the symbol \"LIS.\" We are an \"emerging growth compan",
-          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
-          "value": "NASDAQ"
-        },
-        "ipo": {
-          "excerpt": "Registration No. 333-299634 3,100,000 Shares of Common Stock This is the initial public offering of 3,100,000 shares of common stock, par value $0.0001 per share, of LIS Technologies Inc., a Nevada corporation, on a firm commitment basis. Prior to this off",
-          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
-          "value": "Issuer explicitly describes its own initial public offering"
-        },
-        "offer_price": {
-          "excerpt": "offering, there has been no public market for our common stock. The initial public offering price of our common stock is $6.00 per share. Our common stock has been approved for listing on the Nasdaq Capital",
-          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
-          "value": "$6.00 stated IPO price"
-        },
-        "offered_shares": {
-          "excerpt": "Registration No. 333-299634 3,100,000 Shares of Common Stock This is the initial public offering of 3,100,000 shares of common stock, par value $0.0001 per share, of LIS Technologies Inc",
-          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
-          "value": "3,100,000 shares offered (not public float)"
-        },
-        "ticker": {
-          "excerpt": "$6.00 per share. Our common stock has been approved for listing on the Nasdaq Capital Market, or Nasdaq, under the symbol \"LIS.\" We are an \"emerging",
-          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
-          "value": "LIS"
-        },
-        "transfer_agent": {
-          "excerpt": "otherwise in compliance with the Securities Act. Transfer Agent The transfer agent and registrar for our common stock is VStock Transfer LLC. (1) The number of shares of our common stock to be outstanding upon",
-          "url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
-          "value": "VStock Transfer"
-        }
-      },
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
       "filing": {
         "accepted_at": "2026-12-17T14:21:43.000Z",
         "accession": "0001493152-26-057152",
@@ -541,12 +532,12 @@
       "flags": [],
       "is_spac": false,
       "reasons": [
-        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+        "Final prospectus is more than 2 weekdays old. Stale final alert suppressed."
       ],
-      "stage": "FINAL PROSPECTUS",
-      "stage_detail": "Final IPO prospectus filed; trading start is unconfirmed.",
-      "ticker": "LIS",
-      "transfer_agent": "VStock Transfer",
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
       "warnings": []
     },
     "0001987189:0001213900-26-129001": {
@@ -769,6 +760,33 @@
       "is_spac": false,
       "reasons": [
         "Issuer has periodic-report history (20-F, 2025-09-18); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002028027:0001185185-26-006167": {
+      "amendment_count": 0,
+      "company": "Newbury Street II Acquisition Corp",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-21T17:24:34.000Z",
+        "accession": "0001185185-26-006167",
+        "cik": "0002028027",
+        "company": "Newbury Street II Acquisition Corp",
+        "file_number": "333-300052",
+        "filed": "2026-12-21",
+        "form": "424B3",
+        "primary_document": "ntwo2424b3121626.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2024-12-16); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -1686,6 +1704,44 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002165147:0001213900-26-131505": {
+      "amendment_count": 0,
+      "company": "Beauty Star Inc.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {
+        "concurrent_resale": {
+          "excerpt": "Stockholders Shares of the Registrant (the \"Resale Prospectus\"). The Resale Prospectus is substantively identical to the Primary Offering Prospectus, except fo",
+          "url": "https://www.sec.gov/Archives/edgar/data/2165147/000121390026131505/ea0312584-02.htm",
+          "value": "Separate IPO and resale prospectuses in the same registration"
+        },
+        "ipo": {
+          "excerpt": "DECEMBER 21, 2026 200,000 Shares of Common Stock Beauty Star Inc. This is an initial public offering (the \"Primary Offering\" or the \"Offering\") of 200,000 shares (the \"Shares\") of common stock, par value US$0.0001 per share (the \"Common Stock\") of Beauty Star Inc., a Nevada corporation (\"we,\" \"us,\" \"our,\" \"Beauty Star,\" \"Beauty US\"",
+          "url": "https://www.sec.gov/Archives/edgar/data/2165147/000121390026131505/ea0312584-02.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-21T23:49:26.000Z",
+        "accession": "0001213900-26-131505",
+        "cik": "0002165147",
+        "company": "Beauty Star Inc.",
+        "file_number": "333-300737",
+        "filed": "2026-12-22",
+        "form": "S-1",
+        "primary_document": "ea0312584-02.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0002168935:0001104659-26-136591": {
       "amendment_count": 0,
       "company": "KeySavings Bancorp, Inc.",
@@ -1723,13 +1779,13 @@
     },
     "0001554818": {
       "company": "AUDDIA INC.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001554818:0001683168-26-009591",
       "ticker": ""
     },
     "0001560293": {
       "company": "Tenon Medical, Inc.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001560293:0001213900-26-130975",
       "ticker": ""
     },
@@ -1747,25 +1803,25 @@
     },
     "0001630212": {
       "company": "Change Agents Corporation.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001630212:0001213900-26-130183",
       "ticker": ""
     },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
     },
     "0001756064": {
       "company": "Our Bond, Inc.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001756064:0001493152-26-057180",
       "ticker": ""
     },
     "0001877971": {
       "company": "POMDOCTOR Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001877971:0001213900-26-130216",
       "ticker": ""
     },
@@ -1773,26 +1829,26 @@
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
     },
     "0001888014": {
       "company": "AKANDA CORP.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001888014:0001213900-26-129421",
       "ticker": ""
     },
     "0001903870": {
       "company": "Forafric Global PLC",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001903870:0001493152-26-057218",
       "ticker": ""
     },
     "0001916241": {
       "company": "ParaZero Technologies Ltd.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001916241:0001185185-26-006056",
       "ticker": ""
     },
@@ -1804,18 +1860,24 @@
     },
     "0001938570": {
       "company": "Blue Laser Fusion, Inc.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001938570:0001193125-26-501786",
+      "ticker": ""
+    },
+    "0001949478": {
+      "company": "DAVIS COMMODITIES Ltd",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_snapshot_key": "0001949478:0001683168-26-009695",
       "ticker": ""
     },
     "0001973276": {
       "announced_ticker": "LIS",
       "company": "LIS Technologies Inc",
       "first_alert_at": "2026-12-17T14:47:10.974441+00:00",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001973276:0001493152-26-057152",
       "message_id": "1583133463102628048",
-      "ticker": "LIS"
+      "ticker": ""
     },
     "0001987189": {
       "company": "Smart Logistics Global Ltd",
@@ -1825,7 +1887,7 @@
     },
     "0001989930": {
       "company": "Founder Group Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001989930:0001213900-26-130122",
       "ticker": ""
     },
@@ -1837,13 +1899,13 @@
     },
     "0001998560": {
       "company": "Axonex AI Group Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0001998560:0001213900-26-129252",
       "ticker": ""
     },
     "0002015691": {
       "company": "Elong Power Holding Ltd.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002015691:0001493152-26-056690",
       "ticker": ""
     },
@@ -1865,18 +1927,24 @@
       "last_snapshot_key": "0002024258:0001493152-26-056196",
       "ticker": ""
     },
+    "0002028027": {
+      "company": "Newbury Street II Acquisition Corp",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_snapshot_key": "0002028027:0001185185-26-006167",
+      "ticker": ""
+    },
     "0002036444": {
       "announced_ticker": "NEOA",
       "company": "Neo Aeronautics, Inc.",
       "first_alert_at": "2026-12-21T12:16:58.744116+00:00",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002036444:0001213900-26-130806",
       "message_id": "1584545214704390275",
       "ticker": "NEOA"
     },
     "0002044241": {
       "company": "TryHard Holdings Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002044241:0001493152-26-057514",
       "ticker": ""
     },
@@ -1888,7 +1956,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -1912,19 +1980,19 @@
     },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
     "0002095509": {
       "company": "Gold Stone Technical Inc.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002095509:0001213900-26-130794",
       "ticker": ""
     },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -1936,7 +2004,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -1948,7 +2016,7 @@
     },
     "0002134863": {
       "company": "NeoCryo Inc",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002134863:0001185185-26-005991",
       "ticker": ""
     },
@@ -1966,13 +2034,13 @@
     },
     "0002152849": {
       "company": "Game Foundry Ai Inc",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002152849:0001520138-26-000577",
       "ticker": ""
     },
     "0002153984": {
       "company": "Diagonal Therapeutics, Inc.",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002153984:0001193125-26-503343",
       "ticker": "DIAG"
     },
@@ -1980,7 +2048,7 @@
       "announced_ticker": "KACQ.U",
       "company": "Kartoon Studios Acquisition Corp",
       "first_alert_at": "2026-12-17T14:47:14.246974+00:00",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
       "last_snapshot_key": "0002160422:0001104659-26-137940",
       "message_id": "1583133476541173881",
       "ticker": ""
@@ -1991,6 +2059,12 @@
       "last_snapshot_key": "0002162540:0001193125-26-497719",
       "ticker": ""
     },
+    "0002165147": {
+      "company": "Beauty Star Inc.",
+      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_snapshot_key": "0002165147:0001213900-26-131505",
+      "ticker": ""
+    },
     "0002168935": {
       "company": "KeySavings Bancorp, Inc.",
       "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
@@ -1998,38 +2072,35 @@
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-21T12:13:30.462683+00:00",
+  "last_complete_scan_utc": "2026-12-22T19:30:41.404523+00:00",
   "last_run": {
-    "as_of": "2026-12-21",
-    "assessed": 32,
-    "collected_at": "2026-12-21T12:13:30.462683+00:00",
-    "completed_at": "2026-12-21T12:17:00.306079+00:00",
+    "as_of": "2026-12-22",
+    "assessed": 29,
+    "collected_at": "2026-12-22T19:30:41.404523+00:00",
     "deferred": 0,
-    "discovered": 30,
+    "discovered": 25,
     "discovered_by_form": {
       "424B3": 7,
       "424B4": 4,
       "F-1": 4,
-      "F-1/A": 4,
-      "S-1": 5,
-      "S-1/A": 6
+      "F-1/A": 2,
+      "S-1": 4,
+      "S-1/A": 4
     },
     "dispositions": {
-      "eligible": 8,
+      "eligible": 7,
       "rejected": 19,
-      "review": 5
+      "review": 3
     },
     "errors": [],
-    "healthy": true,
     "inventory_ready": true,
     "mode": "delivery",
     "queued": 0,
     "scan_complete": true,
-    "search_end": "2026-12-21",
-    "search_start": "2026-12-10",
-    "sec_requests": 0,
-    "sent": 1,
-    "started_at": "2026-12-21T12:16:54.696472+00:00",
+    "search_end": "2026-12-22",
+    "search_start": "2026-12-14",
+    "sent": 0,
+    "started_at": "2026-12-22T19:35:21.544666+00:00",
     "suppressed": 7,
     "uncertain": 0,
     "version": "3.0.0",
