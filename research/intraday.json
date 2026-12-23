@@ -49,6 +49,34 @@
     "tickers": []
   },
   "outbox": {
+    "0001104659-26-140629": {
+      "attempted_at": "2026-12-23T22:15:29.800478+00:00",
+      "cik": "0001811216",
+      "filed": "2026-12-23",
+      "filing_key": "0001811216:0001104659-26-140629",
+      "form": "6-K",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Baosheng Media Group Holdings Ltd**\nFiled 2026-12-23  ·  Accepted Dec 23 at 03:30 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1811216/000110465926140629/0001104659-26-140629-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1811216/000110465926140629/tm2632308d1_ex99-2.htm)",
+            "footer": {
+              "text": "SEC  •  0001104659-26-140629  •  CIK 0001811216"
+            },
+            "title": "BAOS  ·  6-K  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1811216/000110465926140629/0001104659-26-140629-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-131996": {
       "attempted_at": "2026-12-22T22:31:02.098263+00:00",
       "cik": "0002108686",
