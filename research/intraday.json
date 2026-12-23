@@ -80,6 +80,34 @@
       "sent_at": "2026-12-22T22:31:03.963316+00:00",
       "status": "sent"
     },
+    "0001213900-26-132048": {
+      "attempted_at": "2026-12-23T17:43:30.359999+00:00",
+      "cik": "0002102972",
+      "filed": "2026-12-23",
+      "filing_key": "0002102972:0001213900-26-132048",
+      "form": "F-1/A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**FF Global Holdings Ltd**\nFiled 2026-12-23  ·  Accepted Dec 22 at 07:06 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/0001213900-26-132048-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/ea0267908-09.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-132048  •  CIK 0002102972"
+            },
+            "title": "F-1/A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/0001213900-26-132048-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-132267": {
       "attempted_at": "2026-12-23T17:43:16.134495+00:00",
       "cik": "0001806904",
