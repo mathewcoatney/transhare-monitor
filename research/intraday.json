@@ -173,6 +173,34 @@
       "sent_at": "2026-12-23T17:43:18.391490+00:00",
       "status": "sent"
     },
+    "0001213900-26-132380": {
+      "attempted_at": "2026-12-23T22:15:58.943382+00:00",
+      "cik": "0002107094",
+      "filed": "2026-12-23",
+      "filing_key": "0002107094:0001213900-26-132380",
+      "form": "S-1",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**ReadySpaces Industrial Growth Partners, Inc.**\nFiled 2026-12-23  ·  Accepted Dec 23 at 01:35 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2107094/000121390026132380/0001213900-26-132380-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2107094/000121390026132380/ea0272204-06.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-132380  •  CIK 0002107094"
+            },
+            "title": "S-1  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2107094/000121390026132380/0001213900-26-132380-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-132470": {
       "attempted_at": "2026-12-23T22:15:55.831821+00:00",
       "cik": "0002017758",
