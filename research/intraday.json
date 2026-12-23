@@ -142,6 +142,34 @@
       "sent_at": "2026-12-23T17:43:18.391490+00:00",
       "status": "sent"
     },
+    "0001213900-26-132574": {
+      "attempted_at": "2026-12-23T22:15:14.015908+00:00",
+      "cik": "0001506251",
+      "filed": "2026-12-23",
+      "filing_key": "0001506251:0001213900-26-132574",
+      "form": "10-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Citius Pharmaceuticals, Inc.**\nFiled 2026-12-23  ·  Accepted Dec 23 at 04:01 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1506251/000121390026132574/0001213900-26-132574-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1506251/000121390026132574/ea031605901ex4-18.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-132574  •  CIK 0001506251"
+            },
+            "title": "CTXR  ·  10-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1506251/000121390026132574/0001213900-26-132574-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001437749-26-040619": {
       "attempted_at": "2026-12-23T17:43:33.457404+00:00",
       "cik": "0001624512",
