@@ -44,6 +44,33 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001553788:0001731122-26-001541": {
+      "amendment_count": 0,
+      "company": "Endovia Health Sciences, Inc.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-22T21:09:45.000Z",
+        "accession": "0001731122-26-001541",
+        "cik": "0001553788",
+        "company": "Endovia Health Sciences, Inc.",
+        "file_number": "333-300758",
+        "filed": "2026-12-22",
+        "form": "S-1",
+        "primary_document": "e8141_s-1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-K, 2013-04-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001554818:0001683168-26-009591": {
       "amendment_count": 0,
       "company": "AUDDIA INC.",
@@ -253,6 +280,33 @@
       "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
       "ticker": "SWA",
       "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0001700844:0001493152-26-057960": {
+      "amendment_count": 0,
+      "company": "EvoAir Holdings Inc.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-23T01:46:40.000Z",
+        "accession": "0001493152-26-057960",
+        "cik": "0001700844",
+        "company": "EvoAir Holdings Inc.",
+        "file_number": "333-275773",
+        "filed": "2026-12-23",
+        "form": "S-1/A",
+        "primary_document": "forms-1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2019-03-07); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
       "warnings": []
     },
     "0001756064:0001493152-26-057180": {
@@ -1272,6 +1326,137 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002102972:0001213900-26-132048": {
+      "amendment_count": 3,
+      "company": "FF Global Holdings Ltd",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "auditor": {
+          "excerpt": "years ended June 30, 2025 and 2026 included in this prospectus have been audited by HTL International, LLC, an independent registered public accounting firm, as stated in their",
+          "url": "https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/ea0267908-09.htm",
+          "value": "HTL International, LLC"
+        },
+        "exchange": {
+          "excerpt": "there has been no public market for our Class A Ordinary Shares. We have applied to list our Class A Ordinary Shares on Nasdaq Capital Market under the symbol \"FFGG.\" This offering is contingent upon the listing",
+          "url": "https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/ea0267908-09.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "Ltd 6,250,000 Class A Ordinary Shares being offered by the Company This is an initial public offering of our class A ordinary shares, par value $0.00001 per share (the \"Class A Ordinary Shares\"). We are",
+          "url": "https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/ea0267908-09.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "price_range": {
+          "excerpt": "in the offering pursuant to this prospectus. We anticipate that the initial public offering price of the Class A Ordinary Shares will be between $4.00 and $6.00 per Class A Ordinary Share. Prior to this offering, there has been no",
+          "url": "https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/ea0267908-09.htm",
+          "value": "$4.00-$6.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "A Ordinary Shares. We have applied to list our Class A Ordinary Shares on Nasdaq Capital Market under the symbol \"FFGG.\" This offering is co",
+          "url": "https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/ea0267908-09.htm",
+          "value": "FFGG"
+        },
+        "transfer_agent": {
+          "excerpt": "at the completion of this offering. Proposed trading symbol FFGG Transfer agent Vstock Transfer, LLC 11 Table of Contents RISK FACTORS Investing in our shares is highly s",
+          "url": "https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/ea0267908-09.htm",
+          "value": "VStock Transfer"
+        },
+        "underwriter": {
+          "excerpt": "130 Table of Contents UNDERWRITING We have entered into an underwriting agreement with Blue Diamond Securities of America LLC as the representative of the underwriters (\"the Representative\") with",
+          "url": "https://www.sec.gov/Archives/edgar/data/2102972/000121390026132048/ea0267908-09.htm",
+          "value": "Blue Diamond Securities of America LLC"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-23T01:06:35.000Z",
+        "accession": "0001213900-26-132048",
+        "cik": "0002102972",
+        "company": "FF Global Holdings Ltd",
+        "file_number": "333-294372",
+        "filed": "2026-12-23",
+        "form": "F-1/A",
+        "primary_document": "ea0267908-09.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "FFGG",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
+    "0002108686:0001213900-26-131996": {
+      "amendment_count": 1,
+      "company": "CloudDepots Holdings Inc.",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "auditor": {
+          "excerpt": "as of December 31, 2025 and 2024, included in this prospectus have been audited by TAAD LLP, an independent registered public accounting firm, as stated in their",
+          "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm",
+          "value": "TAAD LLP"
+        },
+        "domicile": {
+          "excerpt": "\"Principal Stockholders.\" Transfer of Cash from PRC Customers to Us We are a Nevada holding company with all of our operations based in the United States. There are no r",
+          "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm",
+          "value": "Nevada"
+        },
+        "exchange": {
+          "excerpt": "public offering price per share will be between $5.00 and $6.00. We have reserved the symbol \"CDPS\" for purposes of listing our common stock and have applied to list our common stock on the Nasdaq Capital Market (\"Nasdaq\"). At this time, the Nasdaq Stock Market LLC has not yet app",
+          "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "22, 2026 CloudDepots Holdings Inc. 3,000,000 Shares Common Stock This is an initial public offering of shares of common stock of CloudDepots Holdings Inc. We are offering 3,000,000 shares of our common stock. Prior to this",
+          "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offered_shares": {
+          "excerpt": "offering of shares of common stock of CloudDepots Holdings Inc. We are offering 3,000,000 shares of our common stock. Prior to this offering, there has been no public",
+          "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm",
+          "value": "3,000,000 shares offered (not public float)"
+        },
+        "price_range": {
+          "excerpt": "market for our common stock. It is currently estimated that the initial public offering price per share will be between $5.00 and $6.00. We have reserved the symbol \"CDPS\" for purposes of listing our commo",
+          "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm",
+          "value": "$5.00-$6.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "public offering price per share will be between $5.00 and $6.00. We have reserved the symbol \"CDPS\" for purposes of listing our common stock and have applied to list our common stock on the Nasdaq Capital Market (\"Nasdaq\"). At this time, the Nasdaq Stock Market LLC has not yet app",
+          "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm",
+          "value": "CDPS"
+        },
+        "transfer_agent": {
+          "excerpt": "our arrangement with the underwriters, please see \"Underwriting.\" Transfer Agent VStock Transfer, LLC., 18 Lafayette Place, Woodmere, New York 11598. 7 Table of Contents S",
+          "url": "https://www.sec.gov/Archives/edgar/data/2108686/000121390026131996/ea0275531-08.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-22T22:28:51.000Z",
+        "accession": "0001213900-26-131996",
+        "cik": "0002108686",
+        "company": "CloudDepots Holdings Inc.",
+        "file_number": "333-300050",
+        "filed": "2026-12-22",
+        "form": "S-1/A",
+        "primary_document": "ea0275531-08.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "CDPS",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
     "0002113733:0001213900-26-116779": {
       "amendment_count": 1,
       "company": "Bogd FT Ltd",
@@ -1793,15 +1978,21 @@
       "last_snapshot_key": "0001173313:0001213900-26-128390",
       "ticker": ""
     },
+    "0001553788": {
+      "company": "Endovia Health Sciences, Inc.",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_snapshot_key": "0001553788:0001731122-26-001541",
+      "ticker": ""
+    },
     "0001554818": {
       "company": "AUDDIA INC.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001554818:0001683168-26-009591",
       "ticker": ""
     },
     "0001560293": {
       "company": "Tenon Medical, Inc.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001560293:0001213900-26-130975",
       "ticker": ""
     },
@@ -1819,25 +2010,31 @@
     },
     "0001630212": {
       "company": "Change Agents Corporation.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001630212:0001213900-26-130183",
       "ticker": ""
     },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
     },
+    "0001700844": {
+      "company": "EvoAir Holdings Inc.",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_snapshot_key": "0001700844:0001493152-26-057960",
+      "ticker": ""
+    },
     "0001756064": {
       "company": "Our Bond, Inc.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001756064:0001493152-26-057180",
       "ticker": ""
     },
     "0001877971": {
       "company": "POMDOCTOR Ltd",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001877971:0001213900-26-130216",
       "ticker": ""
     },
@@ -1845,26 +2042,26 @@
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
     },
     "0001888014": {
       "company": "AKANDA CORP.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001888014:0001213900-26-129421",
       "ticker": ""
     },
     "0001903870": {
       "company": "Forafric Global PLC",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001903870:0001493152-26-057218",
       "ticker": ""
     },
     "0001916241": {
       "company": "ParaZero Technologies Ltd.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001916241:0001185185-26-006056",
       "ticker": ""
     },
@@ -1876,13 +2073,13 @@
     },
     "0001938570": {
       "company": "Blue Laser Fusion, Inc.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001938570:0001193125-26-501786",
       "ticker": ""
     },
     "0001949478": {
       "company": "DAVIS COMMODITIES Ltd",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001949478:0001683168-26-009695",
       "ticker": ""
     },
@@ -1890,7 +2087,7 @@
       "announced_ticker": "LIS",
       "company": "LIS Technologies Inc",
       "first_alert_at": "2026-12-17T14:47:10.974441+00:00",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001973276:0001493152-26-057152",
       "message_id": "1583133463102628048",
       "ticker": ""
@@ -1903,7 +2100,7 @@
     },
     "0001989930": {
       "company": "Founder Group Ltd",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001989930:0001213900-26-130122",
       "ticker": ""
     },
@@ -1945,7 +2142,7 @@
     },
     "0002028027": {
       "company": "Newbury Street II Acquisition Corp",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002028027:0001185185-26-006167",
       "ticker": ""
     },
@@ -1953,14 +2150,14 @@
       "announced_ticker": "NEOA",
       "company": "Neo Aeronautics, Inc.",
       "first_alert_at": "2026-12-21T12:16:58.744116+00:00",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002036444:0001213900-26-130806",
       "message_id": "1584545214704390275",
       "ticker": "NEOA"
     },
     "0002044241": {
       "company": "TryHard Holdings Ltd",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002044241:0001493152-26-057514",
       "ticker": ""
     },
@@ -1972,7 +2169,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -1996,29 +2193,37 @@
     },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
     "0002095509": {
       "company": "Gold Stone Technical Inc.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002095509:0001213900-26-130794",
       "ticker": ""
     },
     "0002102972": {
       "announced_ticker": "FFGG",
+      "company": "FF Global Holdings Ltd",
       "first_alert_at": "2026-12-23T17:43:32.044922+00:00",
-      "message_id": "1585352170344030273"
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_snapshot_key": "0002102972:0001213900-26-132048",
+      "message_id": "1585352170344030273",
+      "ticker": "FFGG"
     },
     "0002108686": {
       "announced_ticker": "CDPS",
+      "company": "CloudDepots Holdings Inc.",
       "first_alert_at": "2026-12-22T22:31:03.963316+00:00",
-      "message_id": "1585062142611296338"
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_snapshot_key": "0002108686:0001213900-26-131996",
+      "message_id": "1585062142611296338",
+      "ticker": "CDPS"
     },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -2030,7 +2235,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -2066,7 +2271,7 @@
     },
     "0002153984": {
       "company": "Diagonal Therapeutics, Inc.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002153984:0001193125-26-503343",
       "ticker": "DIAG"
     },
@@ -2074,7 +2279,7 @@
       "announced_ticker": "KACQ.U",
       "company": "Kartoon Studios Acquisition Corp",
       "first_alert_at": "2026-12-17T14:47:14.246974+00:00",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002160422:0001104659-26-137940",
       "message_id": "1583133476541173881",
       "ticker": ""
@@ -2087,7 +2292,7 @@
     },
     "0002165147": {
       "company": "Beauty Star Inc.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
+      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0002165147:0001213900-26-131505",
       "ticker": ""
     },
@@ -2098,39 +2303,36 @@
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-22T19:30:41.404523+00:00",
+  "last_complete_scan_utc": "2026-12-23T19:12:16.543627+00:00",
   "last_run": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "assessed": 29,
-    "collected_at": "2026-12-22T19:30:41.404523+00:00",
-    "completed_at": "2026-12-22T19:35:23.197699+00:00",
+    "collected_at": "2026-12-23T19:12:16.543627+00:00",
     "deferred": 0,
     "discovered": 25,
     "discovered_by_form": {
-      "424B3": 7,
+      "424B3": 4,
       "424B4": 4,
       "F-1": 4,
-      "F-1/A": 2,
+      "F-1/A": 3,
       "S-1": 4,
-      "S-1/A": 4
+      "S-1/A": 6
     },
     "dispositions": {
-      "eligible": 7,
-      "rejected": 19,
+      "eligible": 9,
+      "rejected": 17,
       "review": 3
     },
     "errors": [],
-    "healthy": true,
     "inventory_ready": true,
     "mode": "delivery",
     "queued": 0,
     "scan_complete": true,
-    "search_end": "2026-12-22",
-    "search_start": "2026-12-14",
-    "sec_requests": 0,
+    "search_end": "2026-12-23",
+    "search_start": "2026-12-15",
     "sent": 0,
-    "started_at": "2026-12-22T19:35:21.544666+00:00",
-    "suppressed": 7,
+    "started_at": "2026-12-23T19:18:04.192813+00:00",
+    "suppressed": 9,
     "uncertain": 0,
     "version": "3.0.0",
     "webhook_ready": true
