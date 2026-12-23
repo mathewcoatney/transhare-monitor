@@ -389,6 +389,34 @@
       },
       "sent_at": "2026-12-23T17:43:21.454213+00:00",
       "status": "sent"
+    },
+    "0001683168-26-009772": {
+      "attempted_at": "2026-12-23T22:15:23.543958+00:00",
+      "cik": "0002131882",
+      "filed": "2026-12-23",
+      "filing_key": "0002131882:0001683168-26-009772",
+      "form": "POS AM",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**McCarthy Finney, Inc.**\nFiled 2026-12-23  ·  Accepted Dec 23 at 03:31 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2131882/000168316826009772/0001683168-26-009772-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2131882/000168316826009772/mccarthy_posam1.htm)",
+            "footer": {
+              "text": "SEC  •  0001683168-26-009772  •  CIK 0002131882"
+            },
+            "title": "MCFN  ·  POS AM  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2131882/000168316826009772/0001683168-26-009772-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
     }
   },
   "schema_version": 2
