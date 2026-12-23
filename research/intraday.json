@@ -173,6 +173,34 @@
       "sent_at": "2026-12-23T17:43:18.391490+00:00",
       "status": "sent"
     },
+    "0001213900-26-132489": {
+      "attempted_at": "2026-12-23T22:15:38.793431+00:00",
+      "cik": "0002042022",
+      "filed": "2026-12-23",
+      "filing_key": "0002042022:0001213900-26-132489",
+      "form": "S-3",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**WhiteFiber, Inc.**\nFiled 2026-12-23  ·  Accepted Dec 23 at 03:16 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2042022/000121390026132489/0001213900-26-132489-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2042022/000121390026132489/ea0315966-s3_whitefiber.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-132489  •  CIK 0002042022"
+            },
+            "title": "WYFI  ·  S-3  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132489/0001213900-26-132489-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-132523": {
       "attempted_at": "2026-12-23T22:15:32.944016+00:00",
       "cik": "0001913749",
