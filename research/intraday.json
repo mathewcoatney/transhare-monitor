@@ -576,6 +576,34 @@
       "sent_at": "2026-12-23T22:15:25.272900+00:00",
       "status": "sent"
     },
+    "0001929980-26-000668": {
+      "attempted_at": "2026-12-23T22:15:45.897841+00:00",
+      "cik": "0002168244",
+      "filed": "2026-12-23",
+      "filing_key": "0002168244:0001929980-26-000668",
+      "form": "3",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**XIAO Yanbing**\nFiled 2026-12-23  ·  Accepted Dec 23 at 03:15 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2168244/000192998026000668/0001929980-26-000668-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2168244/000192998026000668/form3.xml)",
+            "footer": {
+              "text": "SEC  •  0001929980-26-000668  •  CIK 0002168244"
+            },
+            "title": "3  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2168244/000192998026000668/0001929980-26-000668-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001929980-26-000673": {
       "attempted_at": "2026-12-23T22:15:42.782318+00:00",
       "cik": "0002149406",
