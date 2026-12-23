@@ -173,6 +173,34 @@
       "sent_at": "2026-12-23T17:43:18.391490+00:00",
       "status": "sent"
     },
+    "0001213900-26-132523": {
+      "attempted_at": "2026-12-23T22:15:32.944016+00:00",
+      "cik": "0001913749",
+      "filed": "2026-12-23",
+      "filing_key": "0001913749:0001213900-26-132523",
+      "form": "6-K",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Global Mofy AI Ltd**\nFiled 2026-12-23  ·  Accepted Dec 23 at 03:30 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1913749/000121390026132523/0001213900-26-132523-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1913749/000121390026132523/ea031650801ex99-2.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-132523  •  CIK 0001913749"
+            },
+            "title": "GMM  ·  6-K  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1913749/000121390026132523/0001213900-26-132523-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-132543": {
       "attempted_at": "2026-12-23T22:15:20.446663+00:00",
       "cik": "0002151855",
