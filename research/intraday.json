@@ -483,6 +483,34 @@
       "sent_at": "2026-12-23T17:43:21.454213+00:00",
       "status": "sent"
     },
+    "0001493152-26-058160": {
+      "attempted_at": "2026-12-23T22:15:35.816014+00:00",
+      "cik": "0001211805",
+      "filed": "2026-12-23",
+      "filing_key": "0001211805:0001493152-26-058160",
+      "form": "PRE 14A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**My Size, Inc.**\nFiled 2026-12-23  ·  Accepted Dec 23 at 03:27 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1211805/000149315226058160/0001493152-26-058160-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1211805/000149315226058160/formpre14a.htm)",
+            "footer": {
+              "text": "SEC  •  0001493152-26-058160  •  CIK 0001211805"
+            },
+            "title": "MYSZ  ·  PRE 14A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1211805/000149315226058160/0001493152-26-058160-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001683168-26-009772": {
       "attempted_at": "2026-12-23T22:15:23.543958+00:00",
       "cik": "0002131882",
