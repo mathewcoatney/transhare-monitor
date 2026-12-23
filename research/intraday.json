@@ -579,9 +579,11 @@
     "0001929980-26-000673": {
       "attempted_at": "2026-12-23T22:15:42.782318+00:00",
       "cik": "0002149406",
+      "error": "",
       "filed": "2026-12-23",
       "filing_key": "0002149406:0001929980-26-000673",
       "form": "4",
+      "message_id": "1585420673969291459",
       "names": [
         "VStock"
       ],
@@ -602,7 +604,8 @@
         ],
         "username": "Transhare • SEC filings"
       },
-      "status": "sending"
+      "sent_at": "2026-12-23T22:15:44.564470+00:00",
+      "status": "sent"
     }
   },
   "schema_version": 2
