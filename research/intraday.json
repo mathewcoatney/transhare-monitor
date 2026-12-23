@@ -141,6 +141,34 @@
       },
       "sent_at": "2026-12-22T22:30:06.019219+00:00",
       "status": "sent"
+    },
+    "0001493152-26-058025": {
+      "attempted_at": "2026-12-23T17:43:19.871725+00:00",
+      "cik": "0002084227",
+      "filed": "2026-12-23",
+      "filing_key": "0002084227:0001493152-26-058025",
+      "form": "8-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Advasa Holdings, Inc.**\nFiled 2026-12-23  ·  Accepted Dec 23 at 08:55 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2084227/000149315226058025/0001493152-26-058025-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2084227/000149315226058025/ex99-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001493152-26-058025  •  CIK 0002084227"
+            },
+            "title": "ADBT  ·  8-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2084227/000149315226058025/0001493152-26-058025-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
     }
   },
   "schema_version": 2
