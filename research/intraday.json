@@ -142,6 +142,34 @@
       "sent_at": "2026-12-23T17:43:18.391490+00:00",
       "status": "sent"
     },
+    "0001213900-26-132569": {
+      "attempted_at": "2026-12-23T22:15:17.209534+00:00",
+      "cik": "0001723980",
+      "filed": "2026-12-23",
+      "filing_key": "0001723980:0001213900-26-132569",
+      "form": "6-K",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**China SXT Pharmaceuticals, Inc.**\nFiled 2026-12-23  ·  Accepted Dec 23 at 04:00 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1723980/000121390026132569/0001213900-26-132569-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1723980/000121390026132569/ea031643401ex99-2.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-132569  •  CIK 0001723980"
+            },
+            "title": "SXTC  ·  6-K  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1723980/000121390026132569/0001213900-26-132569-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-132574": {
       "attempted_at": "2026-12-23T22:15:14.015908+00:00",
       "cik": "0001506251",
