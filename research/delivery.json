@@ -1,34 +1,34 @@
 {
-  "as_of": "2026-12-23",
-  "status": "confirmed",
+  "as_of": "2026-12-24",
+  "status": "quiet",
   "triggered_by": "schedule",
-  "run": "https://github.com/mathewcoatney/transhare-monitor/actions/runs/51415679538",
-  "completed_at": "2026-12-23T19:18:13.027635+00:00",
-  "collected_at": "2026-12-23T19:12:16.543627+00:00",
-  "search_start": "2026-12-15",
-  "filings": 25,
-  "issuers": 29,
+  "run": "https://github.com/mathewcoatney/transhare-monitor/actions/runs/51653375475",
+  "completed_at": "2026-12-24T19:36:24.300775+00:00",
+  "collected_at": "2026-12-24T19:31:52.391762+00:00",
+  "search_start": "2026-12-17",
+  "filings": 24,
+  "issuers": 30,
   "ipo_receipts": 0,
-  "halt_receipts": 1,
+  "halt_receipts": 0,
   "listing_receipts": 0,
   "exchange_filings": {
-    "10-12B": 1,
+    "10-12B": 0,
     "8-A12B": 88,
-    "CERT": 82,
-    "Transhare": 24,
-    "V Stock": 0,
-    "VStock": 58
+    "CERT": 81,
+    "Transhare": 29,
+    "V Stock": 1,
+    "VStock": 59
   },
   "queued": 0,
-  "updated_in_place": 2,
+  "updated_in_place": 0,
   "filings_by_form": {
-    "424B3": 4,
-    "424B4": 4,
+    "424B3": 3,
+    "424B4": 2,
     "F-1": 4,
     "F-1/A": 3,
     "S-1": 4,
-    "S-1/A": 6
+    "S-1/A": 8
   },
   "listed_companies": 74,
-  "halt_snapshot": "2026-12-23T19:17:38+00:00"
+  "halt_snapshot": "2026-12-24T19:35:51+00:00"
 }
