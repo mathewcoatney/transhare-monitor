@@ -452,6 +452,34 @@
       "sent_at": "2026-12-23T22:15:15.691490+00:00",
       "status": "sent"
     },
+    "0001213900-26-132626": {
+      "attempted_at": "2026-12-24T02:40:59.644411+00:00",
+      "cik": "0001747661",
+      "filed": "2026-12-23",
+      "filing_key": "0001747661:0001213900-26-132626",
+      "form": "F-1/A",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Zeta Network Group**\nFiled 2026-12-23  ·  Accepted Dec 23 at 04:24 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1747661/000121390026132626/0001213900-26-132626-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1747661/000121390026132626/ea031505101ex4-3.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-132626  •  CIK 0001747661"
+            },
+            "title": "ZNB  ·  F-1/A  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1747661/000121390026132626/0001213900-26-132626-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001437749-26-040619": {
       "attempted_at": "2026-12-23T17:43:33.457404+00:00",
       "cik": "0001624512",
