@@ -309,6 +309,33 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001747661:0001213900-26-132626": {
+      "amendment_count": 0,
+      "company": "Zeta Network Group",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-23T22:24:52.000Z",
+        "accession": "0001213900-26-132626",
+        "cik": "0001747661",
+        "company": "Zeta Network Group",
+        "file_number": "333-300269",
+        "filed": "2026-12-23",
+        "form": "F-1/A",
+        "primary_document": "ea0315051-f1a1_zeta.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2019-11-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001756064:0001493152-26-057180": {
       "amendment_count": 0,
       "company": "Our Bond, Inc.",
@@ -329,6 +356,33 @@
       "is_spac": false,
       "reasons": [
         "Issuer has periodic-report history (10-K, 2026-03-31); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001825452:0001213900-26-132479": {
+      "amendment_count": 0,
+      "company": "Onfolio Holdings, Inc",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-23T21:15:16.000Z",
+        "accession": "0001213900-26-132479",
+        "cik": "0001825452",
+        "company": "Onfolio Holdings, Inc",
+        "file_number": "333-299627",
+        "filed": "2026-12-23",
+        "form": "S-1/A",
+        "primary_document": "ea0315517-s1a1_onfolio.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2022-11-14); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -610,6 +664,33 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001975940:0001213900-26-132627": {
+      "amendment_count": 0,
+      "company": "Fly-E Group, Inc.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-23T22:23:56.000Z",
+        "accession": "0001213900-26-132627",
+        "cik": "0001975940",
+        "company": "Fly-E Group, Inc.",
+        "file_number": "333-299957",
+        "filed": "2026-12-23",
+        "form": "S-1/A",
+        "primary_document": "ea0315716-s1a1_flyegroup.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-K, 2024-06-28); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001987189:0001213900-26-129001": {
       "amendment_count": 0,
       "company": "Smart Logistics Global Ltd",
@@ -630,6 +711,33 @@
       "is_spac": false,
       "reasons": [
         "Issuer has periodic-report history (20-F, 2026-04-30); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001987363:0001140361-26-049474": {
+      "amendment_count": 0,
+      "company": "Waton Financial Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-23T22:18:08.000Z",
+        "accession": "0001140361-26-049474",
+        "cik": "0001987363",
+        "company": "Waton Financial Ltd",
+        "file_number": "333-300808",
+        "filed": "2026-12-23",
+        "form": "F-1",
+        "primary_document": "ny20087902x1_f1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2025-07-24); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -1389,6 +1497,46 @@
       "transfer_agent": "VStock Transfer",
       "warnings": []
     },
+    "0002107094:0001213900-26-132380": {
+      "amendment_count": 0,
+      "company": "ReadySpaces Industrial Growth Partners, Inc.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {
+        "ipo": {
+          "excerpt": "Shares READYSPACES INDUSTRIAL GROWTH PARTNERS, INC. Common Stock This is an initial public offering of shares of common stock of ReadySpaces Industrial Growth Partners, Inc., a Delaware corporation (the \"Company\"). The Company is offering sha",
+          "url": "https://www.sec.gov/Archives/edgar/data/2107094/000121390026132380/ea0272204-06.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "transfer_agent": {
+          "excerpt": "be approved for listing on Nasdaq. Transfer Agent and Registrar The transfer agent and registrar for the Company's common stock is VStock Transfer, LLC. The address of the transfer agent and registrar 18 Lafayette Place,",
+          "url": "https://www.sec.gov/Archives/edgar/data/2107094/000121390026132380/ea0272204-06.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-23T19:35:50.000Z",
+        "accession": "0001213900-26-132380",
+        "cik": "0002107094",
+        "company": "ReadySpaces Industrial Growth Partners, Inc.",
+        "file_number": "333-300781",
+        "filed": "2026-12-23",
+        "form": "S-1",
+        "primary_document": "ea0272204-06.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer's own proposed or approved NASDAQ/NYSE listing was not confirmed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "VStock Transfer",
+      "warnings": [
+        "Proposed ticker is not explicitly quoted in the listing statement; no symbol is inferred."
+      ]
+    },
     "0002108686:0001213900-26-131996": {
       "amendment_count": 1,
       "company": "CloudDepots Holdings Inc.",
@@ -1748,6 +1896,54 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002141583:0001104659-26-140673": {
+      "amendment_count": 3,
+      "company": "Rezera Inc.",
+      "disposition": "review",
+      "exchange": "NASDAQ",
+      "facts": {
+        "auditor": {
+          "excerpt": "and 2024, and for the years then ended, included in this prospectus have been audited by Deloitte & Touche LLP, an independent registered public accounting firm, as stated in their",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926140673/tmq-20261223xs1a.htm",
+          "value": "Deloitte & Touche LLP"
+        },
+        "exchange": {
+          "excerpt": "the initial public offering price will be between $ and $ per share. We intend to apply to list our common stock on the Nasdaq Global Market under the symbol \"RZRA.\" We believe that upon the completion of this",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926140673/tmq-20261223xs1a.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "Shares Common Stock We are offering shares of our common stock. This is the initial public offering of our common stock, and prior to this offering, there has been no public market for our",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926140673/tmq-20261223xs1a.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "ticker": {
+          "excerpt": "$ and $ per share. We intend to apply to list our common stock on the Nasdaq Global Market under the symbol \"RZRA.\" We believe that upo",
+          "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926140673/tmq-20261223xs1a.htm",
+          "value": "RZRA"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-23T22:16:12.000Z",
+        "accession": "0001104659-26-140673",
+        "cik": "0002141583",
+        "company": "Rezera Inc.",
+        "file_number": "333-299571",
+        "filed": "2026-12-23",
+        "form": "S-1/A",
+        "primary_document": "tmq-20261223xs1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "A current or appointed Transhare/VStock transfer-agent role was not confirmed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "RZRA",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0002142104:0001213900-26-125682": {
       "amendment_count": 1,
       "company": "KAT Construction Services, Inc.",
@@ -1768,6 +1964,39 @@
       "is_spac": false,
       "reasons": [
         "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0002151855:0001213900-26-132543": {
+      "amendment_count": 0,
+      "company": "IntelliCloud Warehouse Holdings Ltd.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {
+        "exclusion": {
+          "excerpt": "subsidiaries, all of which are holding companies without operations. This prospectus relates to the resale from time to time of up to 32,000,000 of our ordinary shares by the s",
+          "url": "https://www.sec.gov/Archives/edgar/data/2151855/000121390026132543/ea0304696-05.htm",
+          "value": "Resale prospectus for selling securityholders."
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-23T21:41:59.000Z",
+        "accession": "0001213900-26-132543",
+        "cik": "0002151855",
+        "company": "IntelliCloud Warehouse Holdings Ltd.",
+        "file_number": "333-300797",
+        "filed": "2026-12-23",
+        "form": "F-1",
+        "primary_document": "ea0304696-05.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Resale prospectus for selling securityholders."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -1980,19 +2209,19 @@
     },
     "0001553788": {
       "company": "Endovia Health Sciences, Inc.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001553788:0001731122-26-001541",
       "ticker": ""
     },
     "0001554818": {
       "company": "AUDDIA INC.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001554818:0001683168-26-009591",
       "ticker": ""
     },
     "0001560293": {
       "company": "Tenon Medical, Inc.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001560293:0001213900-26-130975",
       "ticker": ""
     },
@@ -2010,31 +2239,43 @@
     },
     "0001630212": {
       "company": "Change Agents Corporation.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001630212:0001213900-26-130183",
       "ticker": ""
     },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
     },
     "0001700844": {
       "company": "EvoAir Holdings Inc.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001700844:0001493152-26-057960",
+      "ticker": ""
+    },
+    "0001747661": {
+      "company": "Zeta Network Group",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
+      "last_snapshot_key": "0001747661:0001213900-26-132626",
       "ticker": ""
     },
     "0001756064": {
       "company": "Our Bond, Inc.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001756064:0001493152-26-057180",
+      "ticker": ""
+    },
+    "0001825452": {
+      "company": "Onfolio Holdings, Inc",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
+      "last_snapshot_key": "0001825452:0001213900-26-132479",
       "ticker": ""
     },
     "0001877971": {
       "company": "POMDOCTOR Ltd",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001877971:0001213900-26-130216",
       "ticker": ""
     },
@@ -2042,7 +2283,7 @@
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
@@ -2055,7 +2296,7 @@
     },
     "0001903870": {
       "company": "Forafric Global PLC",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001903870:0001493152-26-057218",
       "ticker": ""
     },
@@ -2073,13 +2314,13 @@
     },
     "0001938570": {
       "company": "Blue Laser Fusion, Inc.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001938570:0001193125-26-501786",
       "ticker": ""
     },
     "0001949478": {
       "company": "DAVIS COMMODITIES Ltd",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001949478:0001683168-26-009695",
       "ticker": ""
     },
@@ -2087,9 +2328,15 @@
       "announced_ticker": "LIS",
       "company": "LIS Technologies Inc",
       "first_alert_at": "2026-12-17T14:47:10.974441+00:00",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001973276:0001493152-26-057152",
       "message_id": "1583133463102628048",
+      "ticker": ""
+    },
+    "0001975940": {
+      "company": "Fly-E Group, Inc.",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
+      "last_snapshot_key": "0001975940:0001213900-26-132627",
       "ticker": ""
     },
     "0001987189": {
@@ -2098,9 +2345,15 @@
       "last_snapshot_key": "0001987189:0001213900-26-129001",
       "ticker": ""
     },
+    "0001987363": {
+      "company": "Waton Financial Ltd",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
+      "last_snapshot_key": "0001987363:0001140361-26-049474",
+      "ticker": ""
+    },
     "0001989930": {
       "company": "Founder Group Ltd",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0001989930:0001213900-26-130122",
       "ticker": ""
     },
@@ -2142,7 +2395,7 @@
     },
     "0002028027": {
       "company": "Newbury Street II Acquisition Corp",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002028027:0001185185-26-006167",
       "ticker": ""
     },
@@ -2150,14 +2403,14 @@
       "announced_ticker": "NEOA",
       "company": "Neo Aeronautics, Inc.",
       "first_alert_at": "2026-12-21T12:16:58.744116+00:00",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002036444:0001213900-26-130806",
       "message_id": "1584545214704390275",
       "ticker": "NEOA"
     },
     "0002044241": {
       "company": "TryHard Holdings Ltd",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002044241:0001493152-26-057514",
       "ticker": ""
     },
@@ -2169,7 +2422,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -2193,13 +2446,13 @@
     },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
     "0002095509": {
       "company": "Gold Stone Technical Inc.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002095509:0001213900-26-130794",
       "ticker": ""
     },
@@ -2207,23 +2460,29 @@
       "announced_ticker": "FFGG",
       "company": "FF Global Holdings Ltd",
       "first_alert_at": "2026-12-23T17:43:32.044922+00:00",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002102972:0001213900-26-132048",
       "message_id": "1585352170344030273",
       "ticker": "FFGG"
+    },
+    "0002107094": {
+      "company": "ReadySpaces Industrial Growth Partners, Inc.",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
+      "last_snapshot_key": "0002107094:0001213900-26-132380",
+      "ticker": ""
     },
     "0002108686": {
       "announced_ticker": "CDPS",
       "company": "CloudDepots Holdings Inc.",
       "first_alert_at": "2026-12-22T22:31:03.963316+00:00",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002108686:0001213900-26-131996",
       "message_id": "1585062142611296338",
       "ticker": "CDPS"
     },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -2235,7 +2494,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -2253,14 +2512,20 @@
     },
     "0002141583": {
       "company": "Rezera Inc.",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
-      "last_snapshot_key": "0002141583:0001104659-26-124074",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
+      "last_snapshot_key": "0002141583:0001104659-26-140673",
       "ticker": "RZRA"
     },
     "0002142104": {
       "company": "KAT Construction Services, Inc.",
       "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
       "last_snapshot_key": "0002142104:0001213900-26-125682",
+      "ticker": ""
+    },
+    "0002151855": {
+      "company": "IntelliCloud Warehouse Holdings Ltd.",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
+      "last_snapshot_key": "0002151855:0001213900-26-132543",
       "ticker": ""
     },
     "0002152849": {
@@ -2271,7 +2536,7 @@
     },
     "0002153984": {
       "company": "Diagonal Therapeutics, Inc.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002153984:0001193125-26-503343",
       "ticker": "DIAG"
     },
@@ -2279,7 +2544,7 @@
       "announced_ticker": "KACQ.U",
       "company": "Kartoon Studios Acquisition Corp",
       "first_alert_at": "2026-12-17T14:47:14.246974+00:00",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002160422:0001104659-26-137940",
       "message_id": "1583133476541173881",
       "ticker": ""
@@ -2292,7 +2557,7 @@
     },
     "0002165147": {
       "company": "Beauty Star Inc.",
-      "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
+      "last_checked_at": "2026-12-24T19:01:56.333692+00:00",
       "last_snapshot_key": "0002165147:0001213900-26-131505",
       "ticker": ""
     },
@@ -2303,38 +2568,35 @@
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-23T19:12:16.543627+00:00",
+  "last_complete_scan_utc": "2026-12-24T19:01:56.333692+00:00",
   "last_run": {
-    "as_of": "2026-12-23",
-    "assessed": 29,
-    "collected_at": "2026-12-23T19:12:16.543627+00:00",
-    "completed_at": "2026-12-23T19:18:05.653078+00:00",
+    "as_of": "2026-12-24",
+    "assessed": 34,
+    "collected_at": "2026-12-24T19:01:56.333692+00:00",
     "deferred": 0,
-    "discovered": 25,
+    "discovered": 28,
     "discovered_by_form": {
       "424B3": 4,
       "424B4": 4,
       "F-1": 4,
-      "F-1/A": 3,
+      "F-1/A": 4,
       "S-1": 4,
-      "S-1/A": 6
+      "S-1/A": 8
     },
     "dispositions": {
       "eligible": 9,
-      "rejected": 17,
-      "review": 3
+      "rejected": 20,
+      "review": 5
     },
     "errors": [],
-    "healthy": true,
-    "inventory_ready": true,
+    "inventory_ready": false,
     "mode": "delivery",
     "queued": 0,
     "scan_complete": true,
-    "search_end": "2026-12-23",
-    "search_start": "2026-12-15",
-    "sec_requests": 0,
+    "search_end": "2026-12-24",
+    "search_start": "2026-12-16",
     "sent": 0,
-    "started_at": "2026-12-23T19:18:04.192813+00:00",
+    "started_at": "2026-12-24T19:06:02.350015+00:00",
     "suppressed": 9,
     "uncertain": 0,
     "version": "3.0.0",
