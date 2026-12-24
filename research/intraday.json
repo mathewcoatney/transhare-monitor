@@ -80,6 +80,34 @@
       "sent_at": "2026-12-23T22:15:31.653929+00:00",
       "status": "sent"
     },
+    "0001140361-26-049474": {
+      "attempted_at": "2026-12-24T02:41:06.254690+00:00",
+      "cik": "0001987363",
+      "filed": "2026-12-23",
+      "filing_key": "0001987363:0001140361-26-049474",
+      "form": "F-1",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Waton Financial Ltd**\nFiled 2026-12-23  ·  Accepted Dec 23 at 04:18 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1987363/000114036126049474/0001140361-26-049474-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1987363/000114036126049474/ny20087902x1_ex10-4.htm)",
+            "footer": {
+              "text": "SEC  •  0001140361-26-049474  •  CIK 0001987363"
+            },
+            "title": "WTF  ·  F-1  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1987363/000114036126049474/0001140361-26-049474-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-131996": {
       "attempted_at": "2026-12-22T22:31:02.098263+00:00",
       "cik": "0002108686",
