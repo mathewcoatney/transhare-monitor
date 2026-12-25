@@ -2,11 +2,11 @@
   "failures": {},
   "filings": {},
   "issuers": {},
-  "last_complete_scan_utc": "2026-12-24T22:09:16.427386+00:00",
+  "last_complete_scan_utc": "2026-12-25T02:30:12.976235+00:00",
   "last_run": {
     "as_of": "2026-12-24",
-    "collected_at": "2026-12-24T22:09:16.427386+00:00",
-    "completed_at": "2026-12-24T22:09:47.697161+00:00",
+    "collected_at": "2026-12-25T02:30:12.976235+00:00",
+    "completed_at": "2026-12-25T02:30:28.237638+00:00",
     "counts": {
       "10-12B": 0,
       "8-A12B": 8,
@@ -19,7 +19,7 @@
     "held": 0,
     "new_posts": 0,
     "queued": 0,
-    "run": "https://github.com/mathewcoatney/transhare-monitor/actions/runs/51675752282",
+    "run": "https://github.com/mathewcoatney/transhare-monitor/actions/runs/51709734418",
     "search_start": "2026-12-22",
     "status": "complete"
   },
