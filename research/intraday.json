@@ -885,6 +885,34 @@
       },
       "sent_at": "2026-12-23T22:15:44.564470+00:00",
       "status": "sent"
+    },
+    "0001999371-26-028567": {
+      "attempted_at": "2026-12-28T21:21:35.240212+00:00",
+      "cik": "0001742912",
+      "filed": "2026-12-28",
+      "filing_key": "0001742912:0001999371-26-028567",
+      "form": "8-A12B",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 14852674,
+            "description": "**Tidal Trust I**\nFiled 2026-12-28  ·  Accepted Dec 28 at 08:18 AM CT\n\nExchange filing for an issuer with an earlier name match. Check the current agent and listing status.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1742912/000199937126028567/0001999371-26-028567-index.htm)  ·  [VStock · 2025-09-02](https://www.sec.gov/Archives/edgar/data/1742912/000143893425002728/0001438934-25-002728-index.htm)",
+            "footer": {
+              "text": "SEC  •  0001999371-26-028567  •  CIK 0001742912"
+            },
+            "title": "8-A12B  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126028567/0001999371-26-028567-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
     }
   },
   "schema_version": 2
