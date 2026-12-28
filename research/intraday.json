@@ -80,6 +80,34 @@
       "sent_at": "2026-12-23T22:15:31.653929+00:00",
       "status": "sent"
     },
+    "0001104659-26-140689": {
+      "attempted_at": "2026-12-28T21:21:50.419384+00:00",
+      "cik": "0001858939",
+      "filed": "2026-12-28",
+      "filing_key": "0001858939:0001104659-26-140689",
+      "form": "S-1/A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Giant Oak Acquisition Corp**\nFiled 2026-12-28  ·  Accepted Dec 23 at 05:24 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/0001104659-26-140689-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/tm2623801d2_s1a.htm)",
+            "footer": {
+              "text": "SEC  •  0001104659-26-140689  •  CIK 0001858939"
+            },
+            "title": "S-1/A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/0001104659-26-140689-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001104659-26-140813": {
       "attempted_at": "2026-12-28T21:21:41.402820+00:00",
       "cik": "0001782941",
