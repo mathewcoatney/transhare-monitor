@@ -3124,6 +3124,7 @@
       "ticker": "KACQ.U"
     },
     "issuer:0002164352": {
+      "attempted_at": "2026-12-28T22:52:27.153819+00:00",
       "cik": "0002164352",
       "created_at": "2026-12-28T22:52:25.456490+00:00",
       "filing_key": "0002164352:0001185185-26-006258",
@@ -3186,7 +3187,7 @@
         ],
         "username": "Transhare • IPO Intelligence"
       },
-      "status": "pending",
+      "status": "sending",
       "ticker": ""
     }
   },
