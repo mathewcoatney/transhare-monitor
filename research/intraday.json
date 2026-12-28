@@ -576,6 +576,34 @@
       "sent_at": "2026-12-24T02:41:04.758855+00:00",
       "status": "sent"
     },
+    "0001213900-26-132739": {
+      "attempted_at": "2026-12-28T21:21:44.310316+00:00",
+      "cik": "0002083345",
+      "filed": "2026-12-28",
+      "filing_key": "0002083345:0001213900-26-132739",
+      "form": "F-1/A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Optimal AI Ltd**\nFiled 2026-12-28  ·  Accepted Dec 28 at 05:32 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/0001213900-26-132739-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/ea0316433-f1a4_optimal.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-132739  •  CIK 0002083345"
+            },
+            "title": "F-1/A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/0001213900-26-132739-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-132836": {
       "attempted_at": "2026-12-28T21:21:38.498106+00:00",
       "cik": "0001687277",
