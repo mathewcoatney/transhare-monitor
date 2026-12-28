@@ -397,6 +397,71 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001858939:0001104659-26-140689": {
+      "amendment_count": 12,
+      "company": "Giant Oak Acquisition Corp",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "auditor": {
+          "excerpt": "the years ended March 31, 2026 and 2025 appearing in this prospectus have been audited by Wei, Wei & Co., LLP, independent registered public accounting firm, as set forth in their",
+          "url": "https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/tm2623801d2_s1a.htm",
+          "value": "Wei, Wei & Co., LLP"
+        },
+        "exchange": {
+          "excerpt": "has been no public market for our units, ordinary shares or rights. We have applied to list our units on the NASDAQ Global Market, or NASDAQ, under the symbol \"GOSCU\" on or promptly after the date of",
+          "url": "https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/tm2623801d2_s1a.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "directly or indirectly, with any business combination target. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one ordina",
+          "url": "https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/tm2623801d2_s1a.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offer_price": {
+          "excerpt": "target. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one ordinary share and one right to receive one-tenth (1/10) of an or",
+          "url": "https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/tm2623801d2_s1a.htm",
+          "value": "$10.00 proposed per unit"
+        },
+        "spac": {
+          "excerpt": "of our securities to significantly decline or be worthless. However, we are a blank check company incorporated under the laws of the British Virgin Islands and we curr",
+          "url": "https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/tm2623801d2_s1a.htm",
+          "value": "SPAC / blank-check company"
+        },
+        "ticker": {
+          "excerpt": "shares or rights. We have applied to list our units on the NASDAQ Global Market, or NASDAQ, under the symbol \"GOSCU\" on or promptly afte",
+          "url": "https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/tm2623801d2_s1a.htm",
+          "value": "GOSCU"
+        },
+        "transfer_agent": {
+          "excerpt": "to in connection therewith. Our Transfer Agent and Rights Agent The transfer agent for our ordinary shares and the rights agent for our rights is Vstock Transfer LLC. We have agreed to indemnify Vstock Transfer LLC in its roles as tran",
+          "url": "https://www.sec.gov/Archives/edgar/data/1858939/000110465926140689/tm2623801d2_s1a.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-23T23:24:31.000Z",
+        "accession": "0001104659-26-140689",
+        "cik": "0001858939",
+        "company": "Giant Oak Acquisition Corp",
+        "file_number": "333-262890",
+        "filed": "2026-12-28",
+        "form": "S-1/A",
+        "primary_document": "tm2623801d2_s1a.htm"
+      },
+      "flags": [
+        "SPAC / blank-check company"
+      ],
+      "is_spac": true,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "GOSCU",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
     "0001877971:0001213900-26-130216": {
       "amendment_count": 0,
       "company": "POMDOCTOR Ltd",
@@ -1275,6 +1340,64 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002083345:0001213900-26-132739": {
+      "amendment_count": 4,
+      "company": "Optimal AI Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {
+        "auditor": {
+          "excerpt": "as of December 31, 2024 and 2025, and for the years then ended, have been audited by Assentsure PAC, located at Singapore, Independent Registered Public Accounting Firm,",
+          "url": "https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/ea0316433-f1a4_optimal.htm",
+          "value": "Assentsure PAC"
+        },
+        "counsel": {
+          "excerpt": "& Riegels Singapore LLP, our Cayman Islands counsel. Certain other legal matters as to United States Federal and New York State law in connection with this Offering will be passed upon for us by Loeb & Loeb LLP, New York, New York. Legal matters as to Singapore law will be passed upon for us by Raja",
+          "url": "https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/ea0316433-f1a4_optimal.htm",
+          "value": "Loeb & Loeb LLP, New York, New York"
+        },
+        "domicile": {
+          "excerpt": "through our Singapore and Vietnam operating subsidiaries. Because we are incorporated under the laws of Cayman Islands, you may encounter difficulty protecting your interests as a sharehol",
+          "url": "https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/ea0316433-f1a4_optimal.htm",
+          "value": "Cayman Islands"
+        },
+        "exclusion": {
+          "excerpt": "exchange or any over-the-counter markets, including OTC Markets. We intend to have our Class A Ordinary Shares quoted on the OTCQB Venture Market, also known as the \"OTCQB,\" operated by OTC Markets Group, Inc. (\"OTC Markets\") following the effectiveness of the regist",
+          "url": "https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/ea0316433-f1a4_optimal.htm",
+          "value": "Proposed OTC trading"
+        },
+        "ipo": {
+          "excerpt": "28, 2026 Optimal AI Limited 2,000,000 Class A Ordinary Shares This is the initial public offering (\"Offering\") of Optimal AI Limited. Prior to this Offering, there has been no public market for our Clas",
+          "url": "https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/ea0316433-f1a4_optimal.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "transfer_agent": {
+          "excerpt": "purposes. See \"Use of Proceeds\" on page 43 for more information. Transfer agent and registrar: VStock Transfer, LLC Risk factors: See section titled \"Risk Factors\" and other information",
+          "url": "https://www.sec.gov/Archives/edgar/data/2083345/000121390026132739/ea0316433-f1a4_optimal.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-28T11:32:14.000Z",
+        "accession": "0001213900-26-132739",
+        "cik": "0002083345",
+        "company": "Optimal AI Ltd",
+        "file_number": "333-292484",
+        "filed": "2026-12-28",
+        "form": "F-1/A",
+        "primary_document": "ea0316433-f1a4_optimal.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Proposed OTC trading is outside the NASDAQ/NYSE IPO scope."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
     "0002092291:0001185185-26-005845": {
       "amendment_count": 5,
       "company": "Timwood Holdings Ltd",
@@ -2141,6 +2264,63 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002164352:0001185185-26-006258": {
+      "amendment_count": 0,
+      "company": "ClearThink 2 Acquisition Corp.",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "exchange": {
+          "excerpt": "no public market for our units, Class A ordinary shares or rights. We intend to apply to have our units listed on The Nasdaq Global Market, or Nasdaq, under the symbol \"[CTAB]U\" on or promptly after the date",
+          "url": "https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/ct2acs1120826.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "sector in the United States and other developed countries. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one Class",
+          "url": "https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/ct2acs1120826.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offer_price": {
+          "excerpt": "countries. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one Class A ordinary share of a par value US$0.0001 each (a \"Class A",
+          "url": "https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/ct2acs1120826.htm",
+          "value": "$10.00 proposed per unit"
+        },
+        "spac": {
+          "excerpt": "their over-allotment option. 2 Table of Contents Our Company We are a newly incorporated blank check company incorporated on June 4, 2026, as a Cayman Islands exempted company fo",
+          "url": "https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/ct2acs1120826.htm",
+          "value": "SPAC / blank-check company"
+        },
+        "transfer_agent": {
+          "excerpt": "to in connection therewith. Our Transfer Agent and Rights Agent The transfer agent for our ordinary shares and rights agent for our rights is VStock Transfer LLC. We have agreed to indemnify VStock Transfer LLC in its roles as tran",
+          "url": "https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/ct2acs1120826.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-28T22:01:47.000Z",
+        "accession": "0001185185-26-006258",
+        "cik": "0002164352",
+        "company": "ClearThink 2 Acquisition Corp.",
+        "file_number": "333-300833",
+        "filed": "2026-12-28",
+        "form": "S-1",
+        "primary_document": "ct2acs1120826.htm"
+      },
+      "flags": [
+        "SPAC / blank-check company"
+      ],
+      "is_spac": true,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "VStock Transfer",
+      "warnings": [
+        "Proposed ticker is not explicitly quoted in the listing statement; no symbol is inferred."
+      ]
+    },
     "0002165147:0001213900-26-131505": {
       "amendment_count": 0,
       "company": "Beauty Star Inc.",
@@ -2216,7 +2396,7 @@
     },
     "0001553788": {
       "company": "Endovia Health Sciences, Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001553788:0001731122-26-001541",
       "ticker": ""
     },
@@ -2228,7 +2408,7 @@
     },
     "0001560293": {
       "company": "Tenon Medical, Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001560293:0001213900-26-130975",
       "ticker": ""
     },
@@ -2252,19 +2432,19 @@
     },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
     },
     "0001700844": {
       "company": "EvoAir Holdings Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001700844:0001493152-26-057960",
       "ticker": ""
     },
     "0001747661": {
       "company": "Zeta Network Group",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001747661:0001213900-26-132626",
       "ticker": ""
     },
@@ -2276,14 +2456,18 @@
     },
     "0001825452": {
       "company": "Onfolio Holdings, Inc",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001825452:0001213900-26-132479",
       "ticker": ""
     },
     "0001858939": {
       "announced_ticker": "GOSCU",
+      "company": "Giant Oak Acquisition Corp",
       "first_alert_at": "2026-12-28T21:21:52.255472+00:00",
-      "message_id": "1587219055482511543"
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_snapshot_key": "0001858939:0001104659-26-140689",
+      "message_id": "1587219055482511543",
+      "ticker": "GOSCU"
     },
     "0001877971": {
       "company": "POMDOCTOR Ltd",
@@ -2295,7 +2479,7 @@
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
@@ -2326,13 +2510,13 @@
     },
     "0001938570": {
       "company": "Blue Laser Fusion, Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001938570:0001193125-26-501786",
       "ticker": ""
     },
     "0001949478": {
       "company": "DAVIS COMMODITIES Ltd",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001949478:0001683168-26-009695",
       "ticker": ""
     },
@@ -2347,7 +2531,7 @@
     },
     "0001975940": {
       "company": "Fly-E Group, Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001975940:0001213900-26-132627",
       "ticker": ""
     },
@@ -2359,7 +2543,7 @@
     },
     "0001987363": {
       "company": "Waton Financial Ltd",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0001987363:0001140361-26-049474",
       "ticker": ""
     },
@@ -2407,7 +2591,7 @@
     },
     "0002028027": {
       "company": "Newbury Street II Acquisition Corp",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002028027:0001185185-26-006167",
       "ticker": ""
     },
@@ -2415,14 +2599,14 @@
       "announced_ticker": "NEOA",
       "company": "Neo Aeronautics, Inc.",
       "first_alert_at": "2026-12-21T12:16:58.744116+00:00",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002036444:0001213900-26-130806",
       "message_id": "1584545214704390275",
       "ticker": "NEOA"
     },
     "0002044241": {
       "company": "TryHard Holdings Ltd",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002044241:0001493152-26-057514",
       "ticker": ""
     },
@@ -2434,7 +2618,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -2456,15 +2640,21 @@
       "last_snapshot_key": "0002078532:0001213900-26-128136",
       "ticker": ""
     },
+    "0002083345": {
+      "company": "Optimal AI Ltd",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_snapshot_key": "0002083345:0001213900-26-132739",
+      "ticker": ""
+    },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
     "0002095509": {
       "company": "Gold Stone Technical Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002095509:0001213900-26-130794",
       "ticker": ""
     },
@@ -2472,14 +2662,14 @@
       "announced_ticker": "FFGG",
       "company": "FF Global Holdings Ltd",
       "first_alert_at": "2026-12-23T17:43:32.044922+00:00",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002102972:0001213900-26-132048",
       "message_id": "1585352170344030273",
       "ticker": "FFGG"
     },
     "0002107094": {
       "company": "ReadySpaces Industrial Growth Partners, Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002107094:0001213900-26-132380",
       "ticker": ""
     },
@@ -2487,14 +2677,14 @@
       "announced_ticker": "CDPS",
       "company": "CloudDepots Holdings Inc.",
       "first_alert_at": "2026-12-22T22:31:03.963316+00:00",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002108686:0001213900-26-131996",
       "message_id": "1585062142611296338",
       "ticker": "CDPS"
     },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -2506,7 +2696,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -2524,7 +2714,7 @@
     },
     "0002141583": {
       "company": "Rezera Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002141583:0001104659-26-140673",
       "ticker": "RZRA"
     },
@@ -2536,7 +2726,7 @@
     },
     "0002151855": {
       "company": "IntelliCloud Warehouse Holdings Ltd.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002151855:0001213900-26-132543",
       "ticker": ""
     },
@@ -2548,7 +2738,7 @@
     },
     "0002153984": {
       "company": "Diagonal Therapeutics, Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002153984:0001193125-26-503343",
       "ticker": "DIAG"
     },
@@ -2567,9 +2757,15 @@
       "last_snapshot_key": "0002162540:0001193125-26-497719",
       "ticker": ""
     },
+    "0002164352": {
+      "company": "ClearThink 2 Acquisition Corp.",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_snapshot_key": "0002164352:0001185185-26-006258",
+      "ticker": ""
+    },
     "0002165147": {
       "company": "Beauty Star Inc.",
-      "last_checked_at": "2026-12-25T18:53:30.074946+00:00",
+      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
       "last_snapshot_key": "0002165147:0001213900-26-131505",
       "ticker": ""
     },
@@ -2580,39 +2776,36 @@
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-25T18:53:30.074946+00:00",
+  "last_complete_scan_utc": "2026-12-28T22:48:50.072901+00:00",
   "last_run": {
-    "as_of": "2026-12-25",
-    "assessed": 30,
-    "collected_at": "2026-12-25T18:53:30.074946+00:00",
-    "completed_at": "2026-12-25T18:56:15.816761+00:00",
+    "as_of": "2026-12-28",
+    "assessed": 29,
+    "collected_at": "2026-12-28T22:48:50.072901+00:00",
     "deferred": 0,
-    "discovered": 24,
+    "discovered": 23,
     "discovered_by_form": {
-      "424B3": 3,
-      "424B4": 2,
-      "F-1": 4,
-      "F-1/A": 3,
-      "S-1": 4,
+      "424B3": 2,
+      "424B4": 1,
+      "F-1": 3,
+      "F-1/A": 4,
+      "S-1": 5,
       "S-1/A": 8
     },
     "dispositions": {
-      "eligible": 9,
-      "rejected": 16,
+      "eligible": 11,
+      "rejected": 13,
       "review": 5
     },
     "errors": [],
-    "healthy": true,
     "inventory_ready": true,
     "mode": "delivery",
-    "queued": 0,
+    "queued": 1,
     "scan_complete": true,
-    "search_end": "2026-12-25",
-    "search_start": "2026-12-17",
-    "sec_requests": 0,
+    "search_end": "2026-12-28",
+    "search_start": "2026-12-18",
     "sent": 0,
-    "started_at": "2026-12-25T18:56:14.182334+00:00",
-    "suppressed": 9,
+    "started_at": "2026-12-28T22:52:25.456490+00:00",
+    "suppressed": 10,
     "uncertain": 0,
     "version": "3.0.0",
     "webhook_ready": true
@@ -2929,6 +3122,72 @@
       "sent_at": "2026-12-17T14:47:14.246974+00:00",
       "status": "sent",
       "ticker": "KACQ.U"
+    },
+    "issuer:0002164352": {
+      "cik": "0002164352",
+      "created_at": "2026-12-28T22:52:25.456490+00:00",
+      "filing_key": "0002164352:0001185185-26-006258",
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5752788,
+            "description": "**TERMS FILED**\nProposed offering terms disclosed; pricing and launch date are unconfirmed.",
+            "fields": [
+              {
+                "inline": true,
+                "name": "Listing disclosed",
+                "value": "NASDAQ\nSPAC · security type in filing"
+              },
+              {
+                "inline": true,
+                "name": "Transfer agent",
+                "value": "VStock Transfer"
+              },
+              {
+                "inline": false,
+                "name": "Filing",
+                "value": "S-1 · Dec 28, 2026 · filed today\nAccepted Dec 28 · 04:01 PM CT"
+              },
+              {
+                "inline": false,
+                "name": "Offering terms",
+                "value": "**Offer price**  $10.00 proposed per unit"
+              },
+              {
+                "inline": false,
+                "name": "Structure & terms",
+                "value": "• SPAC / blank-check company"
+              },
+              {
+                "inline": false,
+                "name": "Filing evidence",
+                "value": "“sector in the United States and other developed countries. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one Class”\n[Read source](https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/ct2acs1120826.htm)"
+              },
+              {
+                "inline": false,
+                "name": "What still needs confirmation",
+                "value": "IPO date unconfirmed.\nProposed ticker is not explicitly quoted in the listing statement; no symbol is inferred."
+              },
+              {
+                "inline": false,
+                "name": "Research links",
+                "value": "[Primary filing](https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/ct2acs1120826.htm)  ·  [Issuer filings](https://www.sec.gov/edgar/browse/?CIK=2164352&owner=exclude)  ·  [Check halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradingHaltSearch)"
+              }
+            ],
+            "footer": {
+              "text": "TRANSHARE / VSTOCK  •  SEC filing intelligence  •  Verify trading status"
+            },
+            "title": "SYMBOL PENDING  ·  ClearThink 2 Acquisition Corp.",
+            "url": "https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/ct2acs1120826.htm"
+          }
+        ],
+        "username": "Transhare • IPO Intelligence"
+      },
+      "status": "pending",
+      "ticker": ""
     }
   },
   "schema_version": 2
