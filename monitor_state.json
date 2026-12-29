@@ -377,6 +377,44 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001807687:0001213900-26-133301": {
+      "amendment_count": 0,
+      "company": "Soteria Battery Innovation Group Inc.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {
+        "concurrent_resale": {
+          "excerpt": "Soteria Battery Innovation Group Inc. (the \"Resale Prospectus\"). The Resale Prospectus is substantively identical to the Public Offering Prospectus, except for",
+          "url": "https://www.sec.gov/Archives/edgar/data/1807687/000121390026133301/ea0316124-s1_soteria.htm",
+          "value": "Separate IPO and resale prospectuses in the same registration"
+        },
+        "ipo": {
+          "excerpt": "SOTERIA BATTERY INNOVATION GROUP INC. 3,500,000 Shares Common Stock This is a firm commitment initial public offering of 3,500,000 shares of common stock, par value $0.0001 per share, of Soteria Battery Innovation Group Inc. (the \"Company\" and \"Soteria\"), a Delaware corporation. Prior to this",
+          "url": "https://www.sec.gov/Archives/edgar/data/1807687/000121390026133301/ea0316124-s1_soteria.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-29T02:52:03.000Z",
+        "accession": "0001213900-26-133301",
+        "cik": "0001807687",
+        "company": "Soteria Battery Innovation Group Inc.",
+        "file_number": "333-300836",
+        "filed": "2026-12-29",
+        "form": "S-1",
+        "primary_document": "ea0316124-s1_soteria.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Combined IPO and concurrent resale registration requires review; resale supply is not treated as a standalone fresh IPO."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001825452:0001213900-26-132479": {
       "amendment_count": 0,
       "company": "Onfolio Holdings, Inc",
@@ -943,6 +981,33 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002015691:0001493152-26-058548": {
+      "amendment_count": 0,
+      "company": "Elong Power Holding Ltd.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-29T11:11:27.000Z",
+        "accession": "0001493152-26-058548",
+        "cik": "0002015691",
+        "company": "Elong Power Holding Ltd.",
+        "file_number": "333-300837",
+        "filed": "2026-12-29",
+        "form": "F-1",
+        "primary_document": "formf-1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2024-11-27); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0002018222:0001493152-26-051641": {
       "amendment_count": 0,
       "company": "707 Cayman Holdings Ltd.",
@@ -1345,6 +1410,91 @@
       "stage_detail": "Registration filed; launch date unconfirmed.",
       "ticker": "",
       "transfer_agent": "",
+      "warnings": []
+    },
+    "0002080335:0001213900-26-133396": {
+      "amendment_count": 3,
+      "company": "TY AM Group (Holdings) Ltd",
+      "disposition": "eligible",
+      "exchange": "NASDAQ",
+      "facts": {
+        "auditor": {
+          "excerpt": "China and Hong Kong, and voted to vacate the Determination Report. Our auditor, WWC, P.C. the independent registered public accounting firm that issues the au",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "WWC, P.C"
+        },
+        "counsel": {
+          "excerpt": "us by Stevenson, Wong & Co., our Hong Kong counsel. Certain other legal matters as to United States Federal and New York State law in connection with this Offering will be passed upon for us by Sichenzia Ross Ference Carmel LLP. The underwriters are being represented by Loeb & Loeb LLP, New York,",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "Sichenzia Ross Ference Carmel LLP"
+        },
+        "domicile": {
+          "excerpt": "in respect of dividends paid by our Hong Kong subsidiaries to us. 3 Our Company is a Cayman Islands company, TY AM Investment Limited is a BVI company and our Operating Subsidia",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "Cayman Islands"
+        },
+        "exchange": {
+          "excerpt": "price per share will be between $4.00 and $6.00 (the \"Offer Price\"). We intend to list our Ordinary Shares on the Nasdaq Capital Market, or Nasdaq, under the symbol \"TYAM\". The closing of the Offering is c",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "NASDAQ"
+        },
+        "ipo": {
+          "excerpt": "[ ], 2026 TY AM Group (Holdings) Limited [6,250,000] Ordinary Shares This is the initial public offering of TY AM Group (Holdings) Limited, an exempted company incorporated under the laws of Cayman Islands wi",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offered_shares": {
+          "excerpt": "Islands with limited liability (the \"Company\") (the \"Offering\"). We are offering 6,250,000 ordinary shares, par value $0.00000625 per share (\"Ordinary Shares\"), of the Company",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "6,250,000 ordinary shares offered (not public float)"
+        },
+        "offering_basis": {
+          "excerpt": "reduce proceeds available to us before expenses. See \"Underwriting.\" This Offering is being conducted on a firm commitment basis. The Representative is obligated to take and pay for all of the Ordin",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "Firm-commitment offering"
+        },
+        "operations": {
+          "excerpt": "As a holding company with no material operations of its own, we conduct our operations in Hong Kong through our Operating Subsidiary. Investors in our Ordinary Shares sh",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "Hong Kong"
+        },
+        "price_range": {
+          "excerpt": "market for our Ordinary Shares. It is currently estimated that the initial public offering price per share will be between $4.00 and $6.00 (the \"Offer Price\"). We intend to list our Ordinary Shares on the Nas",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "$4.00-$6.00 proposed"
+        },
+        "ticker": {
+          "excerpt": "\"Offer Price\"). We intend to list our Ordinary Shares on the Nasdaq Capital Market, or Nasdaq, under the symbol \"TYAM\". The closing of the",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "TYAM"
+        },
+        "transfer_agent": {
+          "excerpt": "carefully consider before deciding to invest in the Ordinary Shares. Transfer agent: Vstock Transfer, LLC The number of the Ordinary Shares to be outstanding after this offeri",
+          "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-29T15:55:35.000Z",
+        "accession": "0001213900-26-133396",
+        "cik": "0002080335",
+        "company": "TY AM Group (Holdings) Ltd",
+        "file_number": "333-292280",
+        "filed": "2026-12-29",
+        "form": "F-1/A",
+        "primary_document": "ea0316213-f1a3_tyam.htm"
+      },
+      "flags": [
+        "Firm-commitment offering"
+      ],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "TYAM",
+      "transfer_agent": "VStock Transfer",
       "warnings": []
     },
     "0002083345:0001213900-26-132739": {
@@ -2403,7 +2553,7 @@
     },
     "0001553788": {
       "company": "Endovia Health Sciences, Inc.",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001553788:0001731122-26-001541",
       "ticker": ""
     },
@@ -2439,19 +2589,19 @@
     },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
     },
     "0001700844": {
       "company": "EvoAir Holdings Inc.",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001700844:0001493152-26-057960",
       "ticker": ""
     },
     "0001747661": {
       "company": "Zeta Network Group",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001747661:0001213900-26-132626",
       "ticker": ""
     },
@@ -2461,9 +2611,15 @@
       "last_snapshot_key": "0001756064:0001493152-26-057180",
       "ticker": ""
     },
+    "0001807687": {
+      "company": "Soteria Battery Innovation Group Inc.",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_snapshot_key": "0001807687:0001213900-26-133301",
+      "ticker": ""
+    },
     "0001825452": {
       "company": "Onfolio Holdings, Inc",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001825452:0001213900-26-132479",
       "ticker": ""
     },
@@ -2471,7 +2627,7 @@
       "announced_ticker": "GOSCU",
       "company": "Giant Oak Acquisition Corp",
       "first_alert_at": "2026-12-28T21:21:52.255472+00:00",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001858939:0001104659-26-140689",
       "message_id": "1587219055482511543",
       "ticker": "GOSCU"
@@ -2486,7 +2642,7 @@
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
@@ -2523,7 +2679,7 @@
     },
     "0001949478": {
       "company": "DAVIS COMMODITIES Ltd",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001949478:0001683168-26-009695",
       "ticker": ""
     },
@@ -2538,7 +2694,7 @@
     },
     "0001975940": {
       "company": "Fly-E Group, Inc.",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001975940:0001213900-26-132627",
       "ticker": ""
     },
@@ -2550,7 +2706,7 @@
     },
     "0001987363": {
       "company": "Waton Financial Ltd",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0001987363:0001140361-26-049474",
       "ticker": ""
     },
@@ -2574,8 +2730,8 @@
     },
     "0002015691": {
       "company": "Elong Power Holding Ltd.",
-      "last_checked_at": "2026-12-22T19:30:41.404523+00:00",
-      "last_snapshot_key": "0002015691:0001493152-26-056690",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_snapshot_key": "0002015691:0001493152-26-058548",
       "ticker": ""
     },
     "0002018222": {
@@ -2598,7 +2754,7 @@
     },
     "0002028027": {
       "company": "Newbury Street II Acquisition Corp",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002028027:0001185185-26-006167",
       "ticker": ""
     },
@@ -2606,7 +2762,7 @@
       "announced_ticker": "NEOA",
       "company": "Neo Aeronautics, Inc.",
       "first_alert_at": "2026-12-21T12:16:58.744116+00:00",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002036444:0001213900-26-130806",
       "message_id": "1584545214704390275",
       "ticker": "NEOA"
@@ -2625,7 +2781,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -2649,18 +2805,22 @@
     },
     "0002080335": {
       "announced_ticker": "TYAM",
+      "company": "TY AM Group (Holdings) Ltd",
       "first_alert_at": "2026-12-29T19:11:56.070344+00:00",
-      "message_id": "1587548743010615381"
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_snapshot_key": "0002080335:0001213900-26-133396",
+      "message_id": "1587548743010615381",
+      "ticker": "TYAM"
     },
     "0002083345": {
       "company": "Optimal AI Ltd",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002083345:0001213900-26-132739",
       "ticker": ""
     },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
@@ -2674,14 +2834,14 @@
       "announced_ticker": "FFGG",
       "company": "FF Global Holdings Ltd",
       "first_alert_at": "2026-12-23T17:43:32.044922+00:00",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002102972:0001213900-26-132048",
       "message_id": "1585352170344030273",
       "ticker": "FFGG"
     },
     "0002107094": {
       "company": "ReadySpaces Industrial Growth Partners, Inc.",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002107094:0001213900-26-132380",
       "ticker": ""
     },
@@ -2689,14 +2849,14 @@
       "announced_ticker": "CDPS",
       "company": "CloudDepots Holdings Inc.",
       "first_alert_at": "2026-12-22T22:31:03.963316+00:00",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002108686:0001213900-26-131996",
       "message_id": "1585062142611296338",
       "ticker": "CDPS"
     },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -2708,7 +2868,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -2726,7 +2886,7 @@
     },
     "0002141583": {
       "company": "Rezera Inc.",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002141583:0001104659-26-140673",
       "ticker": "RZRA"
     },
@@ -2738,7 +2898,7 @@
     },
     "0002151855": {
       "company": "IntelliCloud Warehouse Holdings Ltd.",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002151855:0001213900-26-132543",
       "ticker": ""
     },
@@ -2773,14 +2933,14 @@
       "announced_ticker": "",
       "company": "ClearThink 2 Acquisition Corp.",
       "first_alert_at": "2026-12-28T22:52:29.087429+00:00",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002164352:0001185185-26-006258",
       "message_id": "1587241860198436936",
       "ticker": ""
     },
     "0002165147": {
       "company": "Beauty Star Inc.",
-      "last_checked_at": "2026-12-28T22:48:50.072901+00:00",
+      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
       "last_snapshot_key": "0002165147:0001213900-26-131505",
       "ticker": ""
     },
@@ -2791,39 +2951,35 @@
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-28T22:48:50.072901+00:00",
+  "last_complete_scan_utc": "2026-12-29T20:15:03.323511+00:00",
   "last_run": {
-    "as_of": "2026-12-28",
-    "assessed": 29,
-    "collected_at": "2026-12-28T22:48:50.072901+00:00",
-    "completed_at": "2026-12-28T22:52:30.761694+00:00",
+    "as_of": "2026-12-29",
+    "assessed": 27,
+    "collected_at": "2026-12-29T20:15:03.323511+00:00",
     "deferred": 0,
-    "discovered": 23,
+    "discovered": 20,
     "discovered_by_form": {
-      "424B3": 2,
-      "424B4": 1,
-      "F-1": 3,
+      "424B3": 1,
+      "F-1": 4,
       "F-1/A": 4,
       "S-1": 5,
-      "S-1/A": 8
+      "S-1/A": 6
     },
     "dispositions": {
-      "eligible": 11,
-      "rejected": 13,
-      "review": 5
+      "eligible": 12,
+      "rejected": 11,
+      "review": 4
     },
     "errors": [],
-    "healthy": true,
     "inventory_ready": true,
     "mode": "delivery",
     "queued": 0,
     "scan_complete": true,
-    "search_end": "2026-12-28",
-    "search_start": "2026-12-18",
-    "sec_requests": 0,
-    "sent": 1,
-    "started_at": "2026-12-28T22:52:25.456490+00:00",
-    "suppressed": 10,
+    "search_end": "2026-12-29",
+    "search_start": "2026-12-21",
+    "sent": 0,
+    "started_at": "2026-12-29T20:19:05.822905+00:00",
+    "suppressed": 12,
     "uncertain": 0,
     "version": "3.0.0",
     "webhook_ready": true
