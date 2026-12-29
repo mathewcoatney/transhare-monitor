@@ -731,6 +731,34 @@
       "sent_at": "2026-12-28T21:21:33.906666+00:00",
       "status": "sent"
     },
+    "0001213900-26-133125": {
+      "attempted_at": "2026-12-29T03:47:23.965461+00:00",
+      "cik": "0001928340",
+      "filed": "2026-12-28",
+      "filing_key": "0001928340:0001213900-26-133125",
+      "form": "424B5",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**GOLDEN HEAVEN GROUP HOLDINGS LTD.**\nFiled 2026-12-28  ·  Accepted Dec 28 at 03:30 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1928340/000121390026133125/0001213900-26-133125-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1928340/000121390026133125/ea0316439-424b5_golden.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-133125  •  CIK 0001928340"
+            },
+            "title": "GDHG  ·  424B5  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1928340/000121390026133125/0001213900-26-133125-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-133155": {
       "attempted_at": "2026-12-29T03:47:20.307880+00:00",
       "cik": "0001687277",
