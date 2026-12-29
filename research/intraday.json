@@ -1103,6 +1103,34 @@
       "sent_at": "2026-12-23T22:15:37.437837+00:00",
       "status": "sent"
     },
+    "0001493152-26-058548": {
+      "attempted_at": "2026-12-29T11:44:39.769591+00:00",
+      "cik": "0002015691",
+      "filed": "2026-12-29",
+      "filing_key": "0002015691:0001493152-26-058548",
+      "form": "F-1",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Elong Power Holding Ltd.**\nFiled 2026-12-29  ·  Accepted Dec 29 at 05:11 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2015691/000149315226058548/0001493152-26-058548-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2015691/000149315226058548/ex4-4.htm)",
+            "footer": {
+              "text": "SEC  •  0001493152-26-058548  •  CIK 0002015691"
+            },
+            "title": "ELPW  ·  F-1  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226058548/0001493152-26-058548-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001683168-26-009772": {
       "attempted_at": "2026-12-23T22:15:23.543958+00:00",
       "cik": "0002131882",
