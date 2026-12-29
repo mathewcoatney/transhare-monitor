@@ -731,6 +731,34 @@
       "sent_at": "2026-12-28T21:21:33.906666+00:00",
       "status": "sent"
     },
+    "0001213900-26-133155": {
+      "attempted_at": "2026-12-29T03:47:20.307880+00:00",
+      "cik": "0001687277",
+      "filed": "2026-12-28",
+      "filing_key": "0001687277:0001213900-26-133155",
+      "form": "6-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**ReTo Eco-Solutions, Inc.**\nFiled 2026-12-28  ·  Accepted Dec 28 at 04:01 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1687277/000121390026133155/0001213900-26-133155-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1687277/000121390026133155/ea031665901ex4-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-133155  •  CIK 0001687277"
+            },
+            "title": "RETO  ·  6-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1687277/000121390026133155/0001213900-26-133155-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001437749-26-040619": {
       "attempted_at": "2026-12-23T17:43:33.457404+00:00",
       "cik": "0001624512",
