@@ -173,6 +173,34 @@
       "sent_at": "2026-12-24T02:41:07.833162+00:00",
       "status": "sent"
     },
+    "0001185185-26-006269": {
+      "attempted_at": "2026-12-29T11:44:36.396644+00:00",
+      "cik": "0001958133",
+      "filed": "2026-12-29",
+      "filing_key": "0001958133:0001185185-26-006269",
+      "form": "6-K",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Decent Holding Inc.**\nFiled 2026-12-29  ·  Accepted Dec 29 at 05:15 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1958133/000118518526006269/0001185185-26-006269-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1958133/000118518526006269/dxstex99-2.htm)",
+            "footer": {
+              "text": "SEC  •  0001185185-26-006269  •  CIK 0001958133"
+            },
+            "title": "DXST  ·  6-K  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1958133/000118518526006269/0001185185-26-006269-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-131996": {
       "attempted_at": "2026-12-22T22:31:02.098263+00:00",
       "cik": "0002108686",
