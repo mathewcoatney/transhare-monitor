@@ -917,6 +917,34 @@
       "sent_at": "2026-12-29T11:44:47.369305+00:00",
       "status": "sent"
     },
+    "0001213900-26-133396": {
+      "attempted_at": "2026-12-29T19:11:53.124172+00:00",
+      "cik": "0002080335",
+      "filed": "2026-12-29",
+      "filing_key": "0002080335:0001213900-26-133396",
+      "form": "F-1/A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**TY AM Group \\(Holdings\\) Ltd**\nFiled 2026-12-29  ·  Accepted Dec 29 at 09:55 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/0001213900-26-133396-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/ea0316213-f1a3_tyam.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-133396  •  CIK 0002080335"
+            },
+            "title": "F-1/A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2080335/000121390026133396/0001213900-26-133396-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001437749-26-040619": {
       "attempted_at": "2026-12-23T17:43:33.457404+00:00",
       "cik": "0001624512",
