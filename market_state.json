@@ -458,6 +458,57 @@
       "sent_at": "2026-12-28T22:52:36.188902+00:00",
       "status": "sent"
     },
+    "halts:2026-12-29": {
+      "attempted_at": "2026-12-29T20:19:10.372951+00:00",
+      "cik": "aggregate",
+      "filing_key": "halts:2026-12-29",
+      "halt_keys": [
+        "0002018529:NCT:2026-12-29:13:00:04.310:LUDP",
+        "0002053641:ETS:2026-12-29:11:35:12.606:LUDP",
+        "0001995075:MGN:2026-12-14:19:50:00.000:T12",
+        "0001139685:AIDX:2026-12-28:20:56:00.010:M1"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 14259537,
+            "description": "4 new halt notice(s). Verify current status at Nasdaq.",
+            "fields": [
+              {
+                "name": "HOLD  /  NCT",
+                "value": "2026-12-29 · LUDP · volatility pause"
+              },
+              {
+                "name": "HOLD  /  ETS",
+                "value": "2026-12-29 · LUDP · volatility pause"
+              },
+              {
+                "name": "HOLD  /  MGN",
+                "value": "2026-12-14 · T12 · information requested"
+              },
+              {
+                "name": "HOLD  /  AIDX",
+                "value": "2026-12-28 · M1 · corporate action"
+              },
+              {
+                "name": "Verify current halt status",
+                "value": "[Nasdaq halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts) · [Research list](https://raw.githubusercontent.com/mathewcoatney/transhare-monitor/main/research/tradingview-listed.txt) · [Run reports](https://github.com/mathewcoatney/transhare-monitor/actions/workflows/monitor.yml)"
+              }
+            ],
+            "footer": {
+              "text": "Paper research only • Halt snapshot 2026-12-29T20:18 UTC"
+            },
+            "title": "Halt review  /  Through 2026-12-29"
+          }
+        ],
+        "username": "Transhare • Halt review"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "listing:0001893645:0001213900-26-117526:listed": {
       "attempted_at": "2026-12-22T19:35:33.585037+00:00",
       "cik": "aggregate",
