@@ -793,6 +793,34 @@
       "sent_at": "2026-12-23T22:15:28.113766+00:00",
       "status": "sent"
     },
+    "0001477932-26-007773": {
+      "attempted_at": "2026-12-29T03:47:17.051419+00:00",
+      "cik": "0001775194",
+      "filed": "2026-12-28",
+      "filing_key": "0001775194:0001477932-26-007773",
+      "form": "424B5",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**UPEXI, INC.**\nFiled 2026-12-28  ·  Accepted Dec 28 at 04:02 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/0001477932-26-007773-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/upxi_424b5.htm)",
+            "footer": {
+              "text": "SEC  •  0001477932-26-007773  •  CIK 0001775194"
+            },
+            "title": "UPXI  ·  424B5  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/0001477932-26-007773-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001493152-26-057929": {
       "attempted_at": "2026-12-22T22:30:04.171523+00:00",
       "cik": "0002026353",
