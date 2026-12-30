@@ -2983,6 +2983,7 @@
     "as_of": "2026-12-30",
     "assessed": 26,
     "collected_at": "2026-12-30T19:46:51.363640+00:00",
+    "completed_at": "2026-12-30T19:49:48.038040+00:00",
     "deferred": 0,
     "discovered": 19,
     "discovered_by_form": {
@@ -2997,12 +2998,14 @@
       "review": 5
     },
     "errors": [],
+    "healthy": true,
     "inventory_ready": true,
     "mode": "delivery",
     "queued": 0,
     "scan_complete": true,
     "search_end": "2026-12-30",
     "search_start": "2026-12-22",
+    "sec_requests": 0,
     "sent": 0,
     "started_at": "2026-12-30T19:49:46.504049+00:00",
     "suppressed": 12,
