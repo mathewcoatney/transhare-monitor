@@ -2258,6 +2258,33 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002142104:0001213900-26-133634": {
+      "amendment_count": 2,
+      "company": "KAT Construction Services, Inc.",
+      "disposition": "review",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-29T22:28:19.000Z",
+        "accession": "0001213900-26-133634",
+        "cik": "0002142104",
+        "company": "KAT Construction Services, Inc.",
+        "file_number": "333-299696",
+        "filed": "2026-12-29",
+        "form": "S-1/A",
+        "primary_document": "ea0297900-08.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer's own explicit initial-public-offering statement was not found on the prospectus cover."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0002151855:0001213900-26-132543": {
       "amendment_count": 0,
       "company": "IntelliCloud Warehouse Holdings Ltd.",
@@ -2553,7 +2580,7 @@
     },
     "0001553788": {
       "company": "Endovia Health Sciences, Inc.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001553788:0001731122-26-001541",
       "ticker": ""
     },
@@ -2589,19 +2616,19 @@
     },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
     },
     "0001700844": {
       "company": "EvoAir Holdings Inc.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001700844:0001493152-26-057960",
       "ticker": ""
     },
     "0001747661": {
       "company": "Zeta Network Group",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001747661:0001213900-26-132626",
       "ticker": ""
     },
@@ -2613,13 +2640,13 @@
     },
     "0001807687": {
       "company": "Soteria Battery Innovation Group Inc.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001807687:0001213900-26-133301",
       "ticker": ""
     },
     "0001825452": {
       "company": "Onfolio Holdings, Inc",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001825452:0001213900-26-132479",
       "ticker": ""
     },
@@ -2627,7 +2654,7 @@
       "announced_ticker": "GOSCU",
       "company": "Giant Oak Acquisition Corp",
       "first_alert_at": "2026-12-28T21:21:52.255472+00:00",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001858939:0001104659-26-140689",
       "message_id": "1587219055482511543",
       "ticker": "GOSCU"
@@ -2642,7 +2669,7 @@
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
@@ -2694,7 +2721,7 @@
     },
     "0001975940": {
       "company": "Fly-E Group, Inc.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001975940:0001213900-26-132627",
       "ticker": ""
     },
@@ -2706,7 +2733,7 @@
     },
     "0001987363": {
       "company": "Waton Financial Ltd",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0001987363:0001140361-26-049474",
       "ticker": ""
     },
@@ -2730,7 +2757,7 @@
     },
     "0002015691": {
       "company": "Elong Power Holding Ltd.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002015691:0001493152-26-058548",
       "ticker": ""
     },
@@ -2762,7 +2789,7 @@
       "announced_ticker": "NEOA",
       "company": "Neo Aeronautics, Inc.",
       "first_alert_at": "2026-12-21T12:16:58.744116+00:00",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002036444:0001213900-26-130806",
       "message_id": "1584545214704390275",
       "ticker": "NEOA"
@@ -2781,7 +2808,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -2807,20 +2834,20 @@
       "announced_ticker": "TYAM",
       "company": "TY AM Group (Holdings) Ltd",
       "first_alert_at": "2026-12-29T19:11:56.070344+00:00",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002080335:0001213900-26-133396",
       "message_id": "1587548743010615381",
       "ticker": "TYAM"
     },
     "0002083345": {
       "company": "Optimal AI Ltd",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002083345:0001213900-26-132739",
       "ticker": ""
     },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
@@ -2834,14 +2861,14 @@
       "announced_ticker": "FFGG",
       "company": "FF Global Holdings Ltd",
       "first_alert_at": "2026-12-23T17:43:32.044922+00:00",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002102972:0001213900-26-132048",
       "message_id": "1585352170344030273",
       "ticker": "FFGG"
     },
     "0002107094": {
       "company": "ReadySpaces Industrial Growth Partners, Inc.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002107094:0001213900-26-132380",
       "ticker": ""
     },
@@ -2849,14 +2876,14 @@
       "announced_ticker": "CDPS",
       "company": "CloudDepots Holdings Inc.",
       "first_alert_at": "2026-12-22T22:31:03.963316+00:00",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002108686:0001213900-26-131996",
       "message_id": "1585062142611296338",
       "ticker": "CDPS"
     },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -2868,7 +2895,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -2886,19 +2913,19 @@
     },
     "0002141583": {
       "company": "Rezera Inc.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002141583:0001104659-26-140673",
       "ticker": "RZRA"
     },
     "0002142104": {
       "company": "KAT Construction Services, Inc.",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
-      "last_snapshot_key": "0002142104:0001213900-26-125682",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_snapshot_key": "0002142104:0001213900-26-133634",
       "ticker": ""
     },
     "0002151855": {
       "company": "IntelliCloud Warehouse Holdings Ltd.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002151855:0001213900-26-132543",
       "ticker": ""
     },
@@ -2933,14 +2960,14 @@
       "announced_ticker": "",
       "company": "ClearThink 2 Acquisition Corp.",
       "first_alert_at": "2026-12-28T22:52:29.087429+00:00",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002164352:0001185185-26-006258",
       "message_id": "1587241860198436936",
       "ticker": ""
     },
     "0002165147": {
       "company": "Beauty Star Inc.",
-      "last_checked_at": "2026-12-29T20:15:03.323511+00:00",
+      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
       "last_snapshot_key": "0002165147:0001213900-26-131505",
       "ticker": ""
     },
@@ -2951,37 +2978,33 @@
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-29T20:15:03.323511+00:00",
+  "last_complete_scan_utc": "2026-12-30T19:46:51.363640+00:00",
   "last_run": {
-    "as_of": "2026-12-29",
-    "assessed": 27,
-    "collected_at": "2026-12-29T20:15:03.323511+00:00",
-    "completed_at": "2026-12-29T20:19:07.395668+00:00",
+    "as_of": "2026-12-30",
+    "assessed": 26,
+    "collected_at": "2026-12-30T19:46:51.363640+00:00",
     "deferred": 0,
-    "discovered": 20,
+    "discovered": 19,
     "discovered_by_form": {
-      "424B3": 1,
-      "F-1": 4,
+      "F-1": 3,
       "F-1/A": 4,
       "S-1": 5,
-      "S-1/A": 6
+      "S-1/A": 7
     },
     "dispositions": {
       "eligible": 12,
-      "rejected": 11,
-      "review": 4
+      "rejected": 9,
+      "review": 5
     },
     "errors": [],
-    "healthy": true,
     "inventory_ready": true,
     "mode": "delivery",
     "queued": 0,
     "scan_complete": true,
-    "search_end": "2026-12-29",
-    "search_start": "2026-12-21",
-    "sec_requests": 0,
+    "search_end": "2026-12-30",
+    "search_start": "2026-12-22",
     "sent": 0,
-    "started_at": "2026-12-29T20:19:05.822905+00:00",
+    "started_at": "2026-12-30T19:49:46.504049+00:00",
     "suppressed": 12,
     "uncertain": 0,
     "version": "3.0.0",
