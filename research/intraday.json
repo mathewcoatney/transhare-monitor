@@ -948,6 +948,34 @@
       "sent_at": "2026-12-29T19:11:56.070344+00:00",
       "status": "sent"
     },
+    "0001213900-26-133634": {
+      "attempted_at": "2026-12-30T00:36:08.740032+00:00",
+      "cik": "0002142104",
+      "filed": "2026-12-29",
+      "filing_key": "0002142104:0001213900-26-133634",
+      "form": "S-1/A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**KAT Construction Services, Inc.**\nFiled 2026-12-29  ·  Accepted Dec 29 at 04:28 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2142104/000121390026133634/0001213900-26-133634-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2142104/000121390026133634/ea029790008ex4-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-133634  •  CIK 0002142104"
+            },
+            "title": "S-1/A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2142104/000121390026133634/0001213900-26-133634-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001437749-26-040619": {
       "attempted_at": "2026-12-23T17:43:33.457404+00:00",
       "cik": "0001624512",
