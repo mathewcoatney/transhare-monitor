@@ -515,6 +515,7 @@
     "halts:2026-12-30": {
       "attempted_at": "2026-12-30T19:49:50.887661+00:00",
       "cik": "aggregate",
+      "error": "",
       "filing_key": "halts:2026-12-30",
       "halt_keys": [
         "0002018529:NCT:2026-12-30:10:44:20.843:LUDP",
@@ -525,6 +526,7 @@
         "0002007846:JLHL:2026-12-30:09:33:15.416:LUDP",
         "0002070534:SLBT:2026-12-29:20:56:00.030:M1"
       ],
+      "message_id": "1587920684388982786",
       "payload": {
         "allowed_mentions": {
           "parse": []
@@ -560,7 +562,8 @@
         "username": "Transhare • Halt review"
       },
       "quiet_keys": [],
-      "status": "sending"
+      "sent_at": "2026-12-30T19:49:53.771460+00:00",
+      "status": "sent"
     },
     "listing:0001893645:0001213900-26-117526:listed": {
       "attempted_at": "2026-12-22T19:35:33.585037+00:00",
