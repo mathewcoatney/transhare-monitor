@@ -1010,6 +1010,34 @@
       "sent_at": "2026-12-30T00:36:10.709805+00:00",
       "status": "sent"
     },
+    "0001213900-26-134124": {
+      "attempted_at": "2026-12-30T23:40:03.119676+00:00",
+      "cik": "0001807389",
+      "filed": "2026-12-30",
+      "filing_key": "0001807389:0001213900-26-134124",
+      "form": "6-K",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Pop Culture Group Co., Ltd**\nFiled 2026-12-30  ·  Accepted Dec 30 at 04:00 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1807389/000121390026134124/0001213900-26-134124-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1807389/000121390026134124/ea031689701ex10-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134124  •  CIK 0001807389"
+            },
+            "title": "CPOP  ·  6-K  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1807389/000121390026134124/0001213900-26-134124-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001376474-26-000771": {
       "attempted_at": "2026-12-30T23:39:57.002788+00:00",
       "cik": "0001837774",
