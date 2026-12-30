@@ -1041,6 +1041,34 @@
       "sent_at": "2026-12-23T17:43:35.096620+00:00",
       "status": "sent"
     },
+    "0001437749-26-040865": {
+      "attempted_at": "2026-12-30T18:16:00.653643+00:00",
+      "cik": "0001546296",
+      "filed": "2026-12-30",
+      "filing_key": "0001546296:0001437749-26-040865",
+      "form": "8-K",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Professional Diversity Network, Inc.**\nFiled 2026-12-30  ·  Accepted Dec 30 at 07:59 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1546296/000143774926040865/0001437749-26-040865-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1546296/000143774926040865/ex_1062527.htm)",
+            "footer": {
+              "text": "SEC  •  0001437749-26-040865  •  CIK 0001546296"
+            },
+            "title": "IPDN  ·  8-K  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926040865/0001437749-26-040865-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001477932-26-007708": {
       "attempted_at": "2026-12-23T22:15:26.617461+00:00",
       "cik": "0001775194",
