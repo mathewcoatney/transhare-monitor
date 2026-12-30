@@ -1320,6 +1320,34 @@
       "sent_at": "2026-12-30T00:36:13.939170+00:00",
       "status": "sent"
     },
+    "0001493152-26-058720": {
+      "attempted_at": "2026-12-30T18:15:57.618436+00:00",
+      "cik": "0001756064",
+      "filed": "2026-12-30",
+      "filing_key": "0001756064:0001493152-26-058720",
+      "form": "8-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Our Bond, Inc.**\nFiled 2026-12-30  ·  Accepted Dec 30 at 08:34 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1756064/000149315226058720/0001493152-26-058720-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1756064/000149315226058720/ex10-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001493152-26-058720  •  CIK 0001756064"
+            },
+            "title": "OBAI  ·  8-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226058720/0001493152-26-058720-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001683168-26-009772": {
       "attempted_at": "2026-12-23T22:15:23.543958+00:00",
       "cik": "0002131882",
