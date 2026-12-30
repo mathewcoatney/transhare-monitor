@@ -1475,6 +1475,34 @@
       "sent_at": "2026-12-30T18:15:59.458411+00:00",
       "status": "sent"
     },
+    "0001493152-26-058819": {
+      "attempted_at": "2026-12-30T23:40:21.282366+00:00",
+      "cik": "0001982448",
+      "filed": "2026-12-30",
+      "filing_key": "0001982448:0001493152-26-058819",
+      "form": "6-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**BeLive Holdings**\nFiled 2026-12-30  ·  Accepted Dec 30 at 02:00 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1982448/000149315226058819/0001493152-26-058819-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1982448/000149315226058819/ex99-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001493152-26-058819  •  CIK 0001982448"
+            },
+            "title": "BLIV  ·  6-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1982448/000149315226058819/0001493152-26-058819-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001493152-26-058829": {
       "attempted_at": "2026-12-30T23:40:18.219292+00:00",
       "cik": "0001971828",
