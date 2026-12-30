@@ -1258,6 +1258,34 @@
       "sent_at": "2026-12-29T11:44:41.549908+00:00",
       "status": "sent"
     },
+    "0001493152-26-058598": {
+      "attempted_at": "2026-12-30T00:36:12.118910+00:00",
+      "cik": "0001881472",
+      "filed": "2026-12-29",
+      "filing_key": "0001881472:0001493152-26-058598",
+      "form": "6-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Magic Empire Global Ltd**\nFiled 2026-12-29  ·  Accepted Dec 29 at 03:15 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1881472/000149315226058598/0001493152-26-058598-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1881472/000149315226058598/ex99-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001493152-26-058598  •  CIK 0001881472"
+            },
+            "title": "MEGL  ·  6-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1881472/000149315226058598/0001493152-26-058598-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001683168-26-009772": {
       "attempted_at": "2026-12-23T22:15:23.543958+00:00",
       "cik": "0002131882",
