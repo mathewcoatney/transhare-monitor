@@ -1506,6 +1506,34 @@
       "sent_at": "2026-12-23T22:15:25.272900+00:00",
       "status": "sent"
     },
+    "0001731122-26-001590": {
+      "attempted_at": "2026-12-30T23:40:06.124328+00:00",
+      "cik": "0001924482",
+      "filed": "2026-12-30",
+      "filing_key": "0001924482:0001731122-26-001590",
+      "form": "6-K/A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Innovation Beverage Group Ltd**\nFiled 2026-12-30  ·  Accepted Dec 30 at 04:00 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1924482/000173112226001590/0001731122-26-001590-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1924482/000173112226001590/e8133_ex10-3.htm)",
+            "footer": {
+              "text": "SEC  •  0001731122-26-001590  •  CIK 0001924482"
+            },
+            "title": "IBG  ·  6-K/A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1924482/000173112226001590/0001731122-26-001590-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001929980-26-000668": {
       "attempted_at": "2026-12-23T22:15:45.897841+00:00",
       "cik": "0002168244",
