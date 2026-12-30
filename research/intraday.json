@@ -1010,6 +1010,34 @@
       "sent_at": "2026-12-30T00:36:10.709805+00:00",
       "status": "sent"
     },
+    "0001213900-26-134048": {
+      "attempted_at": "2026-12-30T23:40:15.089002+00:00",
+      "cik": "0001742341",
+      "filed": "2026-12-30",
+      "filing_key": "0001742341:0001213900-26-134048",
+      "form": "POS AM",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Biddance AI Systems, Inc.**\nFiled 2026-12-30  ·  Accepted Dec 30 at 03:05 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1742341/000121390026134048/0001213900-26-134048-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1742341/000121390026134048/ea0315945-posam1_biddance.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134048  •  CIK 0001742341"
+            },
+            "title": "BDAI  ·  POS AM  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1742341/000121390026134048/0001213900-26-134048-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-134124": {
       "attempted_at": "2026-12-30T23:40:03.119676+00:00",
       "cik": "0001807389",
