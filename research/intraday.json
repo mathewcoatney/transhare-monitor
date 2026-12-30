@@ -1444,6 +1444,34 @@
       "sent_at": "2026-12-30T18:15:59.458411+00:00",
       "status": "sent"
     },
+    "0001493152-26-058860": {
+      "attempted_at": "2026-12-30T23:40:12.079831+00:00",
+      "cik": "0001864055",
+      "filed": "2026-12-30",
+      "filing_key": "0001864055:0001493152-26-058860",
+      "form": "424B5",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Abits Group Inc**\nFiled 2026-12-30  ·  Accepted Dec 30 at 03:15 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/0001493152-26-058860-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/form424b5.htm)",
+            "footer": {
+              "text": "SEC  •  0001493152-26-058860  •  CIK 0001864055"
+            },
+            "title": "ABTS  ·  424B5  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/0001493152-26-058860-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001493152-26-058879": {
       "attempted_at": "2026-12-30T23:40:09.124989+00:00",
       "cik": "0001864055",
