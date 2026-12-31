@@ -1134,6 +1134,34 @@
       "sent_at": "2026-12-30T23:40:04.730469+00:00",
       "status": "sent"
     },
+    "0001213900-26-134235": {
+      "attempted_at": "2026-12-31T11:41:09.955448+00:00",
+      "cik": "0001984124",
+      "filed": "2026-12-31",
+      "filing_key": "0001984124:0001213900-26-134235",
+      "form": "6-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Luda Technology Group Ltd**\nFiled 2026-12-31  ·  Accepted Dec 31 at 05:30 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1984124/000121390026134235/0001213900-26-134235-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1984124/000121390026134235/ea031683401ex99-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134235  •  CIK 0001984124"
+            },
+            "title": "LUD  ·  6-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1984124/000121390026134235/0001213900-26-134235-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001376474-26-000771": {
       "attempted_at": "2026-12-30T23:39:57.002788+00:00",
       "cik": "0001837774",
