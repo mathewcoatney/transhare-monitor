@@ -2,24 +2,24 @@
   "failures": {},
   "filings": {},
   "issuers": {},
-  "last_complete_scan_utc": "2026-12-31T03:52:25.993339+00:00",
+  "last_complete_scan_utc": "2026-12-31T11:40:46.641341+00:00",
   "last_run": {
-    "as_of": "2026-12-30",
-    "collected_at": "2026-12-31T03:52:25.993339+00:00",
-    "completed_at": "2026-12-31T03:52:41.707603+00:00",
+    "as_of": "2026-12-31",
+    "collected_at": "2026-12-31T11:40:46.641341+00:00",
+    "completed_at": "2026-12-31T11:41:19.537665+00:00",
     "counts": {
       "10-12B": 1,
       "8-A12B": 17,
       "CERT": 11,
       "Transhare": 20,
       "V Stock": 1,
-      "VStock": 35
+      "VStock": 39
     },
     "errors": [],
     "held": 0,
-    "new_posts": 0,
+    "new_posts": 4,
     "queued": 0,
-    "run": "https://github.com/mathewcoatney/transhare-monitor/actions/runs/52896995407",
+    "run": "https://github.com/mathewcoatney/transhare-monitor/actions/runs/52958087773",
     "search_start": "2026-12-23",
     "status": "complete"
   },
