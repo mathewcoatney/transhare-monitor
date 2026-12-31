@@ -602,6 +602,56 @@
       "sent_at": "2026-12-30T19:49:53.771460+00:00",
       "status": "sent"
     },
+    "halts:2026-12-31": {
+      "attempted_at": "2026-12-31T20:06:10.744699+00:00",
+      "cik": "aggregate",
+      "filing_key": "halts:2026-12-31",
+      "halt_keys": [
+        "0002007846:JLHL:2026-12-31:14:17:16.706:LUDP",
+        "0002007846:JLHL:2026-12-31:14:04:54.133:LUDP",
+        "0002007846:JLHL:2026-12-31:13:59:36.500:LUDP",
+        "0002007846:JLHL:2026-12-31:13:52:20.313:LUDP",
+        "0002007846:JLHL:2026-12-31:13:40:07.946:LUDP",
+        "0002064177:BPACU:2026-12-31:14:47:56.846:LUDP",
+        "0001263364:COPR:2026-12-31:10:44:59.133:M"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 14259537,
+            "description": "3 new halt notice(s). Verify current status at Nasdaq.",
+            "fields": [
+              {
+                "name": "HOLD  /  JLHL",
+                "value": "2026-12-31 · LUDP · volatility pause"
+              },
+              {
+                "name": "HOLD  /  BPACU",
+                "value": "2026-12-31 · LUDP · volatility pause"
+              },
+              {
+                "name": "HOLD  /  COPR",
+                "value": "2026-12-31 · M · volatility pause"
+              },
+              {
+                "name": "Verify current halt status",
+                "value": "[Nasdaq halts](https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts) · [Research list](https://raw.githubusercontent.com/mathewcoatney/transhare-monitor/main/research/tradingview-listed.txt) · [Run reports](https://github.com/mathewcoatney/transhare-monitor/actions/workflows/monitor.yml)"
+              }
+            ],
+            "footer": {
+              "text": "Paper research only • Halt snapshot 2026-12-31T20:05 UTC"
+            },
+            "title": "Halt review  /  Through 2026-12-31"
+          }
+        ],
+        "username": "Transhare • Halt review"
+      },
+      "quiet_keys": [],
+      "status": "sending"
+    },
     "listing:0001893645:0001213900-26-117526:listed": {
       "attempted_at": "2026-12-22T19:35:33.585037+00:00",
       "cik": "aggregate",
