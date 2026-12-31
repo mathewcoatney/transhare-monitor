@@ -1847,6 +1847,34 @@
       "sent_at": "2026-12-30T23:40:07.767682+00:00",
       "status": "sent"
     },
+    "0001829126-26-014020": {
+      "attempted_at": "2026-12-31T19:00:47.899022+00:00",
+      "cik": "0002053927",
+      "filed": "2026-12-31",
+      "filing_key": "0002053927:0001829126-26-014020",
+      "form": "S-4/A",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Wintergreen Acquisition Corp.**\nFiled 2026-12-31  ·  Accepted Dec 31 at 10:54 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2053927/000182912626014020/0001829126-26-014020-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2053927/000182912626014020/wintergreenacq_s4a11.htm)",
+            "footer": {
+              "text": "SEC  •  0001829126-26-014020  •  CIK 0002053927"
+            },
+            "title": "S-4/A  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/2053927/000182912626014020/0001829126-26-014020-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001929980-26-000668": {
       "attempted_at": "2026-12-23T22:15:45.897841+00:00",
       "cik": "0002168244",
