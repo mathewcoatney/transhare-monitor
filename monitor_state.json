@@ -815,6 +815,71 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001977251:0001493152-26-058939": {
+      "amendment_count": 2,
+      "company": "Skubbs Holdings Ltd",
+      "disposition": "eligible",
+      "exchange": "NYSE AMERICAN",
+      "facts": {
+        "auditor": {
+          "excerpt": "period ended December 31, 2025 and 2024 included in this prospectus have been audited by Onestop Assurance PAC, an independent registered public accounting firm, as stated in their",
+          "url": "https://www.sec.gov/Archives/edgar/data/1977251/000149315226058939/formf-1a.htm",
+          "value": "Onestop Assurance PAC"
+        },
+        "counsel": {
+          "excerpt": "Islands law will be passed upon for us by Conyers Dill & Pearman. We are being represented by TroyGould PC with respect to certain legal matters of U.S. federal securities. Certain legal matters of Singapore law in connect",
+          "url": "https://www.sec.gov/Archives/edgar/data/1977251/000149315226058939/formf-1a.htm",
+          "value": "TroyGould PC"
+        },
+        "domicile": {
+          "excerpt": "financial conditions and future prospects. Corporate Information We were incorporated in the Cayman Islands on October 21, 2022. Our registered office in the Cayman Islands is a",
+          "url": "https://www.sec.gov/Archives/edgar/data/1977251/000149315226058939/formf-1a.htm",
+          "value": "Cayman Islands"
+        },
+        "exchange": {
+          "excerpt": "offering, there has been no public market for our ordinary shares. We intend to list our ordinary shares on the NYSE American LLC (\"NYSE American\") or the Nasdaq Capital Market (\"Nasdaq\"). We bel",
+          "url": "https://www.sec.gov/Archives/edgar/data/1977251/000149315226058939/formf-1a.htm",
+          "value": "NYSE AMERICAN"
+        },
+        "ipo": {
+          "excerpt": "1,000,000 Ordinary Shares being offered by the Selling Shareholder This is an initial public offering of ordinary shares, $0.001 par value per share, of Skubbs Holdings Limited, or the Company. We are offering, on a firm commitment basis, 4,000,0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1977251/000149315226058939/formf-1a.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "price_range": {
+          "excerpt": "shares to be sold by the Selling Shareholder. We anticipate that the initial public offering price of the ordinary shares will be between $4.50 and $5.50 per ordinary share. Prior to this offering, there has been no public",
+          "url": "https://www.sec.gov/Archives/edgar/data/1977251/000149315226058939/formf-1a.htm",
+          "value": "$4.50-$5.50 proposed"
+        },
+        "transfer_agent": {
+          "excerpt": "this offering may not be completed. Proposed trading symbol SKUB Transfer agent VStock Transfer, LLC Payment and settlement The underwriters expect to deliver the ordinar",
+          "url": "https://www.sec.gov/Archives/edgar/data/1977251/000149315226058939/formf-1a.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-31T02:43:09.000Z",
+        "accession": "0001493152-26-058939",
+        "cik": "0001977251",
+        "company": "Skubbs Holdings Ltd",
+        "file_number": "333-298616",
+        "filed": "2026-12-31",
+        "form": "F-1/A",
+        "primary_document": "formf-1a.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "VStock Transfer",
+      "warnings": [
+        "Proposed ticker is not explicitly quoted in the listing statement; no symbol is inferred."
+      ]
+    },
     "0001987189:0001213900-26-129001": {
       "amendment_count": 0,
       "company": "Smart Logistics Global Ltd",
@@ -1899,6 +1964,33 @@
       "transfer_agent": "VStock Transfer",
       "warnings": []
     },
+    "0002111542:0001213900-26-134205": {
+      "amendment_count": 0,
+      "company": "ACP Holdings Acquisition Corp.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-31T02:46:26.000Z",
+        "accession": "0001213900-26-134205",
+        "cik": "0002111542",
+        "company": "ACP Holdings Acquisition Corp.",
+        "file_number": "333-300235",
+        "filed": "2026-12-31",
+        "form": "424B3",
+        "primary_document": "ea0307637-08.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2026-05-14); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0002113733:0001213900-26-116779": {
       "amendment_count": 1,
       "company": "Bogd FT Ltd",
@@ -2623,19 +2715,19 @@
     },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
     },
     "0001700844": {
       "company": "EvoAir Holdings Inc.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001700844:0001493152-26-057960",
       "ticker": ""
     },
     "0001747661": {
       "company": "Zeta Network Group",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001747661:0001213900-26-132626",
       "ticker": ""
     },
@@ -2647,13 +2739,13 @@
     },
     "0001807687": {
       "company": "Soteria Battery Innovation Group Inc.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001807687:0001213900-26-133301",
       "ticker": ""
     },
     "0001825452": {
       "company": "Onfolio Holdings, Inc",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001825452:0001213900-26-132479",
       "ticker": ""
     },
@@ -2661,7 +2753,7 @@
       "announced_ticker": "GOSCU",
       "company": "Giant Oak Acquisition Corp",
       "first_alert_at": "2026-12-28T21:21:52.255472+00:00",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001858939:0001104659-26-140689",
       "message_id": "1587219055482511543",
       "ticker": "GOSCU"
@@ -2676,7 +2768,7 @@
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
@@ -2728,14 +2820,18 @@
     },
     "0001975940": {
       "company": "Fly-E Group, Inc.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001975940:0001213900-26-132627",
       "ticker": ""
     },
     "0001977251": {
       "announced_ticker": "",
+      "company": "Skubbs Holdings Ltd",
       "first_alert_at": "2026-12-31T11:41:17.839519+00:00",
-      "message_id": "1588160113313587305"
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_snapshot_key": "0001977251:0001493152-26-058939",
+      "message_id": "1588160113313587305",
+      "ticker": ""
     },
     "0001987189": {
       "company": "Smart Logistics Global Ltd",
@@ -2745,7 +2841,7 @@
     },
     "0001987363": {
       "company": "Waton Financial Ltd",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0001987363:0001140361-26-049474",
       "ticker": ""
     },
@@ -2769,7 +2865,7 @@
     },
     "0002015691": {
       "company": "Elong Power Holding Ltd.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002015691:0001493152-26-058548",
       "ticker": ""
     },
@@ -2801,7 +2897,7 @@
       "announced_ticker": "NEOA",
       "company": "Neo Aeronautics, Inc.",
       "first_alert_at": "2026-12-21T12:16:58.744116+00:00",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002036444:0001213900-26-130806",
       "message_id": "1584545214704390275",
       "ticker": "NEOA"
@@ -2820,7 +2916,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -2846,20 +2942,20 @@
       "announced_ticker": "TYAM",
       "company": "TY AM Group (Holdings) Ltd",
       "first_alert_at": "2026-12-29T19:11:56.070344+00:00",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002080335:0001213900-26-133396",
       "message_id": "1587548743010615381",
       "ticker": "TYAM"
     },
     "0002083345": {
       "company": "Optimal AI Ltd",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002083345:0001213900-26-132739",
       "ticker": ""
     },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
@@ -2873,14 +2969,14 @@
       "announced_ticker": "FFGG",
       "company": "FF Global Holdings Ltd",
       "first_alert_at": "2026-12-23T17:43:32.044922+00:00",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002102972:0001213900-26-132048",
       "message_id": "1585352170344030273",
       "ticker": "FFGG"
     },
     "0002107094": {
       "company": "ReadySpaces Industrial Growth Partners, Inc.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002107094:0001213900-26-132380",
       "ticker": ""
     },
@@ -2888,14 +2984,20 @@
       "announced_ticker": "CDPS",
       "company": "CloudDepots Holdings Inc.",
       "first_alert_at": "2026-12-22T22:31:03.963316+00:00",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002108686:0001213900-26-131996",
       "message_id": "1585062142611296338",
       "ticker": "CDPS"
     },
+    "0002111542": {
+      "company": "ACP Holdings Acquisition Corp.",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_snapshot_key": "0002111542:0001213900-26-134205",
+      "ticker": ""
+    },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -2907,7 +3009,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -2925,19 +3027,19 @@
     },
     "0002141583": {
       "company": "Rezera Inc.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002141583:0001104659-26-140673",
       "ticker": "RZRA"
     },
     "0002142104": {
       "company": "KAT Construction Services, Inc.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002142104:0001213900-26-133634",
       "ticker": ""
     },
     "0002151855": {
       "company": "IntelliCloud Warehouse Holdings Ltd.",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002151855:0001213900-26-132543",
       "ticker": ""
     },
@@ -2972,7 +3074,7 @@
       "announced_ticker": "",
       "company": "ClearThink 2 Acquisition Corp.",
       "first_alert_at": "2026-12-28T22:52:29.087429+00:00",
-      "last_checked_at": "2026-12-30T19:46:51.363640+00:00",
+      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
       "last_snapshot_key": "0002164352:0001185185-26-006258",
       "message_id": "1587241860198436936",
       "ticker": ""
@@ -2990,37 +3092,35 @@
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-30T19:46:51.363640+00:00",
+  "last_complete_scan_utc": "2026-12-31T20:02:07.670676+00:00",
   "last_run": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "assessed": 26,
-    "collected_at": "2026-12-30T19:46:51.363640+00:00",
-    "completed_at": "2026-12-30T19:49:48.038040+00:00",
+    "collected_at": "2026-12-31T20:02:07.670676+00:00",
     "deferred": 0,
-    "discovered": 19,
+    "discovered": 18,
     "discovered_by_form": {
+      "424B3": 1,
       "F-1": 3,
-      "F-1/A": 4,
-      "S-1": 5,
-      "S-1/A": 7
+      "F-1/A": 5,
+      "S-1": 3,
+      "S-1/A": 6
     },
     "dispositions": {
-      "eligible": 12,
+      "eligible": 13,
       "rejected": 9,
-      "review": 5
+      "review": 4
     },
     "errors": [],
-    "healthy": true,
     "inventory_ready": true,
     "mode": "delivery",
     "queued": 0,
     "scan_complete": true,
-    "search_end": "2026-12-30",
-    "search_start": "2026-12-22",
-    "sec_requests": 0,
+    "search_end": "2026-12-31",
+    "search_start": "2026-12-23",
     "sent": 0,
-    "started_at": "2026-12-30T19:49:46.504049+00:00",
-    "suppressed": 12,
+    "started_at": "2026-12-31T20:06:04.942584+00:00",
+    "suppressed": 13,
     "uncertain": 0,
     "version": "3.0.0",
     "webhook_ready": true
