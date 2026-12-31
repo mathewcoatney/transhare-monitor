@@ -1134,6 +1134,34 @@
       "sent_at": "2026-12-30T23:40:04.730469+00:00",
       "status": "sent"
     },
+    "0001213900-26-134207": {
+      "attempted_at": "2026-12-31T11:41:13.174523+00:00",
+      "cik": "0001951229",
+      "filed": "2026-12-31",
+      "filing_key": "0001951229:0001213900-26-134207",
+      "form": "6-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Reitar Logtech Holdings Ltd**\nFiled 2026-12-31  ·  Accepted Dec 30 at 08:51 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1951229/000121390026134207/0001213900-26-134207-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1951229/000121390026134207/ea031667301ex99-2.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134207  •  CIK 0001951229"
+            },
+            "title": "RITR  ·  6-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1951229/000121390026134207/0001213900-26-134207-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-134235": {
       "attempted_at": "2026-12-31T11:41:09.955448+00:00",
       "cik": "0001984124",
