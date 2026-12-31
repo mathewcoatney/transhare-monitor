@@ -204,6 +204,34 @@
       "sent_at": "2026-12-24T02:41:07.833162+00:00",
       "status": "sent"
     },
+    "0001140361-26-049933": {
+      "attempted_at": "2026-12-31T11:41:06.746017+00:00",
+      "cik": "0000818033",
+      "filed": "2026-12-31",
+      "filing_key": "0000818033:0001140361-26-049933",
+      "form": "DEFM14A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**HERON THERAPEUTICS, INC. /DE/**\nFiled 2026-12-31  ·  Accepted Dec 31 at 05:30 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/818033/000114036126049933/0001140361-26-049933-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/818033/000114036126049933/ny20085955x2_defm14a.htm)",
+            "footer": {
+              "text": "SEC  •  0001140361-26-049933  •  CIK 0000818033"
+            },
+            "title": "HRTX  ·  DEFM14A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/818033/000114036126049933/0001140361-26-049933-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001185185-26-006269": {
       "attempted_at": "2026-12-29T11:44:36.396644+00:00",
       "cik": "0001958133",
