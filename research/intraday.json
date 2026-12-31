@@ -1196,6 +1196,34 @@
       "sent_at": "2026-12-31T11:41:11.803534+00:00",
       "status": "sent"
     },
+    "0001213900-26-134268": {
+      "attempted_at": "2026-12-31T19:00:51.522400+00:00",
+      "cik": "0001806904",
+      "filed": "2026-12-31",
+      "filing_key": "0001806904:0001213900-26-134268",
+      "form": "6-K",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**EZGO Technologies Ltd.**\nFiled 2026-12-31  ·  Accepted Dec 31 at 07:30 AM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1806904/000121390026134268/0001213900-26-134268-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1806904/000121390026134268/ea031701201ex4-1.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134268  •  CIK 0001806904"
+            },
+            "title": "EZGO  ·  6-K  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026134268/0001213900-26-134268-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001376474-26-000771": {
       "attempted_at": "2026-12-30T23:39:57.002788+00:00",
       "cik": "0001837774",
