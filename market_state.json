@@ -249,6 +249,43 @@
       "route": "Direct listing",
       "ticker": "DAVI",
       "verified": true
+    },
+    "0002041829": {
+      "agent": "VStock Transfer",
+      "basis": {
+        "accession": "0001493152-26-058900",
+        "cik": "0002041829",
+        "file_number": "333-300876",
+        "filed": "2026-12-30",
+        "form": "F-3",
+        "primary_document": "formf-3.htm"
+      },
+      "cik": "0002041829",
+      "cycle": "0001493152-26-052695",
+      "event": {
+        "accession": "0001493152-26-052695",
+        "cik": "0002041829",
+        "file_number": "001-42839",
+        "filed": "2026-11-17",
+        "form": "8-A12B/A",
+        "primary_document": "form8-a12ba.htm"
+      },
+      "excerpt": "ownership must be disclosed. Transfer Agent and Registrar The transfer agent and branch registrar for our Class A Ordinary Shares, which will maintain our branch register located in the United States, is VStock Transfer, LLC. Its address is 18 Lafayette Place, Woodmere,",
+      "exchange": "AMEX",
+      "historical": false,
+      "issuer": "ChowChow Cloud International Holdings Ltd",
+      "listed": true,
+      "proof": {
+        "accession": "0001493152-26-058900",
+        "cik": "0002041829",
+        "file_number": "333-300876",
+        "filed": "2026-12-30",
+        "form": "F-3",
+        "primary_document": "formf-3.htm"
+      },
+      "route": "Exchange filing",
+      "ticker": "CHOW",
+      "verified": true
     }
   },
   "observations": {
@@ -921,6 +958,12 @@
       "filed": "2026-12-21",
       "reason": "Issuer has periodic-report history (10-Q, 2024-12-16); excluded from the fresh-IPO feed.",
       "url": "https://www.sec.gov/Archives/edgar/data/2028027/000118518526006167/ntwo2424b3121626.htm"
+    },
+    "0002111542:0001213900-26-134205": {
+      "disposition": "rejected",
+      "filed": "2026-12-31",
+      "reason": "Issuer has periodic-report history (10-Q, 2026-05-14); excluded from the fresh-IPO feed.",
+      "url": "https://www.sec.gov/Archives/edgar/data/2111542/000121390026134205/ea0307637-08.htm"
     }
   },
   "schema_version": 2
