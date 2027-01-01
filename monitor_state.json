@@ -45,6 +45,33 @@
     }
   },
   "filings": {
+    "0001035422:0001477932-26-007855": {
+      "amendment_count": 0,
+      "company": "CTT PHARMACEUTICAL HOLDINGS, INC.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-31T21:01:14.000Z",
+        "accession": "0001477932-26-007855",
+        "cik": "0001035422",
+        "company": "CTT PHARMACEUTICAL HOLDINGS, INC.",
+        "file_number": "333-300889",
+        "filed": "2026-12-31",
+        "form": "S-1",
+        "primary_document": "ctth_s1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-K, 2005-03-16); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001173313:0001213900-26-128390": {
       "amendment_count": 0,
       "company": "ABVC BIOPHARMA, INC.",
@@ -633,6 +660,33 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0001894525:0001213900-26-134625": {
+      "amendment_count": 0,
+      "company": "Apimeds Pharmaceuticals US, Inc.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-31T21:29:56.000Z",
+        "accession": "0001213900-26-134625",
+        "cik": "0001894525",
+        "company": "Apimeds Pharmaceuticals US, Inc.",
+        "file_number": "333-300895",
+        "filed": "2026-12-31",
+        "form": "S-1",
+        "primary_document": "ea0316409-s1_apimeds.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-K, 2025-04-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
     "0001903870:0001493152-26-057218": {
       "amendment_count": 0,
       "company": "Forafric Global PLC",
@@ -707,6 +761,60 @@
       "is_spac": false,
       "reasons": [
         "Issuer has periodic-report history (20-F, 2023-05-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001930510:0001213900-26-134525": {
+      "amendment_count": 0,
+      "company": "VCI Global Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-31T20:27:47.000Z",
+        "accession": "0001213900-26-134525",
+        "cik": "0001930510",
+        "company": "VCI Global Ltd",
+        "file_number": "333-299190",
+        "filed": "2026-12-31",
+        "form": "F-1/A",
+        "primary_document": "ea0317076-f1a3_vci.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2023-05-15); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001934245:0001493152-26-059056": {
+      "amendment_count": 0,
+      "company": "Newton Golf Company, Inc.",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-31T21:10:52.000Z",
+        "accession": "0001493152-26-059056",
+        "cik": "0001934245",
+        "company": "Newton Golf Company, Inc.",
+        "file_number": "333-300892",
+        "filed": "2026-12-31",
+        "form": "S-1",
+        "primary_document": "forms-1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (10-Q, 2023-09-18); excluded from the fresh-IPO feed."
       ],
       "stage": "PIPELINE",
       "stage_detail": "Registration filed; launch date unconfirmed.",
@@ -902,6 +1010,33 @@
         "filed": "2026-12-11",
         "form": "F-1",
         "primary_document": "ea0314945-f1_smart.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Issuer has periodic-report history (20-F, 2026-04-30); excluded from the fresh-IPO feed."
+      ],
+      "stage": "PIPELINE",
+      "stage_detail": "Registration filed; launch date unconfirmed.",
+      "ticker": "",
+      "transfer_agent": "",
+      "warnings": []
+    },
+    "0001987189:0001213900-26-134670": {
+      "amendment_count": 0,
+      "company": "Smart Logistics Global Ltd",
+      "disposition": "rejected",
+      "exchange": "",
+      "facts": {},
+      "filing": {
+        "accepted_at": "2026-12-31T22:28:23.000Z",
+        "accession": "0001213900-26-134670",
+        "cik": "0001987189",
+        "company": "Smart Logistics Global Ltd",
+        "file_number": "333-300542",
+        "filed": "2026-12-31",
+        "form": "424B3",
+        "primary_document": "ea0316376-424b3_smart.htm"
       },
       "flags": [],
       "is_spac": false,
@@ -2554,6 +2689,64 @@
       "transfer_agent": "",
       "warnings": []
     },
+    "0002163666:0001493152-26-059135": {
+      "amendment_count": 0,
+      "company": "Cortex Acquisition Corp",
+      "disposition": "eligible",
+      "exchange": "NYSE",
+      "facts": {
+        "auditor": {
+          "excerpt": "2026 (inception) through June 30, 2026, included in this prospectus, have been audited by Sadler, Gibb & Associates, LLC, independent registered public accounting firm, as set forth in their",
+          "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/forms-1.htm",
+          "value": "Sadler, Gibb & Associates, LLC"
+        },
+        "exchange": {
+          "excerpt": "this offering, there has been no public market for our securities. We intend to apply to have our units listed on the New York Stock Exchange (\"NYSE\"). We expect that our units will be listed on NYSE under the s",
+          "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/forms-1.htm",
+          "value": "NYSE"
+        },
+        "ipo": {
+          "excerpt": "target with respect to an initial business combination with us. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one of our",
+          "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/forms-1.htm",
+          "value": "Issuer explicitly describes its own initial public offering"
+        },
+        "offer_price": {
+          "excerpt": "with us. This is an initial public offering of our securities. Each unit has an offering price of $10.00 and consists of one of our Class A ordinary shares and one right as described in more",
+          "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/forms-1.htm",
+          "value": "$10.00 proposed per unit"
+        },
+        "ticker": {
+          "excerpt": "our securities. We intend to apply to have our units listed on the New York Stock Exchange (\"NYSE\"). We expect that our units will be listed on NYSE under the symbol \"CRTXU\" on or promptly afte",
+          "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/forms-1.htm",
+          "value": "CRTXU"
+        },
+        "transfer_agent": {
+          "excerpt": "to in connection therewith. Our Transfer Agent and Rights Agent The transfer agent for our ordinary shares and rights agent for our rights is Vstock Transfer, LLC. We have agreed to indemnify Vstock Transfer, LLC in its roles as tra",
+          "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/forms-1.htm",
+          "value": "VStock Transfer"
+        }
+      },
+      "filing": {
+        "accepted_at": "2026-12-31T22:26:08.000Z",
+        "accession": "0001493152-26-059135",
+        "cik": "0002163666",
+        "company": "Cortex Acquisition Corp",
+        "file_number": "333-300901",
+        "filed": "2026-12-31",
+        "form": "S-1",
+        "primary_document": "forms-1.htm"
+      },
+      "flags": [],
+      "is_spac": false,
+      "reasons": [
+        "Explicit fresh IPO, target transfer agent, and major-exchange listing evidence confirmed."
+      ],
+      "stage": "TERMS FILED",
+      "stage_detail": "Proposed offering terms disclosed; pricing and launch date are unconfirmed.",
+      "ticker": "CRTXU",
+      "transfer_agent": "VStock Transfer",
+      "warnings": []
+    },
     "0002164352:0001185185-26-006258": {
       "amendment_count": 0,
       "company": "ClearThink 2 Acquisition Corp.",
@@ -2678,6 +2871,12 @@
     }
   },
   "issuers": {
+    "0001035422": {
+      "company": "CTT PHARMACEUTICAL HOLDINGS, INC.",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
+      "last_snapshot_key": "0001035422:0001477932-26-007855",
+      "ticker": ""
+    },
     "0001173313": {
       "company": "ABVC BIOPHARMA, INC.",
       "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
@@ -2722,7 +2921,7 @@
     },
     "0001698506": {
       "company": "Simwon America Corp.",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0001698506:0001213900-26-116984",
       "ticker": "SWA"
     },
@@ -2746,7 +2945,7 @@
     },
     "0001807687": {
       "company": "Soteria Battery Innovation Group Inc.",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0001807687:0001213900-26-133301",
       "ticker": ""
     },
@@ -2760,7 +2959,7 @@
       "announced_ticker": "GOSCU",
       "company": "Giant Oak Acquisition Corp",
       "first_alert_at": "2026-12-28T21:21:52.255472+00:00",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0001858939:0001104659-26-140689",
       "message_id": "1587219055482511543",
       "ticker": "GOSCU"
@@ -2775,7 +2974,7 @@
       "announced_ticker": "ALIM",
       "company": "Alopexx, Inc.",
       "first_alert_at": "2026-12-17T14:47:17.295422+00:00",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0001880995:0001213900-26-129488",
       "message_id": "1583133489396449393",
       "ticker": "ALIM"
@@ -2784,6 +2983,12 @@
       "company": "AKANDA CORP.",
       "last_checked_at": "2026-12-23T19:12:16.543627+00:00",
       "last_snapshot_key": "0001888014:0001213900-26-129421",
+      "ticker": ""
+    },
+    "0001894525": {
+      "company": "Apimeds Pharmaceuticals US, Inc.",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
+      "last_snapshot_key": "0001894525:0001213900-26-134625",
       "ticker": ""
     },
     "0001903870": {
@@ -2800,8 +3005,14 @@
     },
     "0001930510": {
       "company": "VCI Global Ltd",
-      "last_checked_at": "2026-12-17T14:36:22.247946+00:00",
-      "last_snapshot_key": "0001930510:0001213900-26-126463",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
+      "last_snapshot_key": "0001930510:0001213900-26-134525",
+      "ticker": ""
+    },
+    "0001934245": {
+      "company": "Newton Golf Company, Inc.",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
+      "last_snapshot_key": "0001934245:0001493152-26-059056",
       "ticker": ""
     },
     "0001938570": {
@@ -2835,15 +3046,15 @@
       "announced_ticker": "",
       "company": "Skubbs Holdings Ltd",
       "first_alert_at": "2026-12-31T11:41:17.839519+00:00",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0001977251:0001493152-26-058939",
       "message_id": "1588160113313587305",
       "ticker": ""
     },
     "0001987189": {
       "company": "Smart Logistics Global Ltd",
-      "last_checked_at": "2026-12-21T12:13:30.462683+00:00",
-      "last_snapshot_key": "0001987189:0001213900-26-129001",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
+      "last_snapshot_key": "0001987189:0001213900-26-134670",
       "ticker": ""
     },
     "0001987363": {
@@ -2872,7 +3083,7 @@
     },
     "0002015691": {
       "company": "Elong Power Holding Ltd.",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002015691:0001493152-26-058548",
       "ticker": ""
     },
@@ -2904,7 +3115,7 @@
       "announced_ticker": "NEOA",
       "company": "Neo Aeronautics, Inc.",
       "first_alert_at": "2026-12-21T12:16:58.744116+00:00",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002036444:0001213900-26-130806",
       "message_id": "1584545214704390275",
       "ticker": "NEOA"
@@ -2923,7 +3134,7 @@
     },
     "0002049323": {
       "company": "AM PM Group Ltd",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002049323:0001213900-26-122098",
       "ticker": "AMPM"
     },
@@ -2949,20 +3160,20 @@
       "announced_ticker": "TYAM",
       "company": "TY AM Group (Holdings) Ltd",
       "first_alert_at": "2026-12-29T19:11:56.070344+00:00",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002080335:0001213900-26-133396",
       "message_id": "1587548743010615381",
       "ticker": "TYAM"
     },
     "0002083345": {
       "company": "Optimal AI Ltd",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002083345:0001213900-26-132739",
       "ticker": ""
     },
     "0002092291": {
       "company": "Timwood Holdings Ltd",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002092291:0001185185-26-005845",
       "ticker": "TIWD"
     },
@@ -2976,7 +3187,7 @@
       "announced_ticker": "FFGG",
       "company": "FF Global Holdings Ltd",
       "first_alert_at": "2026-12-23T17:43:32.044922+00:00",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002102972:0001213900-26-132048",
       "message_id": "1585352170344030273",
       "ticker": "FFGG"
@@ -2991,20 +3202,20 @@
       "announced_ticker": "CDPS",
       "company": "CloudDepots Holdings Inc.",
       "first_alert_at": "2026-12-22T22:31:03.963316+00:00",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002108686:0001213900-26-131996",
       "message_id": "1585062142611296338",
       "ticker": "CDPS"
     },
     "0002111542": {
       "company": "ACP Holdings Acquisition Corp.",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002111542:0001213900-26-134205",
       "ticker": ""
     },
     "0002113733": {
       "company": "Bogd FT Ltd",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002113733:0001213900-26-116779",
       "ticker": "BOGD"
     },
@@ -3016,7 +3227,7 @@
     },
     "0002123920": {
       "company": "Focus Media Network Ltd",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002123920:0001213900-26-123456",
       "ticker": "FMSN"
     },
@@ -3040,7 +3251,7 @@
     },
     "0002142104": {
       "company": "KAT Construction Services, Inc.",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002142104:0001213900-26-133634",
       "ticker": ""
     },
@@ -3079,14 +3290,18 @@
     },
     "0002163666": {
       "announced_ticker": "CRTXU",
+      "company": "Cortex Acquisition Corp",
       "first_alert_at": "2027-01-01T00:11:07.030581+00:00",
-      "message_id": "1588348811896430698"
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
+      "last_snapshot_key": "0002163666:0001493152-26-059135",
+      "message_id": "1588348811896430698",
+      "ticker": "CRTXU"
     },
     "0002164352": {
       "announced_ticker": "",
       "company": "ClearThink 2 Acquisition Corp.",
       "first_alert_at": "2026-12-28T22:52:29.087429+00:00",
-      "last_checked_at": "2026-12-31T20:02:07.670676+00:00",
+      "last_checked_at": "2027-01-01T20:11:40.065801+00:00",
       "last_snapshot_key": "0002164352:0001185185-26-006258",
       "message_id": "1587241860198436936",
       "ticker": ""
@@ -3104,38 +3319,35 @@
       "ticker": ""
     }
   },
-  "last_complete_scan_utc": "2026-12-31T20:02:07.670676+00:00",
+  "last_complete_scan_utc": "2027-01-01T20:11:40.065801+00:00",
   "last_run": {
-    "as_of": "2026-12-31",
-    "assessed": 26,
-    "collected_at": "2026-12-31T20:02:07.670676+00:00",
-    "completed_at": "2026-12-31T20:06:06.197465+00:00",
+    "as_of": "2027-01-01",
+    "assessed": 24,
+    "collected_at": "2027-01-01T20:11:40.065801+00:00",
     "deferred": 0,
-    "discovered": 18,
+    "discovered": 15,
     "discovered_by_form": {
-      "424B3": 1,
-      "F-1": 3,
-      "F-1/A": 5,
-      "S-1": 3,
-      "S-1/A": 6
+      "424B3": 2,
+      "F-1": 1,
+      "F-1/A": 4,
+      "S-1": 6,
+      "S-1/A": 2
     },
     "dispositions": {
-      "eligible": 13,
-      "rejected": 9,
-      "review": 4
+      "eligible": 14,
+      "rejected": 8,
+      "review": 2
     },
     "errors": [],
-    "healthy": true,
     "inventory_ready": true,
     "mode": "delivery",
     "queued": 0,
     "scan_complete": true,
-    "search_end": "2026-12-31",
-    "search_start": "2026-12-23",
-    "sec_requests": 0,
+    "search_end": "2027-01-01",
+    "search_start": "2026-12-24",
     "sent": 0,
-    "started_at": "2026-12-31T20:06:04.942584+00:00",
-    "suppressed": 13,
+    "started_at": "2027-01-01T20:14:41.669544+00:00",
+    "suppressed": 14,
     "uncertain": 0,
     "version": "3.0.0",
     "webhook_ready": true
