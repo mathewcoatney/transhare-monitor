@@ -1537,6 +1537,34 @@
       "sent_at": "2026-12-29T03:47:19.076965+00:00",
       "status": "sent"
     },
+    "0001477932-26-007855": {
+      "attempted_at": "2027-01-01T00:11:23.775554+00:00",
+      "cik": "0001035422",
+      "filed": "2026-12-31",
+      "filing_key": "0001035422:0001477932-26-007855",
+      "form": "S-1",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**CTT PHARMACEUTICAL HOLDINGS, INC.**\nFiled 2026-12-31  ·  Accepted Dec 31 at 03:01 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1035422/000147793226007855/0001477932-26-007855-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1035422/000147793226007855/ctth_s1.htm)",
+            "footer": {
+              "text": "SEC  •  0001477932-26-007855  •  CIK 0001035422"
+            },
+            "title": "CTTH  ·  S-1  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1035422/000147793226007855/0001477932-26-007855-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001493152-26-057929": {
       "attempted_at": "2026-12-22T22:30:04.171523+00:00",
       "cik": "0002026353",
