@@ -1227,6 +1227,34 @@
       "sent_at": "2026-12-31T19:00:53.484900+00:00",
       "status": "sent"
     },
+    "0001213900-26-134625": {
+      "attempted_at": "2027-01-01T00:11:14.795875+00:00",
+      "cik": "0001894525",
+      "filed": "2026-12-31",
+      "filing_key": "0001894525:0001213900-26-134625",
+      "form": "S-1",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Apimeds Pharmaceuticals US, Inc.**\nFiled 2026-12-31  ·  Accepted Dec 31 at 03:29 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1894525/000121390026134625/0001213900-26-134625-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1894525/000121390026134625/ea0316409-s1_apimeds.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134625  •  CIK 0001894525"
+            },
+            "title": "APUS  ·  S-1  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1894525/000121390026134625/0001213900-26-134625-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-134630": {
       "attempted_at": "2027-01-01T00:11:11.296773+00:00",
       "cik": "0001630212",
