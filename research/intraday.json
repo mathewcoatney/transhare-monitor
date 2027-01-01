@@ -1227,6 +1227,34 @@
       "sent_at": "2026-12-31T19:00:53.484900+00:00",
       "status": "sent"
     },
+    "0001213900-26-134525": {
+      "attempted_at": "2027-01-01T00:11:27.179473+00:00",
+      "cik": "0001930510",
+      "filed": "2026-12-31",
+      "filing_key": "0001930510:0001213900-26-134525",
+      "form": "F-1/A",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**VCI Global Ltd**\nFiled 2026-12-31  ·  Accepted Dec 31 at 02:27 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1930510/000121390026134525/0001213900-26-134525-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1930510/000121390026134525/ea0317076-f1a3_vci.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134525  •  CIK 0001930510"
+            },
+            "title": "VCIG  ·  F-1/A  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1930510/000121390026134525/0001213900-26-134525-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-134609": {
       "attempted_at": "2027-01-01T00:11:18.073781+00:00",
       "cik": "0002024876",
