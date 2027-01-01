@@ -1227,6 +1227,34 @@
       "sent_at": "2026-12-31T19:00:53.484900+00:00",
       "status": "sent"
     },
+    "0001213900-26-134670": {
+      "attempted_at": "2027-01-01T00:11:02.567187+00:00",
+      "cik": "0001987189",
+      "filed": "2026-12-31",
+      "filing_key": "0001987189:0001213900-26-134670",
+      "form": "424B3",
+      "names": [
+        "Transhare"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Smart Logistics Global Ltd**\nFiled 2026-12-31  ·  Accepted Dec 31 at 04:28 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1987189/000121390026134670/0001213900-26-134670-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1987189/000121390026134670/ea0316376-424b3_smart.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134670  •  CIK 0001987189"
+            },
+            "title": "SLGB  ·  424B3  ·  Transhare",
+            "url": "https://www.sec.gov/Archives/edgar/data/1987189/000121390026134670/0001213900-26-134670-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001376474-26-000771": {
       "attempted_at": "2026-12-30T23:39:57.002788+00:00",
       "cik": "0001837774",
