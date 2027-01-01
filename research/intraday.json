@@ -1227,6 +1227,34 @@
       "sent_at": "2026-12-31T19:00:53.484900+00:00",
       "status": "sent"
     },
+    "0001213900-26-134523": {
+      "attempted_at": "2027-01-01T00:11:30.511313+00:00",
+      "cik": "0001958713",
+      "filed": "2026-12-31",
+      "filing_key": "0001958713:0001213900-26-134523",
+      "form": "POS AM",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**NFT Ltd**\nFiled 2026-12-31  ·  Accepted Dec 31 at 02:26 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/1958713/000121390026134523/0001213900-26-134523-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/1958713/000121390026134523/ea0316884-posam1_nftlimited.htm)",
+            "footer": {
+              "text": "SEC  •  0001213900-26-134523  •  CIK 0001958713"
+            },
+            "title": "MI  ·  POS AM  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/1958713/000121390026134523/0001213900-26-134523-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001213900-26-134525": {
       "attempted_at": "2027-01-01T00:11:27.179473+00:00",
       "cik": "0001930510",
