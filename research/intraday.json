@@ -1847,6 +1847,34 @@
       "sent_at": "2026-12-31T11:41:17.839519+00:00",
       "status": "sent"
     },
+    "0001493152-26-059135": {
+      "attempted_at": "2027-01-01T00:11:05.445486+00:00",
+      "cik": "0002163666",
+      "filed": "2026-12-31",
+      "filing_key": "0002163666:0001493152-26-059135",
+      "form": "S-1",
+      "names": [
+        "VStock"
+      ],
+      "payload": {
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "color": 5357521,
+            "description": "**Cortex Acquisition Corp**\nFiled 2026-12-31  ·  Accepted Dec 31 at 04:26 PM CT\n\nEDGAR found the name in this filing or an attachment. The agent’s role needs review.\n\n[Open filing](https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/0001493152-26-059135-index.htm)  ·  [Matching document](https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/ex4-4.htm)",
+            "footer": {
+              "text": "SEC  •  0001493152-26-059135  •  CIK 0002163666"
+            },
+            "title": "S-1  ·  VStock",
+            "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/0001493152-26-059135-index.htm"
+          }
+        ],
+        "username": "Transhare • SEC filings"
+      },
+      "status": "sending"
+    },
     "0001683168-26-009772": {
       "attempted_at": "2026-12-23T22:15:23.543958+00:00",
       "cik": "0002131882",
